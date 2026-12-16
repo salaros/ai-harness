@@ -96,12 +96,12 @@ if (!process.env.HOOK_TEST && /github\.com[:/]/.test(git(["remote", "get-url", "
     const red = [...latest.values()].filter(run => run.conclusion === "failure").map(run => `${run.workflowName} (${run.headSha.slice(0, 7)})`);
     if (red.length) say(`CI failing on ${head}: ${red.join(", ")}. Tell the user, and fix it before pushing more work or tagging a release.`);
 }
-// How a session ends, from the routing row of that name: the deferred-work ledger first, so the
-// retrospective opens on what was actually put off. retro and handoff only run when the user types
-// them, so the agent offers each rather than starting it; handoff only matters when someone else
-// carries on. Only the skills this repo installed are named.
+// How a session ends, from the routing row of that name: the deferred-work sweep AGENTS.md describes
+// first, so the retrospective opens on what was actually put off; it goes with the loose-ends ledger,
+// so it is named where that skill is. retro and handoff only run when the user types them, so the
+// agent offers each rather than starting it; handoff only matters when someone else carries on. Only the skills this repo installed are named.
 const ending = [
-    fs.existsSync(".agents/skills/loose-ends/SKILL.md") && "sweep the deferred-work comments with loose-ends",
+    fs.existsSync(".agents/skills/loose-ends/SKILL.md") && "sweep the deferred-work comments as AGENTS.md says",
     fs.existsSync(".agents/skills/retro/SKILL.md") && "offer the user /retro, which only they can start",
     fs.existsSync(".agents/skills/handoff/SKILL.md") && "offer the user /handoff when someone else carries the work on, which only they can start",
 ].filter(Boolean);
