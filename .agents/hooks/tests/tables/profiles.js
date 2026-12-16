@@ -279,6 +279,12 @@ exports.profileApplyAgents = function profileApplyAgents(t) {
     const gone = profiles.applyTo(dropped.view(), dropped);
     t.ok(!dropped.view().lstat(".agents/agents/engineer.md") && dropped.view().read(".git/info/exclude") === exclude,
         "a generated entry whose catalog agent is gone is removed, and so is the block it was in", JSON.stringify(gone));
+    const unlisted = repoEdit.mapEdit(files("engineer"));
+    profiles.applyTo(unlisted.view(), unlisted);
+    unlisted.apply([{ file: ".agents/catalog/agents/engineer.md", remove: true }, { file: ".git/info/exclude", write: exclude }]);
+    profiles.applyTo(unlisted.view(), unlisted);
+    t.ok(!unlisted.view().lstat(".agents/agents/engineer.md"),
+        "a link into the catalog whose agent is gone is removed though the block no longer lists it");
 
     const { ".git/info/exclude": _, ...outside } = files("engineer");
     const nogit = repoEdit.mapEdit(outside);
@@ -383,6 +389,18 @@ exports.profileApplySkills = function profileApplySkills(t) {
     profiles.applyTo(edit.view(), edit);
     t.ok(!edit.view().lstat(".agents/skills/tdd") && !edit.view().read(".git/info/exclude").includes("tdd"),
         "a generated link whose catalog skill is gone is removed");
+
+    // Every worktree of a clone shares one exclude file, so another worktree's run may have dropped a
+    // link from the block that this one still holds. A link into the catalog is apply's all the same.
+    const shared = repoEdit.mapEdit(files("none"));
+    profiles.applyTo(shared.view(), shared);
+    shared.apply([{ file: ".agents/catalog/skills/tdd", remove: true }, { file: ".git/info/exclude", write: "" }]);
+    const unlisted = profiles.applyTo(shared.view(), shared);
+    t.ok(!shared.view().lstat(".agents/skills/tdd") && unlisted.lines.some(l => l.includes("switched off tdd")),
+        "a link into the catalog whose skill is gone is removed though the block no longer lists it", JSON.stringify(unlisted));
+    const foreign = repoEdit.mapEdit(files("none", { ".agents/skills/mine/SKILL.md": skill("mine") }));
+    profiles.applyTo(foreign.view(), foreign);
+    t.ok(foreign.view().read(".agents/skills/mine/SKILL.md") === skill("mine"), "the project's own skill folder is left alone");
 };
 
 // The upstream's own table: every skill, agent and server this checkout ships is classified, every
