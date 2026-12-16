@@ -11,10 +11,18 @@ It is the first stage of a document chain, and optional: a BRD may still start f
 
 Before starting, read what the project already has: its document conventions (in `AGENTS.md`, `CLAUDE.md` or a docs guide, if any), its glossary, and any earlier documents under `docs/pdd/`, so numbering and vocabulary stay consistent. Where the project defines a document chain, folder layout or checker, follow it over the defaults here.
 
+## Interviewing
+
+Interview in **rounds** until you and the user share one understanding. Map what has to be settled as a tree: every answer opens the questions that hang off it. Each round, ask every question you can ask now without guessing at an answer you have not heard yet: number them, give your recommended answer under each, and word each so "yes" accepts it. Then wait for the answers, which decide the next round; a question that depends on another still open this round waits for a later one.
+
+Facts are yours to find, decisions are the user's. Look up what the repo, its documents or its tools can tell you, with a sub-agent started from a fresh context where the harness has them, before the round that needs it, and never ask the user for something you could look up. Push for the evidence behind each answer, challenge vague ones ("everyone", "a lot", "soon"), and write "unknown" where there is none rather than a guess. The interview is done when no question is left open, every fact is looked up, nothing is silently assumed, and the user confirms you have understood them.
+
+Ask each round through the harness's question tool where it holds the round, with your recommendation as the first choice; otherwise as a numbered list in plain text, and wait for the answers.
+
 ## Steps
 
 1. **Gather the evidence.** Collect what the idea rests on: interview notes and their synthesis if the project keeps them (commonly under `docs/research/`), support tickets, analytics, a roadmap entry, a market report. Done when every claim you expect to make has a reference, or is marked as an assumption.
-2. **Interview the user**, walking the ten questions below in order, one question at a time. Push for the evidence behind each answer, challenge vague ones ("everyone", "a lot", "soon"), and write "unknown" where there is none rather than an optimistic guess. Done when every question has an answer or an explicit "unknown" with who could find out.
+2. **Interview the user** on the ten questions below, in rounds (see Interviewing): a question whose answer hangs on an earlier one waits for it, and the verdict waits for step 4. An optimistic guess is not an answer. Done when every question has an answer or an explicit "unknown" with who could find out.
 3. **Draft** `docs/pdd/NNNN-<slug>.md`, numbered after the highest existing file, with the template below. Done when every `EV-n` names its reference and every `RISK-n` says how discovery would retire it.
 4. **Decide.** Put the verdict to the user through the harness's question tool, with your recommendation first and its reason. The user decides; record their verdict in `Status`, and in `Verdict`, what would have to change to reverse it. Done when `Status` is `Go`, `No-go` or `Parked`, every reference in the document resolves, and the project's docs checker passes if it has one.
 5. **Hand off.** On `Go`, the next step is a BRD that cites this PDD. On `Parked`, add an open entry to `TODO.md` at the repo root saying what would reopen it (`- [ ] <what would reopen it> #deferred (docs/pdd/NNNN-<slug>.md)`). On `No-go`, stop: the document is the record of why.
@@ -84,4 +92,4 @@ After Marty Cagan's opportunity assessment (*Inspired*):
 - Every `OUT-n` has a number and a date, so the BRD's success factors can refine it.
 - A `No-go` is a result, not a failure: it saves the cost of every stage after it.
 
-This skill copies no text. Its one-page assessment follows the one in `inspired-product` from [wondelai/skills](https://github.com/wondelai/skills) (MIT), whose verdicts of pursue, defer and decline become `Go`, `Parked` and `No-go` here.
+This skill copies no text. Its one-page assessment follows the one in `inspired-product` from [wondelai/skills](https://github.com/wondelai/skills) (MIT), whose verdicts of pursue, defer and decline become `Go`, `Parked` and `No-go` here. The interviewing method (rounds over a tree of decisions, a recommended answer for each question, facts looked up rather than asked) is adapted from `grilling` in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
