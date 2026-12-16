@@ -235,6 +235,12 @@
       "skillPath": "skills/in-progress/loop-me/SKILL.md",
       "computedHash": "d7fbcf41b5af203a6f2a7937afaaaebdd9941b0aa4cc3654b52daec01d3fb564"
     },
+    "loose-ends": {
+      "source": "salaros/skills",
+      "sourceType": "github",
+      "skillPath": "skills/loose-ends/SKILL.md",
+      "computedHash": "0b293a5d7e9ccc67523d89172446ce547bba2daf17f89a18796d9d967e64aad0"
+    },
     "marketing-plan": {
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
@@ -264,6 +270,12 @@
       "sourceType": "github",
       "skillPath": "pm-execution/skills/outcome-roadmap/SKILL.md",
       "computedHash": "81dfe79f81d5acc689b1144cda14297efec63005154dd6fe3cd600f4576a661c"
+    },
+    "pdd": {
+      "source": "salaros/skills",
+      "sourceType": "github",
+      "skillPath": "skills/pdd/SKILL.md",
+      "computedHash": "1846ae08fc887645f8afc761861d8bb5b53407a0a845f038dc08658bcb0b81fe"
     },
     "ponytail": {
       "source": "dietrichgebert/ponytail",

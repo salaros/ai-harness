@@ -15,7 +15,7 @@ Work that outlives one context window: the SPEC, five phases, then release 0.10.
 
 ## Verified facts
 
-- duck-debt was dropped in 41d0d47; loose-ends step 5 sweeps comments.
+- duck-debt was dropped in 41d0d47; the comment sweep, once loose-ends step 5, is the "Deferred-work sweep" bullet in AGENTS.md since loose-ends came from salaros/skills.
 - check-initialised accepts `none` already: it is an answer. The requirements-only TODO entry is wrong to say otherwise.
 - A clone made with core.symlinks=false checks .claude/skills out as a 17-byte text file holding `../.agents/skills`: Claude Code sees no skill on such a clone today.
 - opencode.json is `template` in harness-files.tsv (never shipped); .mcp.json is `keyed`; .claude/settings.json is `settings` (mergeKeys: the project's keys stay).

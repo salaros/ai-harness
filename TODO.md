@@ -5,3 +5,4 @@
 - [ ] npx skills experimental_install fails to restore retro: its lock entry points at skills/in-progress/retro/SKILL.md, which mattpocock/skills seems to have moved #deferred (skills-lock.json)
 - [ ] Should C-4 say that a project's edits to vendored skills are overwritten by an update, since no option keeps them? #question (docs/rfc/0001-skills-follow-the-project-profile.md)
 - [ ] Should the skill-budget target count user-level plugins too, making C-8 a must? #question (docs/rfc/0001-skills-follow-the-project-profile.md)
+- [ ] `profiles.js apply` throws away what `npx skills add` wrote when the clone has no generated skill links yet, as in a fresh worktree: it links the catalog over the folder instead of collecting it #deferred (scripts/profiles.js:209)
