@@ -43,6 +43,12 @@
       "skillPath": "plugins/patterns/bdd/skills/bdd-scenarios/SKILL.md",
       "computedHash": "f16b0e8e672a23c96d79c5e44e84ceab5db41475dbfdceb2be34ed59f51ed7ee"
     },
+    "brd": {
+      "source": "salaros/skills",
+      "sourceType": "github",
+      "skillPath": "skills/brd/SKILL.md",
+      "computedHash": "b539247e57235315687238f69c447f7a21bc0c36513a8985ded2d2ee2db986c1"
+    },
     "ci-cd-best-practices": {
       "source": "mindrally/skills",
       "sourceType": "github",
@@ -114,6 +120,12 @@
       "sourceType": "github",
       "skillPath": "skills/devops-rollout-plan/SKILL.md",
       "computedHash": "9c71bc5839febec1c42fdd6f5aed3beb3fa9df399460f0d20310124abd77cc31"
+    },
+    "discovery-interviews": {
+      "source": "salaros/skills",
+      "sourceType": "github",
+      "skillPath": "skills/discovery-interviews/SKILL.md",
+      "computedHash": "d2202510ab8077f8241329540c793ae132fabd8765c4e55ff9f8a31dcfbfcc5b"
     },
     "domain-modeling": {
       "source": "mattpocock/skills",
@@ -275,7 +287,7 @@
       "source": "salaros/skills",
       "sourceType": "github",
       "skillPath": "skills/pdd/SKILL.md",
-      "computedHash": "1846ae08fc887645f8afc761861d8bb5b53407a0a845f038dc08658bcb0b81fe"
+      "computedHash": "5862f8db219a336c8235c5745b962d48f97a2530a961ed19cb8005dbeca7e7ad"
     },
     "ponytail": {
       "source": "dietrichgebert/ponytail",
@@ -294,6 +306,12 @@
       "sourceType": "github",
       "skillPath": "skills/ponytail-debt/SKILL.md",
       "computedHash": "8e7448ee88cb22234f73d1b9b8ad5f815ee32bc33ada062281b9723a961e6d92"
+    },
+    "pr-sweep": {
+      "source": "salaros/skills",
+      "sourceType": "github",
+      "skillPath": "skills/pr-sweep/SKILL.md",
+      "computedHash": "72a1cfb635f290dd5b2180ad3d0cd3e5bea3bc7105d465179040a0517f6d3e9a"
     },
     "prd": {
       "source": "github/awesome-copilot",
@@ -337,11 +355,23 @@
       "skillPath": "pm-execution/skills/release-notes/SKILL.md",
       "computedHash": "3553814c2f40e0c59ffe55315741a04f8e13f3b37d2e348aae3de58be730fd42"
     },
+    "resolving-merge-conflicts": {
+      "source": "salaros/skills",
+      "sourceType": "github",
+      "skillPath": "skills/resolving-merge-conflicts/SKILL.md",
+      "computedHash": "4a530c0a83d6bc90887fc0a1c9b758834205e0da42bb5eb97862bebcae8d7429"
+    },
     "retro": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/in-progress/retro/SKILL.md",
       "computedHash": "e63bb774fba4e601edfffc56bbd5c938d76c8faa2dff49456dff3b1e679cd3b6"
+    },
+    "rfc": {
+      "source": "salaros/skills",
+      "sourceType": "github",
+      "skillPath": "skills/rfc/SKILL.md",
+      "computedHash": "bff781960c58e66c5a765d98cb61ea7a55776ff33f0f1afd6b1de9623c32e25b"
     },
     "roadmap-prioritization": {
       "source": "refoundai/lenny-skills",
@@ -373,6 +403,12 @@
       "skillPath": "skills/social/SKILL.md",
       "computedHash": "f1685480fe38b775c355bcd73995d1d471e300c4b7284ca60077f910769f298b"
     },
+    "spec": {
+      "source": "salaros/skills",
+      "sourceType": "github",
+      "skillPath": "skills/spec/SKILL.md",
+      "computedHash": "66251c10e729cb4160471c1d001dd740b1740798a85eafd7f993a070e2bdb3b7"
+    },
     "tailwind-design-system": {
       "source": "wshobson/agents",
       "sourceType": "github",
@@ -402,6 +438,12 @@
       "sourceType": "github",
       "skillPath": "skills/engineering/to-tickets/SKILL.md",
       "computedHash": "4aba8639f46b55ede011866f83e9e87ae10482b72c14848389e5801eba0b37bf"
+    },
+    "trd": {
+      "source": "salaros/skills",
+      "sourceType": "github",
+      "skillPath": "skills/trd/SKILL.md",
+      "computedHash": "ca50f21103e4c1df44f847a75e507d10771d13a700cfa286f9aa536a0cb1a71b"
     },
     "triage": {
       "source": "mattpocock/skills",

@@ -20,8 +20,8 @@ Every document carries a `**Derived from:**` line. Adding a document behind an e
 
 | The ask is… | Skill(s) |
 | --- | --- |
-| a conversation with a user or stakeholder to put on the record: a transcript, call notes, a recollection | `interview-notes` |
-| several interview records to weigh against each other: what recurs, how many say it, what it means | `interview-synthesis`; the `product-manager` writes the PDD citing it |
+| a conversation with a user or stakeholder to put on the record: a transcript, call notes, a recollection | `discovery-interviews` |
+| several interview records to weigh against each other: what recurs, how many say it, what it means | `discovery-interviews`; the `product-manager` writes the PDD citing it |
 | a PRD to turn into testable requirements: EARS, then BDD | `feature-forge`, then `bdd-scenarios`; `docs-check` after each. A PRD with `NFR-n` lines goes to the `engineer` for its TRD before EARS |
 | a contract to shape between teams, systems or modules | `codebase-design`, including its design-it-twice reference for comparing alternatives |
 | questions to put to stakeholders in writing instead of live | `to-questionnaire` |

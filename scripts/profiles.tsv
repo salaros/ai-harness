@@ -21,6 +21,7 @@ copywriting	skill	Roles = marketing
 create-implementation-plan	skill	Language != none
 devops-engineer	skill	Roles = devops
 devops-rollout-plan	skill	Roles = devops
+discovery-interviews	skill	always
 docs-check	skill	always
 domain-modeling	skill	always
 dotnet-best-practices	skill	Language = C#
@@ -40,8 +41,6 @@ grilling	skill	always
 handoff	skill	always
 implement	skill	Language != none
 improve-codebase-architecture	skill	Language != none
-interview-notes	skill	always
-interview-synthesis	skill	always
 launch	skill	Roles = marketing or Roles = product-manager
 loop-me	skill	always
 loose-ends	skill	always

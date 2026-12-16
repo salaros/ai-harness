@@ -170,6 +170,22 @@ const spelled = p => String(p).split("\\").join("/").replace(/^\/\/\?\//, "").re
 const samePath = (a, b) => process.platform === "win32"
     ? spelled(a).toLowerCase() === spelled(b).toLowerCase() : spelled(a) === spelled(b);
 
+// The generated entries in `dir` whose catalog source is gone, renamed or dropped upstream: those the
+// block lists, and any link into this clone's catalog, which is apply's whatever the block says. Every
+// worktree of a clone shares one exclude file, so a run in one may have dropped from the block a link
+// another still holds, and that link would otherwise outlive its skill as an untracked dangling entry.
+function orphans(view, dir, catalog, { generated, root }, known) {
+    const rel = path.posix.relative(dir, catalog);
+    const intoCatalog = name => {
+        const at = view.lstat(`${dir}/${name}`);
+        return !!(at && at.link && (at.link === `${rel}/${name}`
+            || (root && samePath(at.link, path.resolve(root, catalog, name).split(path.sep).join("/")))));
+    };
+    const files = new Set([...generated].filter(f => f.startsWith(`${dir}/`)));
+    for (const name of view.list(dir)) if (intoCatalog(name)) files.add(`${dir}/${name}`);
+    return [...files].sort().filter(f => !known.has(f) && view.lstat(f));
+}
+
 // Every file under a folder, as paths relative to it.
 const tree = (view, dir) => view.list(dir).flatMap(n => view.isFile(`${dir}/${n}`) ? [n] : tree(view, `${dir}/${n}`).map(f => `${n}/${f}`));
 const sameTree = (view, a, b) => {
@@ -315,7 +331,7 @@ function mcpAdapter(selection, view) {
 // active, as an unlisted one does in `plan`. A shadowed name is the project's and is left alone. An
 // entry may carry `copy`, what applyTo writes instead where the clone refuses the link, and a copy a
 // later run finds is current while it matches the catalog. `generated` is what the block will list.
-function agentAdapter(selection, view, { generated }) {
+function agentAdapter(selection, view, { generated, root }) {
     const out = { entries: [], lines: [], problems: [], generated: [] };
     const rows = new Map(selection.filter(s => s.kind === "agent").map(s => [s.name, s]));
     const on = [], off = [];
@@ -334,13 +350,9 @@ function agentAdapter(selection, view, { generated }) {
         out.entries.push({ file: a.file, link: a.link, copy: () => source });
         on.push(a.name);
     }
-    // A generated entry whose catalog agent is gone: renamed or dropped upstream.
-    const known = new Set(entries.map(a => a.file));
-    for (const file of generated) {
-        if (file.startsWith(`${AGENTS}/`) && !known.has(file) && view.lstat(file)) {
-            out.entries.push({ file, remove: true });
-            off.push(path.posix.basename(file, ".md"));
-        }
+    for (const file of orphans(view, AGENTS, CATALOG_AGENTS, { generated, root }, new Set(entries.map(a => a.file)))) {
+        out.entries.push({ file, remove: true });
+        off.push(path.posix.basename(file, ".md"));
     }
     if (on.length) out.lines.push(`agents: linked ${on.join(", ")} from the catalog`);
     if (off.length) out.lines.push(`agents: switched off ${off.join(", ")}`);
@@ -382,12 +394,9 @@ function skillAdapter(selection, view, { generated, ...context }) {
         out.entries.push({ file: s.file, link: s.link, ...(s.junction ? { junction: s.junction } : {}), copy });
         on.push(s.name);
     }
-    const known = new Set(entries.map(s => s.file));
-    for (const file of generated) {
-        if (file.startsWith(`${SKILLS}/`) && !known.has(file) && view.lstat(file)) {
-            out.entries.push({ file, remove: true });
-            off.push(path.posix.basename(file));
-        }
+    for (const file of orphans(view, SKILLS, CATALOG_SKILLS, { generated, root: context.root }, new Set(entries.map(s => s.file)))) {
+        out.entries.push({ file, remove: true });
+        off.push(path.posix.basename(file));
     }
     if (collected.length) out.lines.push(`skills: collected ${collected.join(", ")} into ${CATALOG_SKILLS}; commit it with ${LOCK}`);
     if (on.length) out.lines.push(`skills: linked ${on.join(", ")} from the catalog`);

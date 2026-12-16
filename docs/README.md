@@ -18,7 +18,7 @@ Its status is `Draft`, `Go`, `No-go` or `Parked`. The user gives the verdict, an
 
 **Why** the business wants it, and how it will know it worked. No solution: no features, screens or technology.
 
-It derives from the PDD that said `Go`, or, as an entry stage, from a source: the brief, the ticket, the deck it came from. Requirements gathered in conversation are a source too, once written down: `brd` records the interview with `interview-notes` under `docs/research/interviews/` and the BRD derives from that path. `MEMORY.md`'s `Requirements` then points at the BRD.
+It derives from the PDD that said `Go`, or, as an entry stage, from a source: the brief, the ticket, the deck it came from. Requirements gathered in conversation are a source too, once written down: `brd` records the interview under `docs/research/interviews/` and the BRD derives from that path. `MEMORY.md`'s `Requirements` then points at the BRD.
 
 Contains: overview of the situation, objectives in the business's words, measurable success factors (`SF-n`, each with a number and a date), scope in and out, stakeholders, business requirements (`BR-n`, each tied to a success factor), assumptions and constraints. The `brd` skill writes it.
 
@@ -70,9 +70,9 @@ Contains: goals and non-goals citing the EARS and BDD documents, the architectur
 
 ## Research, the sources beside the chain
 
-`docs/research/` holds what the chain's documents cite as evidence but that is not itself a stage, so `docs-check` checks nothing inside it beyond its being there to cite. Its first kind is interviews: `docs/research/interviews/YYYY-MM-DD-<slug>.md`, one conversation per file, written with `interview-notes`. A `user` interview is with someone who has the problem, and feeds a PDD's evidence. A `stakeholder` interview is with someone who decides or pays, including a grilling session that settled requirements or a decision, and feeds a PDD, a BRD, a TRD or an ADR. Real names are allowed; what the participant asked to keep off the record stays off it.
+`docs/research/` holds what the chain's documents cite as evidence but that is not itself a stage, so `docs-check` checks nothing inside it beyond its being there to cite. Its first kind is interviews: `docs/research/interviews/YYYY-MM-DD-<slug>.md`, one conversation per file, written with `discovery-interviews`. A `user` interview is with someone who has the problem, and feeds a PDD's evidence. A `stakeholder` interview is with someone who decides or pays, including a grilling session that settled requirements or a decision, and feeds a PDD, a BRD, a TRD or an ADR. Real names are allowed; what the participant asked to keep off the record stays off it.
 
-Its second kind is syntheses: `docs/research/syntheses/YYYY-MM-DD-<slug>.md`, written with `interview-synthesis`, weighing several interviews on one question: themes, insights and recommendations, which a PDD's evidence cites and its verdict may overrule.
+Its second kind is syntheses: `docs/research/syntheses/YYYY-MM-DD-<slug>.md`, written with `discovery-interviews`, weighing several interviews on one question: themes, insights and recommendations, which a PDD's evidence cites and its verdict may overrule.
 
 Its third kind is competitor profiles: `docs/research/competitors/<slug>.md`, written with `competitor-profiling`, which a PDD cites for today's alternatives and a battle card draws on.
 
