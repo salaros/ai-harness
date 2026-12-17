@@ -6,7 +6,7 @@ Every target exposes every vendored skill, all six agents and both MCP servers t
 
 ## Goals and non-goals
 
-**Goals:** the reference profile loads at most half of today's description characters (RFC-0001/G-1, RFC-0001/C-1); the active set is a function of the project facts (RFC-0001/G-2); a new language, unit type or role is a row (RFC-0001/G-3, RFC-0001/C-5); every harness sees the same set (RFC-0001/C-2); a fact change applies offline (RFC-0001/C-3); updates still merge (RFC-0001/C-4); a newly vendored skill fails a check until it is classified (RFC-0001/C-6); agents and MCP servers go through the same table (RFC-0001/C-7); and a project that only gathers requirements can turn the coding skills off.
+**Goals:** the reference profile loads fewer description characters than today, at most 21,000 where RFC-0001/C-1 set half of today's (RFC-0001/G-1; D-8 says why the cap rose); the active set is a function of the project facts (RFC-0001/G-2); a new language, unit type or role is a row (RFC-0001/G-3, RFC-0001/C-5); every harness sees the same set (RFC-0001/C-2); a fact change applies offline (RFC-0001/C-3); updates still merge (RFC-0001/C-4); a newly vendored skill fails a check until it is classified (RFC-0001/C-6); agents and MCP servers go through the same table (RFC-0001/C-7); and a project that only gathers requirements can turn the coding skills off.
 
 **Non-goals:** user-level plugins (RFC-0001/C-8), which the harness does not own; `TODO.md` holds the question of whether the budget target should count them. Trimming vendored descriptions. Choosing the skills a new stack needs: each stack adds its own rows later. Rewording C-4 for vendored edits (RFC-0001/Q-1), which stays with the decider in `TODO.md`. A Claude Code session on a clone that cannot make symlinks: `.claude/skills` is already a text file there, and this design does not change that.
 
@@ -57,7 +57,11 @@ Every shipped skill, agent and server has exactly one row. The first rows, from 
 | --- | --- |
 | the chain, harness, writing and coding skills | `always` |
 | frontend and Figma, 9 skills; the `figma` server | `Frontend != none` |
-| .NET, 6 skills | `Language = C#` |
+| any .NET stack: 11 dotnet/skills skills | `Language = C#`, or `Runtime / package manager` is `.NET` or `dotnet` |
+| a .NET library: `dotnet-breaking-changes` | any .NET stack and `Unit type = library` |
+| a .NET service: `dotnet-webapi`, `optimizing-ef-core-queries`, `create-datadriven-aspnetcore` | any .NET stack and `Unit type` is `service` or `microservices` |
+| Blazor, 11 skills | `Frontend = Blazor` |
+| `vertical-slice` | `Language = C#` |
 | marketing, 9 skills | `Roles = marketing` |
 | `analytics`, `launch`, `product-marketing`, `pre-mortem` and `release-notes`, which both roles route | `Roles = marketing or Roles = product-manager` |
 | product management, 8 skills | `Roles = product-manager` |
@@ -251,7 +255,7 @@ Each phase is a commit or a few, leaves every test passing, and reverts on its o
 
 ## Risks
 
-- R-1: the reference profile's headroom is about 900 characters, and one more always-on skill of average size uses half of it. The self-check in D-8 fails before a release does, and `plan` prints the margin.
+- R-1: the reference profile's headroom is 576 characters (20,424 of 21,000), less than one more always-on skill of average size. The cap covers the reference profile only: a C# service or a Blazor frontend loads more. The self-check in D-8 fails before a release does, and `plan` prints the margin.
 - R-2: a fresh clone that never ran a session hook or `apply` has no generated links, so a harness started without hooks sees only the project's own skills. Likely for a tool with no session-start wiring (Codex, Cursor). `session-start.js` covers Claude Code and OpenCode; `githooks-init.js` runs `apply` too, and the session brief tells the others to.
 - R-3: `npx skills experimental_install` may write through a link into the catalog, or replace the link with a folder. D-7 handles both: a write through the link updates the catalog in place, and a folder is collected. Settled in phase 4 on a scratch clone: it replaces the link with a folder.
 - R-4: Claude Code may ignore `disabledMcpjsonServers` in a project's shared settings. Checked on 2026-11-11 with `claude mcp list` on this checkout: it honours the list. Had it not, the adapter would have fallen back to removing the entry from `.mcp.json` and restoring it from the upstream's copy.
