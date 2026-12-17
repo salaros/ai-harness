@@ -4,7 +4,6 @@
 # Columns, tab-separated: source, as recorded in skills-lock.json, optionally `source#prefix` to cover only the skills of that source whose name starts with the prefix, which is how one repo shipping two sets of terms is split | spdx: the SPDX identifier, or a name for terms that have none | holder: the copyright line to reproduce, or - where the upstream states none | url: where the licence text lives | note: a restriction worth knowing before the skill ships in someone's product, or -
 mattpocock/skills	MIT	Copyright (c) 2026 Matt Pocock	https://github.com/mattpocock/skills/blob/main/LICENSE	-
 github/awesome-copilot	MIT	Copyright GitHub, Inc.	https://github.com/github/awesome-copilot/blob/main/LICENSE	-
-openai/skills	Apache-2.0	-	https://github.com/openai/skills	Per-skill: each folder carries its own LICENSE.txt, already vendored. The figma* skills are not Apache-2.0 -- see the figma row.
 openai/skills#figma	Figma Developer Terms	-	https://www.figma.com/legal/developer-terms/	Not an open-source licence, and a Beta that Figma may modify, suspend or discontinue at any time. Covers figma, figma-use, figma-generate-design, figma-implement-design.
 dietrichgebert/ponytail	MIT	Copyright (c) 2026 DietrichGebert	https://github.com/dietrichgebert/ponytail/blob/main/LICENSE	-
 addyosmani/agent-skills	MIT	Copyright (c) 2025 Addy Osmani	https://github.com/addyosmani/agent-skills/blob/main/LICENSE	-
