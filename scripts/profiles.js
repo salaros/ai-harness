@@ -33,10 +33,11 @@ const EXCLUDE = ".git/info/exclude";
 const BLOCK_START = "# ai-harness profiles: written by scripts/profiles.js apply";
 const BLOCK_END = "# end ai-harness profiles";
 
-// RFC-0001's reference profile and the cap it must load under (RFC-0001/C-1): the check that the
-// table keeps its promise, run on the upstream by its decision table.
+// RFC-0001's reference profile and the cap it must load under: the check that the table keeps its
+// promise, run on the upstream by its decision table. RFC-0001/C-1 set 14,300; SPEC-0004 says why
+// it is now 21,000.
 const REFERENCE = { "Unit type": "daemon", Language: "C#", Frontend: "none", "Issue tracker": "none", Roles: "engineer, devops" };
-const BUDGET = 14300;
+const BUDGET = 21000;
 
 // The facts a condition may name: MEMORY.md's. A label is matched case-insensitively and reported
 // as MEMORY.md writes it.

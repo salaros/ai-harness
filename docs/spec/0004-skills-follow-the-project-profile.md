@@ -6,7 +6,7 @@ Every target exposes every vendored skill, all six agents and both MCP servers t
 
 ## Goals and non-goals
 
-**Goals:** the reference profile loads at most half of today's description characters (RFC-0001/G-1, RFC-0001/C-1); the active set is a function of the project facts (RFC-0001/G-2); a new language, unit type or role is a row (RFC-0001/G-3, RFC-0001/C-5); every harness sees the same set (RFC-0001/C-2); a fact change applies offline (RFC-0001/C-3); updates still merge (RFC-0001/C-4); a newly vendored skill fails a check until it is classified (RFC-0001/C-6); agents and MCP servers go through the same table (RFC-0001/C-7); and a project that only gathers requirements can turn the coding skills off.
+**Goals:** the reference profile loads fewer description characters than today, at most 21,000 where RFC-0001/C-1 set half of today's (RFC-0001/G-1; D-8 says why the cap rose); the active set is a function of the project facts (RFC-0001/G-2); a new language, unit type or role is a row (RFC-0001/G-3, RFC-0001/C-5); every harness sees the same set (RFC-0001/C-2); a fact change applies offline (RFC-0001/C-3); updates still merge (RFC-0001/C-4); a newly vendored skill fails a check until it is classified (RFC-0001/C-6); agents and MCP servers go through the same table (RFC-0001/C-7); and a project that only gathers requirements can turn the coding skills off.
 
 **Non-goals:** user-level plugins (RFC-0001/C-8), which the harness does not own; `TODO.md` holds the question of whether the budget target should count them. Trimming vendored descriptions. Choosing the skills a new stack needs: each stack adds its own rows later. Rewording C-4 for vendored edits (RFC-0001/Q-1), which stays with the decider in `TODO.md`. A Claude Code session on a clone that cannot make symlinks: `.claude/skills` is already a text file there, and this design does not change that.
 
@@ -57,7 +57,11 @@ Every shipped skill, agent and server has exactly one row. The first rows, from 
 | --- | --- |
 | the chain, harness, writing and coding skills | `always` |
 | frontend and Figma, 9 skills; the `figma` server | `Frontend != none` |
-| .NET, 6 skills | `Language = C#` |
+| any .NET stack: 11 dotnet/skills skills | `Language = C#`, or `Runtime / package manager` is `.NET` or `dotnet` |
+| a .NET library: `dotnet-breaking-changes` | any .NET stack and `Unit type = library` |
+| a .NET service: `dotnet-webapi`, `optimizing-ef-core-queries`, `create-datadriven-aspnetcore` | any .NET stack and `Unit type` is `service` or `microservices` |
+| Blazor, 11 skills | `Frontend = Blazor` |
+| `vertical-slice` | `Language = C#` |
 | marketing, 9 skills | `Roles = marketing` |
 | `analytics`, `launch`, `product-marketing`, `pre-mortem` and `release-notes`, which both roles route | `Roles = marketing or Roles = product-manager` |
 | product management, 8 skills | `Roles = product-manager` |
@@ -168,7 +172,7 @@ Satisfies: RFC-0001/C-3, RFC-0001/C-4.
 - **Every row names an entry.** A row whose name is in no catalog, no skills folder and no MCP file is reported, so a renamed skill does not leave a dead row.
 - **A routed skill is in the catalog.** `everyRoutedSkillIsInstalled` accepts a skill that is in the catalog, active or not, since a profile may switch a routed skill off.
 - **The skills folder holds skills or generated links.** `skillsFolderHoldsSkillsNotLinks` becomes: every link under `.agents/skills` is untracked and points into the catalog; a tracked link is reported.
-- **The reference profile fits.** The same table runs `plan` on the RFC's reference profile (daemon, C#, no frontend, no tracker, roles engineer and devops) and fails above 14,300 description characters.
+- **The reference profile fits.** The same table runs `plan` on the RFC's reference profile (daemon, C#, no frontend, no tracker, roles engineer and devops) and fails above 21,000 description characters. RFC-0001/C-1 set 14,300; the cap was raised on 2026-12-17 when the .NET skills moved to the official dotnet/skills set, whose descriptions run 500 to 1,000 characters each against one line for those they replaced. The user chose to keep every general official .NET skill on for a .NET stack over keeping the cap.
 
 `readRoster` reads the catalog beside `.agents/skills`, so the notice and the frontmatter checks cover inactive skills too.
 
@@ -251,7 +255,7 @@ Each phase is a commit or a few, leaves every test passing, and reverts on its o
 
 ## Risks
 
-- R-1: the reference profile's headroom is about 900 characters, and one more always-on skill of average size uses half of it. The self-check in D-8 fails before a release does, and `plan` prints the margin.
+- R-1: the reference profile's headroom is 576 characters (20,424 of 21,000), less than one more always-on skill of average size. The cap covers the reference profile only: a C# service or a Blazor frontend loads more. The self-check in D-8 fails before a release does, and `plan` prints the margin.
 - R-2: a fresh clone that never ran a session hook or `apply` has no generated links, so a harness started without hooks sees only the project's own skills. Likely for a tool with no session-start wiring (Codex, Cursor). `session-start.js` covers Claude Code and OpenCode; `githooks-init.js` runs `apply` too, and the session brief tells the others to.
 - R-3: `npx skills experimental_install` may write through a link into the catalog, or replace the link with a folder. D-7 handles both: a write through the link updates the catalog in place, and a folder is collected. Settled in phase 4 on a scratch clone: it replaces the link with a folder.
 - R-4: Claude Code may ignore `disabledMcpjsonServers` in a project's shared settings. Checked on 2026-11-11 with `claude mcp list` on this checkout: it honours the list. Had it not, the adapter would have fallen back to removing the entry from `.mcp.json` and restoring it from the upstream's copy.
@@ -263,5 +267,5 @@ Each phase is a commit or a few, leaves every test passing, and reverts on its o
 - **`plan`** runs against a `files` repo view with a small table, facts and three skills, and its JSON is compared whole; the character count skips a user-only skill.
 - **Each adapter** runs against `repo-view` and `repo-edit`'s `mapEdit`: the MCP switches with a project's own disabled server kept, a non-JSON settings file left; links made, a link refused (`mapEdit` with links off) turning into a junction for a skill and a copy for an agent, a junction refused too turning into a copy, a tracked name shadowing, a second run changing nothing.
 - **Collect and migrate** run in `update-harness`'s tables against a fake upstream with a receipt: a vendored folder removed, a project's folder of the same name kept, an untracked lock-recorded folder collected.
-- **On this checkout**, in the same table: every shipped entry has one row, every row names an entry, and the reference profile fits under 14,300 with no fact left open.
+- **On this checkout**, in the same table: every shipped entry has one row, every row names an entry, and the reference profile fits under 21,000 with no fact left open.
 - **For real**, once per phase on this checkout: `plan` before and after, and in phase 4 a scratch target updated from 0.9.1, with `git status` clean afterwards.
