@@ -1,12 +1,12 @@
 # scripts/profiles.tsv: one row per skill, agent and MCP server the harness ships, saying when a project's facts make it active (SPEC-0004/D-1). Read through scripts/profiles.js, its one reader: `node scripts/profiles.js plan` prints what this clone's MEMORY.md selects.
 # Columns, tab-separated: name: the skill's folder, the agent's file without .md, or the MCP server's key | kind: skill, agent or mcp | when: always, or tests joined by " and " and clauses joined by " or ", a test being <fact> = <value> or <fact> != <value>. A fact is a MEMORY.md label (Language, Frontend, Issue tracker, Runtime / package manager, ...) or Roles. A test compares the first word of each comma- or slash-separated item of the fact's value, ignoring case: Language = C# holds for "C# 13". A fact the project has not answered makes its test true, so a profile only ever narrows what a project has.
 # Every skill, agent and server needs a row, as every vendored skill needs a licence row: an unclassified one stays active everywhere, and the harness tests fail until it has a row.
+add-aspire-to-blazor	skill	Frontend = Blazor
 ads	skill	Roles = marketing
 agent-browser	skill	always
 analytics	skill	Roles = marketing or Roles = product-manager
 analyze-feature-requests	skill	Roles = product-manager
-aspnet-core	skill	Language = C#
-aspnet-minimal-api-openapi	skill	Language = C#
+author-component	skill	Frontend = Blazor
 bdd-scenarios	skill	always
 brd	skill	always
 ci-cd-best-practices	skill	Roles = devops
@@ -15,20 +15,30 @@ code-review	skill	Language != none
 code-review-and-quality	skill	Language != none
 code-simplification	skill	Language != none
 codebase-design	skill	Language != none
+collect-user-input	skill	Frontend = Blazor
 competitor-profiling	skill	Roles = marketing
+configure-auth	skill	Frontend = Blazor
 content-strategy	skill	Roles = marketing
+convert-blazor-server-to-webapp	skill	Frontend = Blazor
+coordinate-components	skill	Frontend = Blazor
 copywriting	skill	Roles = marketing
+create-blazor-project	skill	Frontend = Blazor
+create-datadriven-aspnetcore	skill	Language = C# and Unit type = service or Language = C# and Unit type = microservices or Runtime / package manager = .NET and Unit type = service or Runtime / package manager = .NET and Unit type = microservices or Runtime / package manager = dotnet and Unit type = service or Runtime / package manager = dotnet and Unit type = microservices
 create-implementation-plan	skill	Language != none
+csharp-refactoring	skill	Language = C# or Runtime / package manager = .NET or Runtime / package manager = dotnet
 devops-engineer	skill	Roles = devops
 devops-rollout-plan	skill	Roles = devops
 discovery-interviews	skill	always
 docs-check	skill	always
 domain-modeling	skill	always
-dotnet-best-practices	skill	Language = C#
-dotnet-design-pattern-review	skill	Language = C#
-ef-core	skill	Language = C#
+dotnet-aot-compat	skill	Language = C# or Runtime / package manager = .NET or Runtime / package manager = dotnet
+dotnet-breaking-changes	skill	Language = C# and Unit type = library or Runtime / package manager = .NET and Unit type = library or Runtime / package manager = dotnet and Unit type = library
+dotnet-test-runner	skill	Language = C# or Runtime / package manager = .NET or Runtime / package manager = dotnet
+dotnet-testability	skill	Language = C# or Runtime / package manager = .NET or Runtime / package manager = dotnet
+dotnet-webapi	skill	Language = C# and Unit type = service or Language = C# and Unit type = microservices or Runtime / package manager = .NET and Unit type = service or Runtime / package manager = .NET and Unit type = microservices or Runtime / package manager = dotnet and Unit type = service or Runtime / package manager = dotnet and Unit type = microservices
 emails	skill	Roles = marketing
 feature-forge	skill	always
+fetch-and-send-data	skill	Frontend = Blazor
 figma	skill	Frontend != none
 figma-generate-design	skill	Frontend != none
 figma-implement-design	skill	Frontend != none
@@ -46,10 +56,17 @@ loop-me	skill	always
 loose-ends	skill	always
 marketing-plan	skill	Roles = marketing
 metrics-dashboard	skill	Roles = product-manager
+migrate-dotnet10-to-dotnet11	skill	Language = C# or Runtime / package manager = .NET or Runtime / package manager = dotnet
+migrate-dotnet8-to-dotnet9	skill	Language = C# or Runtime / package manager = .NET or Runtime / package manager = dotnet
+migrate-dotnet9-to-dotnet10	skill	Language = C# or Runtime / package manager = .NET or Runtime / package manager = dotnet
+migrate-nullable-references	skill	Language = C# or Runtime / package manager = .NET or Runtime / package manager = dotnet
+msbuild	skill	Language = C# or Runtime / package manager = .NET or Runtime / package manager = dotnet
 north-star-metric	skill	Roles = product-manager
 opportunity-solution-tree	skill	Roles = product-manager
+optimizing-ef-core-queries	skill	Language = C# and Unit type = service or Language = C# and Unit type = microservices or Runtime / package manager = .NET and Unit type = service or Runtime / package manager = .NET and Unit type = microservices or Runtime / package manager = dotnet and Unit type = service or Runtime / package manager = dotnet and Unit type = microservices
 outcome-roadmap	skill	Roles = product-manager
 pdd	skill	always
+plan-ui-change	skill	Frontend = Blazor
 ponytail	skill	Language != none
 ponytail-audit	skill	Language != none
 ponytail-debt	skill	Language != none
@@ -68,16 +85,20 @@ rfc	skill	always
 roadmap-prioritization	skill	Roles = product-manager
 sales-enablement	skill	Roles = marketing
 seo-audit	skill	Roles = marketing
+setup-local-sdk	skill	Language = C# or Runtime / package manager = .NET or Runtime / package manager = dotnet
 setup-matt-pocock-skills	skill	always
 social	skill	Roles = marketing
 spec	skill	always
+support-prerendering	skill	Frontend = Blazor
 tailwind-design-system	skill	Frontend != none
 tdd	skill	Language != none
 teach	skill	always
+thread-abort-migration	skill	Language = C# or Runtime / package manager = .NET or Runtime / package manager = dotnet
 to-questionnaire	skill	always
 to-tickets	skill	always
 trd	skill	always
 triage	skill	always
+use-js-interop	skill	Frontend = Blazor
 vercel-react-best-practices	skill	Frontend != none
 vercel-react-view-transitions	skill	Frontend != none
 vertical-slice	skill	Language = C#

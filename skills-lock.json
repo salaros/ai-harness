@@ -1,6 +1,12 @@
 {
   "version": 1,
   "skills": {
+    "add-aspire-to-blazor": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-blazor/skills/add-aspire-to-blazor/SKILL.md",
+      "computedHash": "de6f9849c778a9dbf9091b89ebde15511b79cd5ba3a0919dae8b0e6c8a09fb08"
+    },
     "ads": {
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
@@ -25,17 +31,11 @@
       "skillPath": "pm-product-discovery/skills/analyze-feature-requests/SKILL.md",
       "computedHash": "dbf58d384cdf248e5f11fcfddf2a00d9ea0913958cb600976a5d6b0e4b8e0023"
     },
-    "aspnet-core": {
-      "source": "openai/skills",
+    "author-component": {
+      "source": "dotnet/skills",
       "sourceType": "github",
-      "skillPath": "skills/.curated/aspnet-core/SKILL.md",
-      "computedHash": "192537b889ef60aba67db5f3c1f694e460fde9b6a45fb4c35ecab8e7710bfa67"
-    },
-    "aspnet-minimal-api-openapi": {
-      "source": "github/awesome-copilot",
-      "sourceType": "github",
-      "skillPath": "skills/aspnet-minimal-api-openapi/SKILL.md",
-      "computedHash": "2c4b990eba7b246b17c043a60b85f0910a98ce5e8aad13b92e34c260fdf23d4b"
+      "skillPath": "plugins/dotnet-blazor/skills/author-component/SKILL.md",
+      "computedHash": "a76769dd408baa91a188a1aa1d46997a4d7ae7dc672e80fa1af41b05b5b8f980"
     },
     "bdd-scenarios": {
       "source": "thebushidocollective/han",
@@ -85,11 +85,23 @@
       "skillPath": "skills/engineering/codebase-design/SKILL.md",
       "computedHash": "caea3cb8a8281ff829fd1a2b985044e77601b62f301adf43f689ccfc74c15f6f"
     },
+    "collect-user-input": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-blazor/skills/collect-user-input/SKILL.md",
+      "computedHash": "89ee342417c4dbf70e0f79c126502dd8601c6e4a0dae5390bc3a6ce17b4afda8"
+    },
     "competitor-profiling": {
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
       "skillPath": "skills/competitor-profiling/SKILL.md",
       "computedHash": "f51f41e1a794c82a4d4fcef8c5d81ee1119219362570d535ac3d1ec7b932709e"
+    },
+    "configure-auth": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-blazor/skills/configure-auth/SKILL.md",
+      "computedHash": "e853f20e0343792bfa4b62773239d1c0b3c5cbbb32802e7df40dadc5b5cf1b41"
     },
     "content-strategy": {
       "source": "coreyhaines31/marketingskills",
@@ -97,17 +109,47 @@
       "skillPath": "skills/content-strategy/SKILL.md",
       "computedHash": "cd3872b2e28fc59f6372e50ef5d583b02967de5eeaaff0557aa3e49848867696"
     },
+    "convert-blazor-server-to-webapp": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-aspnetcore/skills/convert-blazor-server-to-webapp/SKILL.md",
+      "computedHash": "70765d6cb49647799f3dbdc3a9775642de4c35463783cdf48525720ed83d7f34"
+    },
+    "coordinate-components": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-blazor/skills/coordinate-components/SKILL.md",
+      "computedHash": "0338fed651ae8149aa25556f59d7fb4d3f386b70f5d351e078088fc31f5de90e"
+    },
     "copywriting": {
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
       "skillPath": "skills/copywriting/SKILL.md",
       "computedHash": "c8c05158fddc8315dac0f163dd3bc2cd8a310b0ee63e23a13884f50ce6e5328d"
     },
+    "create-blazor-project": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-blazor/skills/create-blazor-project/SKILL.md",
+      "computedHash": "0c26826daedaa8b5560a58cef6ef2bdf2043dc49cbe5e9c26e0a7c53b8e09e8a"
+    },
+    "create-datadriven-aspnetcore": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-data/skills/create-datadriven-aspnetcore/SKILL.md",
+      "computedHash": "70d14926bc369e3ce2b914e23519a7996152fcd86d3be08626ac4643f5ec3925"
+    },
     "create-implementation-plan": {
       "source": "github/awesome-copilot",
       "sourceType": "github",
       "skillPath": "skills/create-implementation-plan/SKILL.md",
       "computedHash": "5c282fded01e40a7db621b0690513f62d179b600e0a271751e82cb0c9e1bcafc"
+    },
+    "csharp-refactoring": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet/skills/csharp-refactoring/SKILL.md",
+      "computedHash": "32a0247c73bc42649c6de7fd54ac0f7b4dadc4f6d0968b155a12aec58f669dfc"
     },
     "devops-engineer": {
       "source": "jeffallan/claude-skills",
@@ -133,23 +175,35 @@
       "skillPath": "skills/engineering/domain-modeling/SKILL.md",
       "computedHash": "336547f3ff285e822fc70b69b170dc58bceef9c8ed5fad18de0046287d6be837"
     },
-    "dotnet-best-practices": {
-      "source": "github/awesome-copilot",
+    "dotnet-aot-compat": {
+      "source": "dotnet/skills",
       "sourceType": "github",
-      "skillPath": "skills/dotnet-best-practices/SKILL.md",
-      "computedHash": "9ef94db7f06c167d544369817e5a4415eeb7886dcff0d47026837a1aada260e3"
+      "skillPath": "plugins/dotnet-upgrade/skills/dotnet-aot-compat/SKILL.md",
+      "computedHash": "61d074150b7d1c469388ba4d3264463ddd8639d0e99f61df18bf780957aecb94"
     },
-    "dotnet-design-pattern-review": {
-      "source": "github/awesome-copilot",
+    "dotnet-breaking-changes": {
+      "source": "dotnet/skills",
       "sourceType": "github",
-      "skillPath": "skills/dotnet-design-pattern-review/SKILL.md",
-      "computedHash": "0b2b93ae1950e075045546dcf8d5a0971eea77abc5707916c99033c334accf69"
+      "skillPath": "plugins/dotnet/skills/dotnet-breaking-changes/SKILL.md",
+      "computedHash": "539da90a5bb4b20a77a14966cedd730acb81551aabe1c7609b13ddccf7ad10ea"
     },
-    "ef-core": {
-      "source": "github/awesome-copilot",
+    "dotnet-test-runner": {
+      "source": "dotnet/skills",
       "sourceType": "github",
-      "skillPath": "skills/ef-core/SKILL.md",
-      "computedHash": "23f0a7c7e8c050337d67303f0af339da1ab8f0aa6a334f13112c3f85250c329c"
+      "skillPath": "plugins/dotnet-test/skills/dotnet-test-runner/SKILL.md",
+      "computedHash": "3d9097e936e97dee0d85d0e1a4f1d674cf47bd52330e6439f1a63fc7c7221805"
+    },
+    "dotnet-testability": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-test/skills/dotnet-testability/SKILL.md",
+      "computedHash": "e2636607ca704aa50751a9bd8a5e5386894c5be7575b2557964705aa1aed4618"
+    },
+    "dotnet-webapi": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-aspnetcore/skills/dotnet-webapi/SKILL.md",
+      "computedHash": "2aedc615b14b3027800a556a4bf0c28f28f21b09ffc7a546c3865f08a26b79b0"
     },
     "emails": {
       "source": "coreyhaines31/marketingskills",
@@ -162,6 +216,12 @@
       "sourceType": "github",
       "skillPath": "skills/feature-forge/SKILL.md",
       "computedHash": "c3ac2995e2ec8397457feeea97df88c2a89203083a574ff3799774c43e997c19"
+    },
+    "fetch-and-send-data": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-blazor/skills/fetch-and-send-data/SKILL.md",
+      "computedHash": "ffc6063b89c8ac64039cf8b256da05a7fdb951bf6d3d2928b401353bc83db88a"
     },
     "figma": {
       "source": "openai/skills",
@@ -265,6 +325,36 @@
       "skillPath": "pm-product-discovery/skills/metrics-dashboard/SKILL.md",
       "computedHash": "de39b1fd8a10868dbe5f07f972fd8aa7208173b17ed757e23cba297aab76ca2a"
     },
+    "migrate-dotnet10-to-dotnet11": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-upgrade/skills/migrate-dotnet10-to-dotnet11/SKILL.md",
+      "computedHash": "2214e8e8f99b96ff9f80c8a492399facab4409502740cd9c0eaf37be3dd6daa6"
+    },
+    "migrate-dotnet8-to-dotnet9": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/SKILL.md",
+      "computedHash": "b765e5c22e95f4665e3e556d9c5a957792f3218134e2dcf4ce66d46366ef44ff"
+    },
+    "migrate-dotnet9-to-dotnet10": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/SKILL.md",
+      "computedHash": "369111568ec40b48dd3830ea96d3b73f652ae38fd726ede3191cb8d2ce8ab2e9"
+    },
+    "migrate-nullable-references": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-upgrade/skills/migrate-nullable-references/SKILL.md",
+      "computedHash": "3c84efbf2a5a98ec76dc86acfc18009de9140dd1c7fd5bd168790c042ded47e9"
+    },
+    "msbuild": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet/skills/msbuild/SKILL.md",
+      "computedHash": "857d35abeeef13d9ea68deaae77d4228ea48586b4e028c7d73e9f35a5ef8611c"
+    },
     "north-star-metric": {
       "source": "phuryn/pm-skills",
       "sourceType": "github",
@@ -277,6 +367,12 @@
       "skillPath": "pm-product-discovery/skills/opportunity-solution-tree/SKILL.md",
       "computedHash": "f1c96dc763e1bc1887be7ad3db31670cd5e62aabc0b989591c8116f7e4fc062d"
     },
+    "optimizing-ef-core-queries": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-data/skills/optimizing-ef-core-queries/SKILL.md",
+      "computedHash": "14bd45305955f1592917ad2ef1e3791c65bf50dd5c654b03cb6342cd6ddfbaba"
+    },
     "outcome-roadmap": {
       "source": "phuryn/pm-skills",
       "sourceType": "github",
@@ -288,6 +384,12 @@
       "sourceType": "github",
       "skillPath": "skills/pdd/SKILL.md",
       "computedHash": "5862f8db219a336c8235c5745b962d48f97a2530a961ed19cb8005dbeca7e7ad"
+    },
+    "plan-ui-change": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-blazor/skills/plan-ui-change/SKILL.md",
+      "computedHash": "4a0b011071e8a0ae2ee964e5c75ac27e21218cdc8b3a22dd8f04a774bf89ee3f"
     },
     "ponytail": {
       "source": "dietrichgebert/ponytail",
@@ -391,6 +493,12 @@
       "skillPath": "skills/seo-audit/SKILL.md",
       "computedHash": "71435fbaf3622f1a6b16e20fda15f19aa8e285c9914fdeb92ac0a7612d6317bb"
     },
+    "setup-local-sdk": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet/skills/setup-local-sdk/SKILL.md",
+      "computedHash": "f5e8291284a307708b3fc878c125f3244db13e2b30cfa50a26439651435a4058"
+    },
     "setup-matt-pocock-skills": {
       "source": "mattpocock/skills",
       "sourceType": "github",
@@ -409,6 +517,12 @@
       "skillPath": "skills/spec/SKILL.md",
       "computedHash": "66251c10e729cb4160471c1d001dd740b1740798a85eafd7f993a070e2bdb3b7"
     },
+    "support-prerendering": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-blazor/skills/support-prerendering/SKILL.md",
+      "computedHash": "81bcb81d391e1566896ad499db8411c3927fe50ab659b2d042000b74939df3fe"
+    },
     "tailwind-design-system": {
       "source": "wshobson/agents",
       "sourceType": "github",
@@ -426,6 +540,12 @@
       "sourceType": "github",
       "skillPath": "skills/productivity/teach/SKILL.md",
       "computedHash": "d5f74fa9a34961cf4df339019f7cd1ebf84163cf8b789829be26342e5ceba5a1"
+    },
+    "thread-abort-migration": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-upgrade/skills/thread-abort-migration/SKILL.md",
+      "computedHash": "c1fd243b3b7f5a24d1f98cda6c70655cd1414373aad3a5f077a68e62c6a3fffa"
     },
     "to-questionnaire": {
       "source": "mattpocock/skills",
@@ -450,6 +570,12 @@
       "sourceType": "github",
       "skillPath": "skills/engineering/triage/SKILL.md",
       "computedHash": "363ca4f1b97ca5227d41d3973178ab301d7c498ba41b466dfe30b6163f6d72b5"
+    },
+    "use-js-interop": {
+      "source": "dotnet/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-blazor/skills/use-js-interop/SKILL.md",
+      "computedHash": "cf74367c69f82316f7e59a8551d1d71b0e4d0e354b2d61cb353873d15885465e"
     },
     "vercel-react-best-practices": {
       "source": "vercel-labs/agent-skills",

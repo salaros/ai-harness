@@ -168,7 +168,7 @@ Satisfies: RFC-0001/C-3, RFC-0001/C-4.
 - **Every row names an entry.** A row whose name is in no catalog, no skills folder and no MCP file is reported, so a renamed skill does not leave a dead row.
 - **A routed skill is in the catalog.** `everyRoutedSkillIsInstalled` accepts a skill that is in the catalog, active or not, since a profile may switch a routed skill off.
 - **The skills folder holds skills or generated links.** `skillsFolderHoldsSkillsNotLinks` becomes: every link under `.agents/skills` is untracked and points into the catalog; a tracked link is reported.
-- **The reference profile fits.** The same table runs `plan` on the RFC's reference profile (daemon, C#, no frontend, no tracker, roles engineer and devops) and fails above 14,300 description characters.
+- **The reference profile fits.** The same table runs `plan` on the RFC's reference profile (daemon, C#, no frontend, no tracker, roles engineer and devops) and fails above 21,000 description characters. RFC-0001/C-1 set 14,300; the cap was raised on 2026-12-17 when the .NET skills moved to the official dotnet/skills set, whose descriptions run 500 to 1,000 characters each against one line for those they replaced. The user chose to keep every general official .NET skill on for a .NET stack over keeping the cap.
 
 `readRoster` reads the catalog beside `.agents/skills`, so the notice and the frontmatter checks cover inactive skills too.
 
@@ -263,5 +263,5 @@ Each phase is a commit or a few, leaves every test passing, and reverts on its o
 - **`plan`** runs against a `files` repo view with a small table, facts and three skills, and its JSON is compared whole; the character count skips a user-only skill.
 - **Each adapter** runs against `repo-view` and `repo-edit`'s `mapEdit`: the MCP switches with a project's own disabled server kept, a non-JSON settings file left; links made, a link refused (`mapEdit` with links off) turning into a junction for a skill and a copy for an agent, a junction refused too turning into a copy, a tracked name shadowing, a second run changing nothing.
 - **Collect and migrate** run in `update-harness`'s tables against a fake upstream with a receipt: a vendored folder removed, a project's folder of the same name kept, an untracked lock-recorded folder collected.
-- **On this checkout**, in the same table: every shipped entry has one row, every row names an entry, and the reference profile fits under 14,300 with no fact left open.
+- **On this checkout**, in the same table: every shipped entry has one row, every row names an entry, and the reference profile fits under 21,000 with no fact left open.
 - **For real**, once per phase on this checkout: `plan` before and after, and in phase 4 a scratch target updated from 0.9.1, with `git status` clean afterwards.
