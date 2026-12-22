@@ -4,6 +4,7 @@
 // runs against a repo held in memory, so a document here never touches the disk.
 const fs = require("fs");
 const path = require("path");
+const chainTable = require("../../../../scripts/chain-table");
 const lib = require("../../lib");
 const docsCheck = require("../../../../scripts/docs-check");
 const stagedDocs = require("../../../../scripts/check-staged-docs");
@@ -16,7 +17,9 @@ exports.chainMembership = function chainMembership(t) {
     const rows = [
         ["docs/brd/0001-x.md", true, "a document under docs/"],
         ["docs/README.md", true, "any Markdown under docs/"],
-        ["AGENTS.md", true, "the table that defines the stages"],
+        [chainTable.FILE, true, "the skill whose table defines the stages"],
+        [".agents/skills/docs-chain/SKILL.md", true, "a project's own copy of that skill"],
+        ["AGENTS.md", false, "AGENTS.md, which held the table once"],
         ["MEMORY.md", true, "MEMORY.md, whose Requirements line enters the chain"],
         ["INTENT.md", true, "INTENT.md"],
         ["docs/diagram.png", false, "a file under docs/ that is not Markdown"],
@@ -60,12 +63,12 @@ exports.sourceDecisions = function sourceDecisions(t) {
     });
 };
 
-// A repo as docs-check reads it, held in memory (scripts/repo-view.js): this checkout's AGENTS.md,
+// A repo as docs-check reads it, held in memory (scripts/repo-view.js): this checkout's docs-chain skill,
 // so the real stage table decides, an empty SKILL.md for each skill it names, and `files`
 // (repo-relative path -> lines) and nothing else. A case names every file it depends on, a source
 // it cites included, and nothing touches the disk.
 function chainView(files = {}) {
-    const map = { "AGENTS.md": fs.readFileSync(path.join(lib.checkout, "AGENTS.md"), "utf8") };
+    const map = { "AGENTS.md": "# Agents\n", [chainTable.FILE]: fs.readFileSync(path.join(lib.checkout, chainTable.FILE), "utf8") };
     for (const s of docsCheck.readChain(repoView.worktree(lib.checkout)).stages)
         for (const skill of s.skills) map[`.agents/skills/${skill}/SKILL.md`] = "";
     for (const [rel, lines] of Object.entries(files)) map[rel] = [].concat(lines).join("\n") + "\n";
@@ -248,7 +251,7 @@ exports.smallestDocumentsAreWhatDocsCheckDemands = function smallestDocumentsAre
 // rule, and a value the parser does not know is reported rather than guessed at.
 exports.readChainCitesAndStatus = function readChainCitesAndStatus(t) {
     const table = (header, rows) => repoView.fromMap({
-        "AGENTS.md": [header, header.replace(/[^|]+/g, " --- "), ...rows].join("\n") + "\n",
+        [chainTable.FILE]: [header, header.replace(/[^|]+/g, " --- "), ...rows].join("\n") + "\n",
     });
     const legacy = docsCheck.readChain(table("| Stage | Answers | Lives in | Skill |",
         ["| BRD | why | `docs/brd/` | |", "| ADR | decisions | `docs/adr/` | |"]));
@@ -337,10 +340,10 @@ exports.docsCheckIntentShape = function docsCheckIntentShape(t) {
     }
 };
 
-// The stage table in AGENTS.md has one parser, readChain(), and anything that needs the pipeline
+// The stage table in the docs-chain skill has one parser, readChain(), and anything that needs the pipeline
 // builds on it rather than reading the table again. Pin what it promises those callers: every row
 // in table order, document stages carrying the folder their name implies.
-// Written out rather than read from AGENTS.md on purpose: a test that asks the parser what the
+// Written out rather than read from the skill on purpose: a test that asks the parser what the
 // table says and then checks the answer against the table proves only that reading twice gives the
 // same answer. This is the expectation the parser is held to, so reordering the table without
 // meaning to fails here. Reordering it on purpose is an edit to this line as well.
@@ -602,4 +605,29 @@ exports.glossaryOfAPortalWithoutTerms = function glossaryOfAPortalWithoutTerms(t
     t.ok(legacy.glossary && legacy.glossary.terms.length === 1, "terms still in CONTEXT.md are the glossary until they move", JSON.stringify(legacy.glossary));
     t.ok(old.includes("Read live from `CONTEXT.md`.") && old.includes('## <span id="term-invoice"></span>Invoice') && old.includes("\nAvoid: receipt."),
         "and the page renders them, naming the file and the words to avoid", old);
+};
+
+// The table is read from the skill a harness loads: the catalog's through its generated link, or the
+// project's own copy where .agents/skills holds a folder instead (ADR-0009/D-3).
+exports.theChainTableHasOneHome = function theChainTableHasOneHome(t) {
+    const table = stage => `| Stage | Lives in |\n| --- | --- |\n| ${stage} | \`docs/${stage.toLowerCase()}/\` |\n`;
+    const own = ".agents/skills/docs-chain";
+    const shipped = { [chainTable.FILE]: table("BRD"), "AGENTS.md": table("PRD") };
+    for (const [files, want, why] of [
+        [shipped, "BRD", "the catalog's table is read, and one left in AGENTS.md is not"],
+        [{ ...shipped, [own]: { link: "../catalog/skills/docs-chain" } }, "BRD", "the generated link changes nothing"],
+        [{ ...shipped, [`${own}/SKILL.md`]: table("ADR") }, "ADR", "a project's own copy of the skill wins"],
+        [{ "AGENTS.md": table("PRD") }, "", "with no skill there is no table, wherever else one is"],
+    ]) {
+        const { stages, problems } = docsCheck.readChain(repoView.fromMap(files));
+        t.ok(stages.map(s => s.stage).join() === want && !!problems.length === !want, `readChain: ${why}`, JSON.stringify({ stages, problems }));
+    }
+
+    const text = "# A\n\nintro\n\nBRD → PRD\n\n" + table("BRD") + "\nafter\n";
+    const block = chainTable.block(text);
+    t.ok(block.text === "BRD → PRD\n\n" + table("BRD"), "chain table: the block takes the line of arrows with it", JSON.stringify(block));
+    t.ok(chainTable.swap(text, block.text) === text && chainTable.swap(text, "x\n") === "# A\n\nintro\n\nx\n\nafter\n",
+        "chain table: swapping the block touches nothing around it", chainTable.swap(text, "x\n"));
+    t.ok(chainTable.block("prose\n\n" + table("BRD")).text === table("BRD") && chainTable.block("# A\n") === null,
+        "chain table: a table with no arrows is the table alone, and a text with none has no block");
 };

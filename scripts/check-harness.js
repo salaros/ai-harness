@@ -6,7 +6,7 @@
 // in agreement, every Git hook executable and still a two-line wrapper, each hook launcher in
 // .claude/settings.json the text this file writes, the hook table in .agents/README.md naming every
 // hook that launcher table wires, every vendored skill attributed and on disk, the
-// chain table in AGENTS.md readable, one reader for the stacks table, the acceptance workflow
+// chain table in the docs-chain skill readable and AGENTS.md without a second one, one reader for the stacks table, the acceptance workflow
 // proving every runner that table names, and the docs portal reading the chain model rather than
 // walking docs/ itself, the harness scripts CommonJS whatever the project's package.json declares,
 // CLAUDE.md importing AGENTS.md, and no steering file sending its reader to CONTEXT.md for terms
@@ -33,6 +33,7 @@ const { HOOKS } = require("./githook");
 const skills = require("./skills");
 const stacks = require("./stacks");
 const repoView = require("./repo-view");
+const chainTable = require("./chain-table");
 
 // What the invariants below read, as the path a harness reports for an edit: an exact file, or a
 // prefix ending in / for everything under it. check-edit.js runs this script for an edit to any of
@@ -370,13 +371,18 @@ function everyCatalogEntryHasAProfileRow(t, repo) {
     t.ok(!dead.length, "every skill and agent row in scripts/profiles.tsv names one this repo has", dead.join(", "));
 }
 
-// docs-check reads the stages of the documentation chain out of the table in AGENTS.md, so a table
-// it cannot read turns every document check into a problem about the table. AGENTS.md reconciles on
-// every update, and a merge that mangles the table is exactly what a harness invariant is for.
+// docs-check reads the stages of the documentation chain out of the table in the docs-chain skill, so
+// a table it cannot read turns every document check into a problem about the table. The skill's file
+// is merged on every update, and a merge that mangles the table is exactly what a harness invariant is
+// for. AGENTS.md held the table before the skill did, and a copy left there is one every session reads
+// and no script does.
 function chainTableIsReadable(t, repo) {
-    if (!repo.isFile("AGENTS.md")) { t.skip("chain table: no AGENTS.md"); return; }
-    const { stages, problems } = docsCheck.readChain(repo);
-    t.ok(!problems.length && stages.length > 0, "the chain table in AGENTS.md is readable", problems.join("\n"));
+    const agents = repo.read("AGENTS.md");
+    if (agents === null) { t.skip("chain table: no AGENTS.md"); return; }
+    const { file, stages, problems } = docsCheck.readChain(repo);
+    t.ok(!problems.length && stages.length > 0, `the chain table in ${file} is readable`, problems.join("\n"));
+    t.ok(chainTable.headerAt(agents.split(/\r?\n/)) < 0, "AGENTS.md holds no second chain table",
+        `the table lives in ${file}: move any edit of yours there and delete the one in AGENTS.md`);
 }
 
 // scripts/stacks.tsv has one reader, scripts/stacks.js, and every script that wants a stack asks it

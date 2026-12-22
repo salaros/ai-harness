@@ -10,7 +10,7 @@
 .agents/hooks/check-edit.js	claude-no-path.json	0	-	nothing to check	a payload with no file path is ignored and says so
 .agents/hooks/check-edit.js	claude-bad-doc.json	2	plant docs/brd/9999-hook-test.md # Wrong heading	first heading must start with	a chain document with a wrong heading fails docs-check
 .agents/hooks/check-edit.js	claude-good-js.json	0	-	-	a valid JavaScript file passes
-.agents/hooks/check-edit.js	claude-agents-md.json	0	-	-	editing AGENTS.md runs docs-check, whose table it holds
+.agents/hooks/check-edit.js	claude-docs-chain.json	0	-	-	editing the docs-chain skill runs docs-check, whose table it holds
 .agents/hooks/check-edit.js	claude-docs-readme.json	0	-	-	a non-chain Markdown file under docs/ passes docs-check
 .agents/hooks/check-edit.js	claude-intent-md.json	2	plant INTENT.md # Intent	first heading must be "# INTENT.md"	an INTENT.md without its required title fails docs-check
 .agents/hooks/check-edit.js	claude-glossary.json	2	plant GLOSSARY.md **Invoice**:	is not a well-formed glossary	a GLOSSARY.md with no title and a term nobody defined fails the glossary check

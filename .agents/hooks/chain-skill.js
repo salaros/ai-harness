@@ -2,7 +2,7 @@
 // .agents/hooks/chain-skill.js
 // Runs before the harness creates a file, and asks for the skill that stage of the chain is written
 // with: a PRD with `prd`, an ADR with `grill-with-docs`, a new module with `implement` and
-// `codebase-design`. AGENTS.md's chain table is where the mapping lives, and this hook reads it
+// `codebase-design`. The docs-chain skill's table is where the mapping lives, and this hook reads it
 // there rather than keeping a copy, so a project that renames a stage's skill renames it once.
 // Only a creation fires it. A file that already exists is being edited, and an edit is work the
 // skill has already shaped or work too small to reach for it; asking on every edit would make a

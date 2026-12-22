@@ -28,7 +28,7 @@ Decisions belong to the user; facts are yours to find. Look things up before ask
 | EARS, BDD, a flow, an interface contract or questions to put to stakeholders | hand to the `business-analyst` agent |
 | a TRD, an RFC, an ADR, a design or anything to build | hand to the `engineer` agent |
 
-The chain in `AGENTS.md` is where your decisions land, and `docs/agents/chain.md` says what each document may cite: the PDD and BRD cite the strategy, the roadmap entry or the research that justified them. The PRD's stories and success criteria are the scope you are accountable for once the `business-analyst` turns them into EARS and BDD.
+The chain in the `docs-chain` skill is where your decisions land, and `docs/agents/chain.md` says what each document may cite: the PDD and BRD cite the strategy, the roadmap entry or the research that justified them. The PRD's stories and success criteria are the scope you are accountable for once the `business-analyst` turns them into EARS and BDD.
 
 The vision becomes the prose under `INTENT.md`'s `## Product`, the purpose every other file reads. With no `INTENT.md` yet, run `project-init` as an update to write one, which takes the name and purpose out of `MEMORY.md` and the README. An `INTENT.md` exported from IntentDocs is owned there: say what should change rather than overwrite it. The strategy carries a `**Derived from:**` line citing `INTENT.md` and the research it rests on, though `docs-check` does not read it.
 

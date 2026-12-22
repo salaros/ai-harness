@@ -14,28 +14,9 @@ The `project-init` skill writes both, and a clone without `MEMORY.md` is unconfi
 
 ## Documentation
 
-Business requirements become code through one chain, each stage refining the one before it and written with one skill:
+Business requirements become code through one chain of documents, PDD to code, each stage refining the one before it and written with one skill. The `docs-chain` skill holds the table of stages, with each one's folder and skill. Load it before writing or editing any document of the chain, or to find which document comes next; if your harness surfaces no skills, read `.agents/catalog/skills/docs-chain/SKILL.md`.
 
-PDD → BRD → PRD → TRD → EARS → BDD → RFC → ADR → SPEC → TDD → IPLAN → Code
-
-| Stage | Answers | Lives in | Cites | Status | Skill |
-| --- | --- | --- | --- | --- | --- |
-| PDD | whether the opportunity is worth pursuing at all | `docs/pdd/` | backwards or source | Draft, **Go**, No-go, Parked | `pdd` |
-| BRD | why the business wants it, and how it will know it worked | `docs/brd/` | backwards or source | | `brd` |
-| PRD | what the product does for whom | `docs/prd/` | backwards | | `prd` |
-| TRD | what the system must satisfy technically, each requirement measurable | `docs/trd/` | backwards or source | | `trd` |
-| EARS | each requirement as one testable "shall" statement | `docs/ears/` | backwards | | `feature-forge` |
-| BDD | behaviour as Given/When/Then scenarios | `docs/bdd/` | backwards | | `bdd-scenarios` |
-| RFC | how to solve a technical problem, argued out between options | `docs/rfc/` | any | Draft, Open, **Accepted**, Rejected, Withdrawn, Superseded | `rfc` |
-| ADR | decisions that are hard to reverse | `docs/adr/` | any | | `grill-with-docs` |
-| SPEC | the technical design that satisfies the requirements | `docs/spec/` | backwards | | `spec` |
-| TDD | the failing tests that pin the behaviour | `tests/` | | | `tdd` |
-| IPLAN | ordered implementation steps | `.scratch/` | | | `create-implementation-plan`; `to-tickets` publishes it to the issue tracker, if any |
-| Code | | `src/` | | | `implement`, `codebase-design` |
-
-Before writing or editing any document of the chain, read `docs/agents/chain.md`: document IDs, the `**Derived from:**` line every document carries, what counts as a source, which stages a prototype skips. `node scripts/docs-check.js` enforces all of it and the `docs-check` skill repairs what it reports; the `pre-commit` hook blocks a commit that breaks the chain.
-
-The chain skills vendored from salaros/skills are written to stand alone, so each hands off by naming the next document rather than a skill: write that document with the skill this table gives its stage. `docs/agents/chain.md` names them and says how they work here.
+`docs/agents/chain.md` holds the rules: document IDs, the `**Derived from:**` line every document carries, what counts as a source, which stages a prototype skips. `node scripts/docs-check.js` enforces all of it and the `docs-check` skill repairs what it reports; the `pre-commit` hook blocks a commit that breaks the chain.
 
 ## Skills
 

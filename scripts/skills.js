@@ -20,6 +20,7 @@ const fs = require("fs");
 const path = require("path");
 const lib = require("./lib");
 const repoView = require("./repo-view");
+const chainTable = require("./chain-table");
 const repoEdit = require("./repo-edit");
 
 const SKILLS = ".agents/skills", AGENTS = ".agents/agents", LOCK = "skills-lock.json";
@@ -211,9 +212,10 @@ function readRoster(view) {
     const routing = readRouting(view);
     // AGENTS.md is loaded by every session, agent or not, so a skill it names is reached without any
     // agent routing it: the four that suit any kind of work, and `git-commit`. Reporting those as
-    // routed nowhere would bury the case the column is for, a skill nothing at all points at.
-    const agentsMd = view.read("AGENTS.md");
-    const everywhere = agentsMd === null ? new Set() : named(agentsMd);
+    // routed nowhere would bury the case the column is for, a skill nothing at all points at. The
+    // same goes for the skills the documentation chain gives its stages: AGENTS.md sends every
+    // session to the docs-chain skill, whose table names them.
+    const everywhere = named([view.read("AGENTS.md"), view.read(chainTable.fileIn(view))].filter(Boolean).join("\n"));
     // One skill per name: what .agents/skills holds, which is what a harness reads, and the catalog's
     // for a name it lacks. `active` is whether a harness sees it at all (SPEC-0004/D-6).
     const active = new Set(entries.filter(e => (e.hasSkillMd || e.link) && e.folder.startsWith(`${SKILLS}/`)).map(e => e.name));

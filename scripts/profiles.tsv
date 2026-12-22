@@ -29,6 +29,7 @@ csharp-refactoring	skill	Language = C# or Runtime / package manager = .NET or Ru
 devops-engineer	skill	Roles = devops
 devops-rollout-plan	skill	Roles = devops
 discovery-interviews	skill	always
+docs-chain	skill	always
 docs-check	skill	always
 domain-modeling	skill	always
 dotnet-aot-compat	skill	Language = C# or Runtime / package manager = .NET or Runtime / package manager = dotnet

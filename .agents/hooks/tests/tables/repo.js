@@ -5,6 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
+const chainTable = require("../../../../scripts/chain-table");
 const lib = require("../../lib");
 const docsCheck = require("../../../../scripts/docs-check");
 const stagedDocs = require("../../../../scripts/check-staged-docs");
@@ -43,13 +44,13 @@ exports.repoViewDecisions = function repoViewDecisions(t) {
 // disagree, each way round, with a source the documents cite only on disk.
 exports.stagedChainDecisions = function stagedChainDecisions(t) {
     const git = (dir, ...args) => spawnSync("git", args, { cwd: dir, encoding: "utf8" });
-    const agents = fs.readFileSync(path.join(lib.checkout, "AGENTS.md"), "utf8");
+    const table = fs.readFileSync(path.join(lib.checkout, chainTable.FILE), "utf8");
     const brd = text("# BRD-0001: Billing", "", "**Derived from:** .scratch/interview.md", "", "- BR-1: Bill monthly.");
     const skillFiles = Object.fromEntries(docsCheck.readChain(repoView.worktree(lib.checkout))
         .stages.flatMap(s => s.skills).map(s => [`.agents/skills/${s}/SKILL.md`, ""]));
-    withRoot({ "AGENTS.md": agents, ...skillFiles, ".scratch/interview.md": "notes\n", "docs/brd/0001-billing.md": brd }, dir => {
+    withRoot({ [chainTable.FILE]: table, ...skillFiles, ".scratch/interview.md": "notes\n", "docs/brd/0001-billing.md": brd }, dir => {
         if (git(dir, "init", "-q").status !== 0) { t.skip("staged chain: git is not available"); return; }
-        git(dir, "add", "AGENTS.md", "docs");
+        git(dir, "add", chainTable.FILE, "docs");
         const docFile = path.join(dir, "docs", "brd", "0001-billing.md");
         const check = () => stagedDocs.check(dir, ["docs/brd/0001-billing.md"]);
 
@@ -79,8 +80,8 @@ exports.stagedChainDecisions = function stagedChainDecisions(t) {
             view.list("docs/brd").join());
         t.ok(view.read("MEMORY.md") === null, "staged view: a chain file neither staged nor on disk reads null");
 
-        const modes = repoView.indexModes(dir, ["AGENTS.md"]);
-        t.ok(modes && modes.length === 1 && modes[0].file === "AGENTS.md" && !modes[0].link && !modes[0].exec && /^[0-9a-f]{40,64}$/.test(modes[0].object),
+        const modes = repoView.indexModes(dir, [chainTable.FILE]);
+        t.ok(modes && modes.length === 1 && modes[0].file === chainTable.FILE && !modes[0].link && !modes[0].exec && /^[0-9a-f]{40,64}$/.test(modes[0].object),
             "indexModes: a plain file, with its blob", JSON.stringify(modes));
     });
     withRoot({ "docs/brd/0001-x.md": "x\n" }, dir => {

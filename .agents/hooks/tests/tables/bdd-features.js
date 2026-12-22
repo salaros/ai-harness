@@ -6,6 +6,7 @@
 // cannot run is named rather than written out as a feature file nothing executes.
 const fs = require("fs");
 const path = require("path");
+const chainTable = require("../../../../scripts/chain-table");
 const lib = require("../../lib");
 const { withRoot, text } = require("../fixtures");
 
@@ -72,7 +73,7 @@ exports.bddFeatureFolder = function bddFeatureFolder(t) {
     if (!fs.existsSync(SCRIPT)) { t.skip("bdd-features: no scripts/bdd-features.js here"); return; }
     const { features, compare, apply, MARK } = require(SCRIPT);
     withRoot({
-        "AGENTS.md": table("| EARS | requirements | `docs/ears/` | backwards | | |", BDD_ROW),
+        [chainTable.FILE]: table("| EARS | requirements | `docs/ears/` | backwards | | |", BDD_ROW),
         "docs/bdd/0001-checkout.md": doc(FEATURE),
         "docs/bdd/0002-broken.md": doc(["Feature: Broken", "", "Scenario: No id"]),
         "tests/features/0009-gone.feature": `# Generated from docs/bdd/0009-gone.md ${MARK}.\n\nFeature: Gone\n`,
@@ -99,13 +100,13 @@ exports.bddFeatureFolder = function bddFeatureFolder(t) {
         t.ok(elsewhere.files[0].file === "tests/Acme.Acceptance/Features/0001-checkout.feature", "--out moves the folder", elsewhere.files[0].file);
     });
 
-    withRoot({ "AGENTS.md": table("| PRD | what | `docs/prd/` | backwards | | |") }, root => {
+    withRoot({ [chainTable.FILE]: table("| PRD | what | `docs/prd/` | backwards | | |") }, root => {
         const r = features(root);
         t.ok(!r.files.length && r.problems.some(p => p.includes("no BDD stage")),
             "a chain table without a BDD stage is reported rather than extracting nothing in silence", r.problems.join("\n"));
     });
 
-    withRoot({ "AGENTS.md": table("| BDD | behaviour | `docs/scenarios/` | backwards | | |"), "docs/scenarios/0001-checkout.md": doc(FEATURE) }, root => {
+    withRoot({ [chainTable.FILE]: table("| BDD | behaviour | `docs/scenarios/` | backwards | | |"), "docs/scenarios/0001-checkout.md": doc(FEATURE) }, root => {
         const r = features(root);
         t.ok(r.files.map(f => f.file).join() === "tests/features/0001-checkout.feature" && !r.problems.length,
             "the stage is found by its name in the table, whatever folder the table gives it", `${r.files.map(f => f.file).join()}\n${r.problems.join("\n")}`);
@@ -118,7 +119,7 @@ exports.bddShapeIsAChainRule = function bddShapeIsAChainRule(t) {
     if (!fs.existsSync(SCRIPT)) { t.skip("bdd-features: no scripts/bdd-features.js here"); return; }
     const docsCheck = require(path.join(lib.checkout, "scripts", "docs-check.js"));
     withRoot({
-        "AGENTS.md": table("| PRD | what | `docs/prd/` | backwards | | |", BDD_ROW),
+        [chainTable.FILE]: table("| PRD | what | `docs/prd/` | backwards | | |", BDD_ROW),
         "docs/prd/0001-checkout.md": text("# PRD-0001: Checkout", "", "**Derived from:** https://example.com/brief", "", "```gherkin", "Scenario: not a BDD document, so not held to the shape", "```"),
         "docs/bdd/0001-checkout.md": text("# BDD-0001: Checkout", "", "**Derived from:** PRD-0001", "", "```gherkin", ...FEATURE, "```"),
         "docs/bdd/0002-unnumbered.md": text("# BDD-0002: Refund", "", "**Derived from:** PRD-0001", "", "```gherkin", "Feature: Refund", "", "Scenario: No id", "```"),

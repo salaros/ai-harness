@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // scripts/bdd-features.js
 // Writes the BDD stage out as Gherkin feature files a runner can execute. Each document of the stage
-// the chain table in AGENTS.md names BDD (docs/bdd/NNNN-<slug>.md) is the record: this takes every
+// the chain table names BDD (docs/bdd/NNNN-<slug>.md) is the record: this takes every
 // ```gherkin block in it, in order, and writes them as one <out>/NNNN-<slug>.feature with a header
 // saying where it came from, so Reqnroll, cucumber-js or pytest-bdd run the scenarios the document
 // holds and nobody edits a copy. The output folder is this script's own: a stale file it wrote for a
@@ -32,9 +32,9 @@ const DEFAULT_OUT = "tests/features";
 // documents refused. The chain is read the way docs-check reads it, so a file name the chain rejects
 // is reported here too rather than written under a name nothing cites.
 function features(root, out = DEFAULT_OUT) {
-    const { stages, docs, problems: chain } = docsCheck.readDocs(root);
+    const { table, stages, docs, problems: chain } = docsCheck.readDocs(root);
     const stage = stages.find(s => s.stage === STAGE);
-    if (!stage) return { out, files: [], problems: [...chain.filter(p => p.includes("chain table")), `AGENTS.md: the chain table has no ${STAGE} stage, so there is nothing to extract`] };
+    if (!stage) return { out, files: [], problems: [...chain.filter(p => p.includes("chain table")), `${table}: the chain table has no ${STAGE} stage, so there is nothing to extract`] };
     const dir = `docs/${stage.folder}/`;
     const problems = chain.filter(p => p.startsWith(dir) || p.includes("chain table"));
     const files = [];

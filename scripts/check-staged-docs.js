@@ -2,7 +2,7 @@
 // scripts/check-staged-docs.js
 // Runs the documentation chain check over what is about to be committed. Reads the staged paths on
 // stdin, one per line, and does nothing unless one of them belongs to the chain (Markdown under
-// docs/, AGENTS.md whose table defines the stages, MEMORY.md whose Requirements line enters it, or
+// docs/, the docs-chain skill whose table defines the stages, MEMORY.md whose Requirements line enters it, or
 // INTENT.md, whose required sections docs-check verifies when a project has one).
 // It checks the *index*, not the working tree: the commit records the staged content, so a document
 // half-fixed on disk must not pass and a break staged without saving must not slip through. The

@@ -36,6 +36,7 @@ const projectFacts = require("./project-facts");
 const repoView = require("./repo-view");
 const repoEdit = require("./repo-edit");
 const installPolicy = require("./install-policy");
+const chainTable = require("./chain-table");
 const entry = require("./plan-entry");
 
 const TEMPLATE = "https://github.com/salaros/ai-harness.git";
@@ -386,6 +387,21 @@ function settleDropped(text) {
     return { text: out, conflicts: conflicts > 0, failed: false };
 }
 
+// The chain table a project edited while AGENTS.md held it, on its way to the skill that holds it now
+// (install-policy.js, carryChain), or null. Once the skill's file is in the target the table has moved,
+// and --adopt takes the upstream's copy of everything, edits or not.
+const AGENTS_MD = "AGENTS.md";
+function carriedChain({ upstream, target, atHead, base, options }) {
+    const raw = target.read(AGENTS_MD);
+    if (options.adopt || raw === null || target.exists(chainTable.FILE)) return null;
+    const ours = lib.toLf(raw);
+    const theirs = contentOf(atHead, chainTable.FILE);
+    if (theirs === null || !chainTable.block(ours)) return null;
+    const was = (base !== null ? contentOf(upstream.at(base), AGENTS_MD) : null) ?? recoverBase(upstream, AGENTS_MD, ours);
+    const moved = installPolicy.carryChain({ ours, base: was, theirs }, threeWay);
+    return moved && { ...moved, agents: lib.asFound(moved.agents, lib.isCrlf(raw)) };
+}
+
 // ---------------------------------------------------------------- the plan
 //
 // Everything a run will do to the target, decided before anything is written: an install rewrites
@@ -438,6 +454,9 @@ function plan({ upstream, target, rows, head, ref, previous, options, stamp = {}
     // the mode column says.
     const files = atHead.modes();
     const skills = [];
+    const carried = carriedChain({ upstream, target, atHead, base, options });
+    if (carried) notices.push(`${chainTable.FILE}: your edits to the chain table in AGENTS.md were merged in here, where the table lives now`
+        + (carried.conflicts ? "; settle the conflict markers in it" : ""));
     add(entry.heading(`${files.length} path(s) in ${ref} at ${head.slice(0, 8)}`));
     for (const row of files) {
         const { file, link: isLink, exec, mode: m } = row;
@@ -478,9 +497,13 @@ function plan({ upstream, target, rows, head, ref, previous, options, stamp = {}
             else line("merged", "merged", { link: to, replace: true });
             continue;
         }
+        if (carried && file === chainTable.FILE) {
+            line(carried.conflicts ? "CONFLICT" : "table moved here", carried.conflicts ? "conflicted" : "merged", { write: carried.table });
+            continue;
+        }
         const { outcome, bucket, notice, silent, ...act } = installPolicy.decide(policy,
             { exists, theirs, hasBase: base !== null, adopt: options.adopt, asked }, {
-                held: () => Buffer.isBuffer(theirs) ? target.bytes(file) : target.read(file),
+                held: () => carried && file === AGENTS_MD ? carried.agents : Buffer.isBuffer(theirs) ? target.bytes(file) : target.read(file),
                 base: () => contentOf(upstream.at(base), file),
                 // A seed file the recorded commit already shipped was laid down then. isFile, not a
                 // read: whether a commit holds a path is a question its listing already answers.

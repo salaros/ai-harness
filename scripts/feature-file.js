@@ -22,7 +22,7 @@
 const WRITER = "scripts/bdd-features.js";
 const MARK = `by ${WRITER}`;
 
-// The stage this rule holds, by the name the chain table in AGENTS.md gives it. Every caller finds
+// The stage this rule holds, by the name the chain table (scripts/chain-table.js) gives it. Every caller finds
 // the stage by this name and takes its folder from the table, so the folder is written nowhere here.
 const STAGE = "BDD";
 

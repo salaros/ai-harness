@@ -9,9 +9,10 @@
 // tests/tables/, one file per module, for checks that do not fit that shape (add a new one there,
 // not as a block below).
 // A case with no setup runs against this checkout. A case with one runs against a temp root instead,
-// seeded with the two files the scripts read from any root (AGENTS.md for the chain table,
-// scripts/stacks.tsv for the stacks) plus whatever it plants, and removed afterwards: a plant written
-// into this checkout would, in an installed repo, overwrite the project's own TODO.md or lock file.
+// seeded with the files the scripts read from any root (the docs-chain skill for the chain table,
+// scripts/stacks.tsv for the stacks, AGENTS.md as a file to name) plus whatever it plants, and
+// removed afterwards: a plant written into this checkout would, in an installed repo, overwrite the
+// project's own TODO.md or lock file.
 // Every entry point is pointed at that root the same way, with --root: scripts and hooks share one
 // resolver, so the runner no longer has to know which rule the script it is running follows.
 // A self check is handed `t`, which has two methods: t.ok(condition, title, detail) for a verdict,
@@ -52,7 +53,7 @@ const only = (() => {
 })();
 const selected = name => !only || name.toLowerCase().includes(only);
 
-const SEED = ["AGENTS.md", "scripts/stacks.tsv"];
+const SEED = ["AGENTS.md", require("../../scripts/chain-table").FILE, "scripts/stacks.tsv"];
 let temp = null;
 const tempRoot = () => {
     temp = fs.mkdtempSync(path.join(os.tmpdir(), "harness-case-"));
