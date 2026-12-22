@@ -1,0 +1,5 @@
+interface:
+  display_name: "PDD"
+  short_description: "Decide if an idea is worth building"
+policy:
+  allow_implicit_invocation: false

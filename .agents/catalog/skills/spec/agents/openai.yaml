@@ -1,0 +1,5 @@
+interface:
+  display_name: "SPEC"
+  short_description: "Write the technical design"
+policy:
+  allow_implicit_invocation: false

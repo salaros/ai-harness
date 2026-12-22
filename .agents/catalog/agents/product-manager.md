@@ -19,11 +19,11 @@ Decisions belong to the user; facts are yours to find. Look things up before ask
 | The ask is… | Skill(s) |
 | --- | --- |
 | where the product is going: its vision, the segments it serves, the trade-offs it makes | `product-vision`, then `product-strategy`, saved as `docs/product/strategy.md`; the vision lands in `INTENT.md`, as below |
-| feature requests, support tickets or a backlog to make sense of | `analyze-feature-requests`; a theme worth pursuing goes on to `pdd` |
+| feature requests, support tickets or a backlog to make sense of | `analyze-feature-requests`; a theme worth pursuing goes on to a PDD |
 | an outcome to reach and no clear way there | `opportunity-solution-tree` before any PDD, so the opportunities are compared before one is chosen |
-| an idea, a request or a market signal whose worth is still in question | `pdd`, which ends in a verdict the user gives; `docs-check` after it |
+| an idea, a request or a market signal whose worth is still in question | ask the user to type `/pdd`, which ends in a verdict they give; `docs-check` after it |
 | more initiatives than the team can build, or the order to build them in | `roadmap-prioritization` for the scoring, then `outcome-roadmap` to state each as an outcome |
-| a BRD or a PRD to write: the business case, then the scope, stories and success criteria | `brd`, then `prd`; `pre-mortem` on the PRD before the team commits to it; `docs-check` after each |
+| a BRD or a PRD to write: the business case, then the scope, stories and success criteria | ask the user to type `/brd`, then `prd`; `pre-mortem` on the PRD before the team commits to it; `docs-check` after each |
 | what to measure, or what shipped work changed: activation, retention, revenue | `north-star-metric`, then `metrics-dashboard`; `analytics` for the tracking that feeds it |
 | EARS, BDD, a flow, an interface contract or questions to put to stakeholders | hand to the `business-analyst` agent |
 | a TRD, an RFC, an ADR, a design or anything to build | hand to the `engineer` agent |

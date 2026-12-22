@@ -39,28 +39,7 @@ Real names are allowed. Leave out anything the participant asked to keep off the
 
 ### Record template
 
-```md
-# Interview: <topic>
-
-**Kind:** user | stakeholder
-**Date:** YYYY-MM-DD
-**Participant:** <name or label>, <role, segment, situation>
-**Interviewer:** <who asked, and how, if an agent ran it>
-**Context:** <how the conversation came about, and anything that colours the answers>
-**Record:** <transcript | notes taken during the call | reconstructed from memory>
-
-## Questions and answers
-
-1. **<Question>** <One to three lines of answer, with "their key phrases" verbatim.>
-2. **<Question>** Not asked.
-3. **<Question>** Asked, no real answer: <dodged | did not know | ran out of time>.
-
-## Also heard
-
-- <What fit no question: verbatim where the words matter.>
-- Surprise: <what surprised the interviewer, and what prompted it.>
-- Commitment: <what the participant agreed to do next, if anything.>
-```
+The record template is [RECORD-TEMPLATE.md](RECORD-TEMPLATE.md), beside this file. Read it before you write the document, and keep its headings.
 
 ## Synthesize several interviews
 
@@ -76,49 +55,7 @@ A later round of interviews gets a new synthesis that names the one it supersede
 
 ### Synthesis template
 
-```md
-# Synthesis: <topic>
-
-**Date:** YYYY-MM-DD
-**Question:** <what these interviews were meant to find out>
-**Supersedes:** <an earlier synthesis, or none>
-
-## Participants
-
-| ID | Record | Kind | Who | Date |
-| --- | --- | --- | --- | --- |
-| P1 | docs/research/interviews/<file>.md | user | <role, segment, situation> | YYYY-MM-DD |
-
-## Themes
-
-### TH-1 <theme, in a phrase>
-
-**Prevalence:** X of Y participants (P1, P3, P4); contradicted by P2
-
-<Two or three sentences on what the theme is.>
-
-- P1: "<verbatim quote>"
-- P3: "<verbatim quote>"
-- P2, against: "<verbatim quote>"
-
-## Signals
-
-- <What only one participant said, and who: worth another interview, not a theme yet.>
-
-## Insights
-
-- IN-1: <Why, in one sentence.> Rests on TH-1, TH-3.
-
-## Recommendations
-
-| ID | Recommendation | From | Confidence |
-| --- | --- | --- | --- |
-| REC-1 | <what to do or find out next> | IN-1 | high, medium or low, and why |
-
-## Limitations
-
-- <Who was not interviewed, what was not asked, what skews the sample, and what each gap would take to close.>
-```
+The synthesis template is [SYNTHESIS-TEMPLATE.md](SYNTHESIS-TEMPLATE.md), beside this file. Read it before you write the document, and keep its headings.
 
 ## Quality bar
 

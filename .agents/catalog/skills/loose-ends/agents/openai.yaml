@@ -1,0 +1,3 @@
+interface:
+  display_name: "Loose Ends"
+  short_description: "Record open questions in TODO.md"

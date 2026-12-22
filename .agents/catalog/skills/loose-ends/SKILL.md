@@ -42,6 +42,10 @@ Anything that is not a checkbox line is prose. Add a sentence of explanation und
 
 If the project defines its own rules for sources or a checker for `TODO.md` (in `AGENTS.md`, `CLAUDE.md`, or a pre-commit hook), follow those as well, and run its checker before staging.
 
+**Where the file lives.** At the root of the git repository (`git rev-parse --show-toplevel`). Outside a git repository, find the project's root instead: walk up from the working directory, noting every folder that holds a project marker (`AGENTS.md`, `CLAUDE.md`, a `.claude/` folder, `README.md`, or a manifest such as `package.json`, `pyproject.toml` or `Cargo.toml`), and take the outermost one below the home folder. A `README.md` alone does not make a subfolder the root: `docs/README.md` is documentation, not a project. When the markers still leave doubt, or there are none, ask the user where the file belongs.
+
+**A `TODO.md` in another shape.** When the file already exists and does not follow the format above, ask the user before reformatting it: the file is theirs, and people or tools may rely on its current shape. Until they agree, leave it untouched and report the loose end in your reply instead.
+
 ## Steps
 
 1. **Decide it belongs here.** Two questions, in order.

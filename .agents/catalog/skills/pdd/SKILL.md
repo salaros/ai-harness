@@ -1,6 +1,7 @@
 ---
 name: pdd
 description: Write or revise a Product Discovery Document (PDD), an opportunity assessment that decides whether an idea is worth a BRD at all. Use when someone has an idea, a request or a market signal and asks whether it is worth building, who it is for, how big it is, or why now; before a BRD, when nobody has yet shown the problem is real.
+disable-model-invocation: true
 ---
 
 # Product Discovery Document
@@ -23,7 +24,7 @@ Ask each round through the harness's question tool where it holds the round, wit
 
 1. **Gather the evidence.** Collect what the idea rests on: interview notes and their synthesis if the project keeps them (commonly under `docs/research/`), support tickets, analytics, a roadmap entry, a market report. Done when every claim you expect to make has a reference, or is marked as an assumption.
 2. **Interview the user** on the ten questions below, in rounds (see Interviewing): a question whose answer hangs on an earlier one waits for it, and the verdict waits for step 4. An optimistic guess is not an answer. Done when every question has an answer or an explicit "unknown" with who could find out.
-3. **Draft** `docs/pdd/NNNN-<slug>.md`, numbered after the highest existing file, with the template below. Done when every `EV-n` names its reference and every `RISK-n` says how discovery would retire it.
+3. **Draft** `docs/pdd/NNNN-<slug>.md`, numbered after the highest existing file, with the template (see Template). Done when every `EV-n` names its reference and every `RISK-n` says how discovery would retire it.
 4. **Decide.** Put the verdict to the user through the harness's question tool, with your recommendation first and its reason. The user decides; record their verdict in `Status`, and in `Verdict`, what would have to change to reverse it. Done when `Status` is `Go`, `No-go` or `Parked`, every reference in the document resolves, and the project's docs checker passes if it has one.
 5. **Hand off.** On `Go`, the next step is a BRD that cites this PDD. On `Parked`, add an open entry to `TODO.md` at the repo root saying what would reopen it (`- [ ] <what would reopen it> #deferred (docs/pdd/NNNN-<slug>.md)`). On `No-go`, stop: the document is the record of why.
 
@@ -44,46 +45,7 @@ After Marty Cagan's opportunity assessment (*Inspired*):
 
 ## Template
 
-```md
-# PDD-NNNN: <Title>
-
-**Status:** Draft | Go | No-go | Parked
-**Owner:** <who is accountable for the verdict>
-**Derived from:** <the evidence: a research file path, a URL, jira:KEY-123>
-
-## Problem
-<The problem in the customer's words, and how painful it is. Quote interviews where you can.>
-
-## Customer
-<Who, specifically: segment, role, situation.>
-
-## Evidence
-- EV-1: <What was observed, and its reference>
-
-## Size
-<How many, and what it is worth, with the arithmetic shown.>
-
-## Alternatives
-<What they do today, and the cost of switching.>
-
-## Advantage
-<Why us.>
-
-## Timing
-<Why now.>
-
-## Reach
-<How it gets to them.>
-
-## Success
-- OUT-1: <The outcome that would prove it worked: a number, a baseline, a date>
-
-## Risks and assumptions
-- RISK-1: <What must be true, how likely it is, and how discovery would test it>
-
-## Verdict
-<Go, No-go or Parked, and why. For Parked: what would reopen it. For every verdict: what would reverse it.>
-```
+The PDD template is [TEMPLATE.md](TEMPLATE.md), beside this file. Read it before you write the document, and keep its headings.
 
 ## Quality bar
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "BRD"
+  short_description: "Write the business case for a project"
+policy:
+  allow_implicit_invocation: false

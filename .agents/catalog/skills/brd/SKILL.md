@@ -1,11 +1,12 @@
 ---
 name: brd
 description: Write or revise a Business Requirements Document (BRD), the business case for a project or feature. Use when a project or feature starts from a business need, when someone asks why we are building something or what success looks like for the business, after a product discovery (PDD) says Go, or before a PRD exists.
+disable-model-invocation: true
 ---
 
 # Business Requirements Document
 
-The BRD answers **why**: the business justification, the strategic goal it serves, and how the business will know it worked. It is where a documentation chain starts when the need is settled; the PRD is derived from it, so anything vague here is paid for at every later stage. When the need was still in question, a PDD came first and decided it was worth pursuing: the BRD then cites that PDD, and only one whose status is `Go`. With no PDD, it is an entry stage and starts from a source. It contains no solution: no features, screens, or technology.
+The BRD answers **why**: the business justification, the strategic goal it serves, and how the business will know it worked. It is where a documentation chain starts when the need is settled; the next requirements stage (usually a PRD) is derived from it, so anything vague here is paid for at every later stage. When the need was still in question, a PDD came first and decided it was worth pursuing: the BRD then cites that PDD, and only one whose status is `Go`. With no PDD, it is an entry stage and starts from a source. It contains no solution: no features, screens, or technology.
 
 Before starting, read what the project already has: its document conventions (in `AGENTS.md`, `CLAUDE.md` or a docs guide, if any), its glossary, any earlier documents under `docs/brd/`, so numbering and vocabulary stay consistent, and the PDD this refines, if there is one. Where the project defines a document chain, folder layout or checker, follow it over the defaults here.
 
@@ -26,62 +27,19 @@ Ask each round through the harness's question tool where it holds the round, wit
 ## Steps
 
 1. **Interview** the user on the business need, in rounds (see Interviewing): who is asking, what pain or opportunity, what changes for the business when it is solved, how that change will be measured, what is explicitly out of scope, who has to agree. Done when every section below can be filled with a specific sentence, not a placeholder.
-2. **Record the interview** as `docs/research/interviews/YYYY-MM-DD-<slug>.md`, dated by the conversation, with the record template below, since that file is the source this BRD derives from. Keep answers in the participant's own words where the words carry meaning, and mark a question nobody asked or answered as such rather than inferring an answer. Leave out anything the participant asked to keep off the record. If the project already keeps interview records in another place or shape, follow it. Done when the user confirms the record says what was said.
-3. **Draft** the document at `docs/brd/NNNN-<slug>.md`, numbered after the highest existing file, using the BRD template below. Done when every success factor is measurable and every business requirement is traceable to one of them.
-4. **Confirm** with the user, section by section, and fix what they change. Done when they say the document is agreed; then record that in `Status`.
+2. **Record the interview** as `docs/research/interviews/YYYY-MM-DD-<slug>.md`, dated by the conversation, with the interview record template, since that file is the source this BRD derives from. Keep answers in the participant's own words where the words carry meaning, and mark a question nobody asked or answered as such rather than inferring an answer. Leave out anything the participant asked to keep off the record. If the project already keeps interview records in another place or shape, follow it. Done when the user confirms the record says what was said.
+3. **Draft** the document at `docs/brd/NNNN-<slug>.md`, numbered after the highest existing file, using the BRD template. Done when every success factor is measurable and every business requirement is traceable to one of them.
+4. **Confirm** with the user, section by section, and fix what they change. Done when they say the document is agreed; then set `Status` to `Agreed`.
 5. **Point the project at it.** If the project keeps a pointer to where its requirements live (a `MEMORY.md`, its README or a docs index), replace the old source there with this BRD's ID, so the chain, not the source, is the entry point from here on. Done when the pointer names this BRD, or the project has none, and the project's docs checker passes, if it has one.
-6. **Hand off**: the next document is a PRD derived from this BRD, citing its `BR-n` items.
+6. **Hand off**: the next document refines this BRD's `BR-n` items, citing them as `BRD-NNNN/BR-n`: a PRD where the project writes them, or whatever requirement documents it keeps (look under `docs/` and in its conventions).
 
 ## Interview record template
 
-```md
-# Interview: <topic>
-
-**Kind:** stakeholder
-**Date:** YYYY-MM-DD
-**Participant:** <name or label>, <role>
-**Interviewer:** <who asked>
-**Record:** <transcript | notes taken during the call | reconstructed from memory>
-
-## Questions and answers
-
-1. **<Question>** <One to three lines of answer, with "their key phrases" verbatim.>
-2. **<Question>** Not asked.
-3. **<Question>** Asked, no real answer: <dodged | did not know | ran out of time>.
-```
+The interview record template is [INTERVIEW-RECORD-TEMPLATE.md](INTERVIEW-RECORD-TEMPLATE.md), beside this file. Read it before you write the document, and keep its headings.
 
 ## BRD template
 
-```md
-# BRD-NNNN: <Title>
-
-**Status:** draft | agreed | superseded by BRD-NNNN
-**Owner:** <business owner>
-**Derived from:** <PDD-NNNN if discovery came first, and the source: docs/research/interviews/<file>.md, a URL, or jira:KEY-123>
-
-## Overview
-<One paragraph: the business situation and the opportunity or problem.>
-
-## Objectives
-- <Strategic goal this serves, in the business's own words>
-
-## Success factors
-- SF-1: <Measurable outcome, with a number and a date>
-
-## Scope
-**In:** <business capabilities covered>
-**Out:** <explicitly excluded, so the PRD does not drift into it>
-
-## Stakeholders
-| Who | Role | Needs |
-| --- | --- | --- |
-
-## Business requirements
-- BR-1 (SF-1): <What the business needs, stated as an outcome, not a feature>
-
-## Assumptions and constraints
-- <Budget, timeline, regulation, dependencies on other work>
-```
+The BRD template is [TEMPLATE.md](TEMPLATE.md), beside this file. Read it before you write the document, and keep its headings.
 
 ## Quality bar
 

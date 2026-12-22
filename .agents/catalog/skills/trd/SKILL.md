@@ -1,6 +1,7 @@
 ---
 name: trd
 description: Write or revise a Technical Requirements Document (TRD), the home for non-functional requirements and technical constraints. Use when requirements are about performance, availability, security, compatibility, compliance, limits or operability rather than behaviour; when a PRD's quality goals need measurable targets; or when engineering-driven work (a migration, an upgrade, a hardening pass) needs requirements and has no business or product document to start from.
+disable-model-invocation: true
 ---
 
 # Technical Requirements Document
@@ -27,10 +28,10 @@ Ask each round through the harness's question tool where it holds the round, wit
 
 ## Steps
 
-1. **Find what it refines.** A PRD's `NFR-n` lines are quality goals in the user's words ("search feels instant"); each becomes one or more `TR-n` with a number. With no PRD behind the work, the source is whatever forced it: an incident, a vendor's end-of-life notice, an audit finding, an architecture review. Done when every input has a reference you can put on the `**Derived from:**` line.
+1. **Find what it refines.** Where the project has a PRD, its quality goals (`NFR-n` lines, or whatever the project calls them) are in the user's words ("search feels instant"); each becomes one or more `TR-n` with a number. With no PRD behind the work, the source is whatever forced it: an incident, a vendor's end-of-life notice, an audit finding, an architecture review. Done when every input has a reference you can put on the `**Derived from:**` line.
 2. **Interview** the user in rounds (see Interviewing), walking the categories below: for each, does anything apply, what is the target, how is it measured, what happens when it is missed. Challenge vague targets ("fast", "secure", "scalable"). Done when every category is either filled or marked not applicable with a reason.
-3. **Draft** `docs/trd/NNNN-<slug>.md`, numbered after the highest existing file, with the template below. Done when every `TR-n` has a target, a measurement and a priority.
-4. **Confirm** with the user, fix what they change, and set `Status` to agreed. Done when the project's docs checker passes, if it has one.
+3. **Draft** `docs/trd/NNNN-<slug>.md`, numbered after the highest existing file, with the template (see Template). Done when every `TR-n` has a target, a measurement and a priority.
+4. **Confirm** with the user, fix what they change, and set `Status` to `Agreed`. Done when the project's docs checker passes, if it has one.
 5. **Hand off**: the next requirements stage (such as EARS "shall" statements, if the project writes them) or the SPEC cites the `TR-n` items as `TRD-NNNN/TR-n`. A requirement with more than one viable way to meet it is a candidate for an RFC.
 
 ## Categories
@@ -49,29 +50,7 @@ The ISO/IEC 25010 quality characteristics, plus the constraints that are not qua
 
 ## Template
 
-```md
-# TRD-NNNN: <Title>
-
-**Status:** draft | agreed | superseded by TRD-NNNN
-**Derived from:** <PRD-NNNN, or the source that forced the work: a URL, a path, jira:KEY-123>
-
-## Context
-<One paragraph: what system or change this constrains, and why these requirements now.>
-
-## Requirements
-| ID | Category | Requirement | Target | Measured by | Priority | Refines |
-| --- | --- | --- | --- | --- | --- | --- |
-| TR-1 | Performance | Search responds under load | p95 < 200 ms at 50 rps | k6 run in CI against staging | must | PRD-NNNN/NFR-2 |
-
-## Constraints
-- TR-10: <A constraint the design must live within, and who imposed it>
-
-## Not applicable
-- <Category>: <why nothing applies>
-
-## Open questions
-- <What nobody could answer yet, and who can>
-```
+The TRD template is [TEMPLATE.md](TEMPLATE.md), beside this file. Read it before you write the document, and keep its headings.
 
 ## Quality bar
 

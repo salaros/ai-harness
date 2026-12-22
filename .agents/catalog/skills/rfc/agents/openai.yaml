@@ -1,0 +1,5 @@
+interface:
+  display_name: "RFC"
+  short_description: "Compare options and argue them out"
+policy:
+  allow_implicit_invocation: false

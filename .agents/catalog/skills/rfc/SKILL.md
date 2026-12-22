@@ -1,6 +1,7 @@
 ---
 name: rfc
 description: Write a Request for Comments (RFC), a technical proposal that compares genuine alternatives and argues them out before anyone commits to a design. Use when a technical problem has two or more viable solutions and no obvious winner, when someone asks "how should we solve X" or "what are our options", or wants a proposal debated before an ADR or SPEC is written.
+disable-model-invocation: true
 ---
 
 # Request for Comments
@@ -36,9 +37,9 @@ Every RFC carries one of these values. A SPEC may build only on an `Accepted` RF
 1. **Frame.** Interview the user in rounds (see Interviewing): the problem and why now, the constraints (a TRD's `TR-n` items if one exists), what has been tried or rejected already, who decides. Done when the problem fits in three sentences and names no solution.
 2. **Set criteria before options**, `C-n`, each with a weight (must, should, could). Options are then judged against criteria nobody bent to fit a favourite. Done when the user agrees the list.
 3. **Draft options**, `OPT-n`, two or more and each genuinely viable, one of them doing nothing or the smallest change. Give every option its real strengths: a reader who prefers it should feel it was represented honestly. Save the file as `Draft`. Done when each option is scored against every criterion.
-4. **Debate** (below), status `Open`. Done when the three rounds are in the Discussion section.
+4. **Debate** (below), status `Open`. Done when the debate's rounds are in the Discussion section.
 5. **Resolve.** Put the debate to the user: which option, or reject, or withdraw. Write their Resolution, what it gives up, and the follow-ups, and set the status. The user decides; no agent closes an RFC. Done when the status is set and the project's docs checker passes, if it has one.
-6. **Hand off.** An accepted RFC produces an ADR per hard-to-reverse choice it settled, citing `RFC-NNNN/OPT-n`, written wherever the project keeps its ADRs, and a SPEC for the design, citing the RFC. Name them in the Resolution's follow-ups.
+6. **Hand off.** An accepted RFC produces an ADR per hard-to-reverse choice it settled, citing `RFC-NNNN/OPT-n`, written wherever the project keeps its ADRs (a project with none gets the question whether to start `docs/adr/`; until then the Resolution alone records the choice), and a SPEC for the design, citing the RFC. Name them in the Resolution's follow-ups.
 
 ## Debate
 
@@ -50,61 +51,11 @@ The debate is between agents, because the people who would comment on a team's R
 
 Where the harness can start sub-agents, start each advocate and the critic as its own sub-agent, the advocates of a round in parallel, so no debater sees a position it should not have yet. Where it cannot, play each role in turn and write each position before reading the next; say so at the top of the Discussion, since one mind arguing every side is a weaker debate.
 
+The full debate starts at least five sub-agents. For a small RFC (two options, a choice that is cheap to reverse), offer the user a short debate instead: one critic reads the options and attacks each, with no advocates and no rebuttals. Run the full three rounds unless the user takes the short one, and say at the top of the Discussion which one ran.
+
 ## Template
 
-```md
-# RFC-NNNN: <Title as a question: How should we ...?>
-
-**Status:** Draft | Open | Accepted | Rejected | Withdrawn | Superseded by RFC-NNNN
-**Derived from:** <what raised it: TRD-NNNN/TR-n, EARS-NNNN, ADR-NNNN, a URL, a path, jira:KEY-123>
-**Decider:** <who resolves it>
-
-## Abstract
-<Three to five sentences: the problem, the options, what is being asked. A reader decides from this whether to read on.>
-
-## Problem
-<Why this needs solving now, and what happens if nothing is done.>
-
-## Goals and non-goals
-**Goals:** <specific and falsifiable>
-**Non-goals:** <what this RFC will not settle>
-
-## Criteria
-- C-1 (must): <what any acceptable option has to satisfy>
-- C-2 (should): <...>
-
-## Options
-
-### OPT-1: <name>
-<How it works, concretely: components, interfaces, data, rollout.>
-
-| Criterion | Assessment |
-| --- | --- |
-| C-1 | <meets / partly / fails, and why> |
-
-**Strengths:** <...> **Costs and risks:** <...>
-
-### OPT-2: <do nothing, or the smallest change>
-
-## Discussion
-
-### Round 1: positions
-**Advocate for OPT-1:** <...>
-
-### Round 2: critique
-**Critic:** <...>
-
-### Round 3: rebuttals
-**Advocate for OPT-1:** <...>
-
-## Open questions
-- Q-1: <what the debate could not settle, and who can>
-
-## Resolution
-<Filled by the decider: the option taken, or why none was; what it gives up; the date.>
-
-**Follow-ups:** <ADR to record each hard-to-reverse choice; the SPEC to write>
-```
+The RFC template is [TEMPLATE.md](TEMPLATE.md), beside this file. Read it before you write the document, and keep its headings.
 
 ## Quality bar
 
