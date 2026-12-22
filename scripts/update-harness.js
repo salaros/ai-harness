@@ -36,6 +36,7 @@ const projectFacts = require("./project-facts");
 const repoView = require("./repo-view");
 const repoEdit = require("./repo-edit");
 const installPolicy = require("./install-policy");
+const chainTable = require("./chain-table");
 const entry = require("./plan-entry");
 
 const TEMPLATE = "https://github.com/salaros/ai-harness.git";
@@ -386,6 +387,20 @@ function settleDropped(text) {
     return { text: out, conflicts: conflicts > 0, failed: false };
 }
 
+// What moveChainTable (install-policy.js) needs to take the chain table out of a target's AGENTS.md, and
+// its answer, or null. Once the skill's file is in the target the table has moved, and --adopt takes
+// the upstream's copy of everything, edits or not.
+const AGENTS_MD = "AGENTS.md";
+function movedTable({ upstream, target, atHead, base, options }) {
+    const raw = target.read(AGENTS_MD);
+    if (options.adopt || raw === null || target.exists(chainTable.FILE)) return null;
+    const ours = lib.toLf(raw);
+    if (!atHead.isFile(chainTable.FILE) || !chainTable.block(ours)) return null;
+    const was = (base !== null ? contentOf(upstream.at(base), AGENTS_MD) : null) ?? recoverBase(upstream, AGENTS_MD, ours);
+    const moved = installPolicy.moveChainTable({ ours, base: was, theirs: contentOf(atHead, chainTable.FILE) }, threeWay);
+    return moved && { ...moved, ours: lib.asFound(moved.ours, lib.isCrlf(raw)) };
+}
+
 // ---------------------------------------------------------------- the plan
 //
 // Everything a run will do to the target, decided before anything is written: an install rewrites
@@ -438,6 +453,8 @@ function plan({ upstream, target, rows, head, ref, previous, options, stamp = {}
     // the mode column says.
     const files = atHead.modes();
     const skills = [];
+    const chain = movedTable({ upstream, target, atHead, base, options });
+    if (chain && chain.notice) notices.push(chain.notice);
     add(entry.heading(`${files.length} path(s) in ${ref} at ${head.slice(0, 8)}`));
     for (const row of files) {
         const { file, link: isLink, exec, mode: m } = row;
@@ -478,16 +495,23 @@ function plan({ upstream, target, rows, head, ref, previous, options, stamp = {}
             else line("merged", "merged", { link: to, replace: true });
             continue;
         }
-        const { outcome, bucket, notice, silent, ...act } = installPolicy.decide(policy,
+        if (chain && chain.table && file === chainTable.FILE) {
+            line(chain.table.outcome, chain.table.bucket, { write: chain.table.write });
+            continue;
+        }
+        const cleared = file === AGENTS_MD ? chain : null;
+        let { outcome, bucket, notice, silent, ...act } = installPolicy.decide(policy,
             { exists, theirs, hasBase: base !== null, adopt: options.adopt, asked }, {
-                held: () => Buffer.isBuffer(theirs) ? target.bytes(file) : target.read(file),
-                base: () => contentOf(upstream.at(base), file),
+                held: () => cleared ? cleared.ours : Buffer.isBuffer(theirs) ? target.bytes(file) : target.read(file),
+                base: () => cleared ? cleared.base : contentOf(upstream.at(base), file),
                 // A seed file the recorded commit already shipped was laid down then. isFile, not a
                 // read: whether a commit holds a path is a question its listing already answers.
                 shippedBefore: () => base !== null && upstream.at(base).isFile(file),
-                recoverBase: ours => recoverBase(upstream, file, ours),
+                recoverBase: ours => cleared ? cleared.base : recoverBase(upstream, file, ours),
                 merge: threeWay,
             });
+        // The decision saw AGENTS.md without its table, so "unchanged" still leaves the table to take out.
+        if (cleared && outcome === "unchanged") { outcome = bucket = "merged"; act = { write: cleared.ours }; }
         if (notice) notices.push(`${file}: ${notice}`);
         line(outcome, bucket, act, silent);
     }

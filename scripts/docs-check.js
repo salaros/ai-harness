@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // scripts/docs-check.js
-// Checks the documentation chain. The chain itself is the table in AGENTS.md ("Documentation"):
+// Checks the documentation chain. The chain itself is the table in the docs-chain skill:
 // every row whose "Lives in" is docs/<stage>/ is a document stage, in table order, and the folder
 // name gives the ID prefix (docs/ears/ -> EARS). This script reads that table, so the stage list
 // is written nowhere else, and reports: a table it cannot read, a stage folder or name that does
@@ -39,9 +39,10 @@ const path = require("path");
 const lib = require("./lib");
 const repoView = require("./repo-view");
 const featureFile = require("./feature-file");
+const chainTable = require("./chain-table");
 const { readFacts, readIntent } = require("./project-facts");
 
-const DOCS = "docs", AGENTS = "AGENTS.md", MEMORY = "MEMORY.md", INTENT = "INTENT.md";
+const DOCS = "docs", MEMORY = "MEMORY.md", INTENT = "INTENT.md";
 // isSource is also called with a bare root, by check-todo.js.
 const viewOf = at => typeof at === "string" ? repoView.worktree(at) : at;
 
@@ -68,11 +69,11 @@ function isSource(token, at) {
         || (looksLikePath(token) && view.exists(file))
         || isRootFile(file, view);
 }
-// Which repo-relative paths belong to the chain: Markdown under docs/, the AGENTS.md table that
+// Which repo-relative paths belong to the chain: Markdown under docs/, the docs-chain skill whose table
 // defines the stages, MEMORY.md whose Requirements line enters it, and INTENT.md. The edit hook and
 // the pre-commit hook both ask inChain, so an edit and a commit never disagree about what to check;
 // CHAIN_PATHS is the same set as git pathspecs.
-const CHAIN_FILES = [AGENTS, MEMORY, INTENT];
+const CHAIN_FILES = [...chainTable.FILES, MEMORY, INTENT];
 const CHAIN_PATHS = [DOCS, ...CHAIN_FILES];
 const inChain = file => CHAIN_FILES.includes(file) || /^docs\/.+\.md$/.test(file);
 // "x, y (z)" -> ["x", "y", "z"], with surrounding punctuation stripped. Backticks go too: this
@@ -103,24 +104,25 @@ const citationRe = folders =>
 // chain exists; `any`, a cross-cutting stage that cites and is cited in either direction.
 const CITES = ["backwards", "backwards or source", "any"];
 
-// The chain itself, read from the AGENTS.md table: | Stage | Answers | Lives in | Cites | Status | Skill |. Every
-// row in table order, so the caller sees the pipeline the way a reader of AGENTS.md does; `folder`
-// is set only on the rows that are document stages (tests/, .scratch/ and src/ have none). This is
+// The chain itself, read from the docs-chain skill's table (scripts/chain-table.js):
+// | Stage | Answers | Lives in | Cites | Status | Skill |. Every row in table order,
+// so the caller sees the pipeline the way a reader of the skill does; `folder` is set only on the rows that are document stages (tests/, .scratch/ and src/ have none). This is
 // the only parser of that table: check() below goes through it, as does the optional
 // tools/docs-site portal. A view and no root, because the table is one file and nothing here
 // resolves a path against anything: readDocs() below takes both, since it reports the path a reader
 // outside the view would open.
 function readChain(view) {
     const problems = [];
-    const say = msg => problems.push(`${AGENTS}: ${msg}`);
+    const file = chainTable.fileIn(view);
+    const say = msg => problems.push(`${file}: ${msg}`);
     const stages = [];
-    const text = view.read(AGENTS) || "";
+    const text = view.read(file) || "";
     const lines = text.split(/\r?\n/);
-    const cells = l => l.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
-    const header = lines.findIndex(l => /^\|/.test(l) && cells(l).includes("Stage") && cells(l).includes("Lives in"));
+    const { cells } = chainTable;
+    const header = chainTable.headerAt(lines);
     if (header < 0) {
         say("no chain table found (a Markdown table with Stage and Lives in columns)");
-        return { stages, problems };
+        return { file, stages, problems };
     }
     const cols = cells(lines[header]);
     const col = (row, name) => row[cols.indexOf(name)] || "";
@@ -149,7 +151,7 @@ function readChain(view) {
         stages.push({ stage, answers: col(row, "Answers"), lives, folder: m ? m[1] : null, cites, statuses, skills });
     }
     if (!stages.some(s => s.folder)) say("chain table has no row living in docs/<stage>/");
-    return { stages, problems };
+    return { file, stages, problems };
 }
 
 // Every document of the chain, keyed by ID, in stage order and then file order, with the stage
@@ -160,7 +162,7 @@ function readChain(view) {
 // resolved against the root, for a reader outside the view. A file name the rule rejects is a problem here
 // rather than a document, so no reader has to decide what to do with one.
 function readDocs(root, view = repoView.worktree(root)) {
-    const { stages, problems } = readChain(view);
+    const { file: table, stages, problems } = readChain(view);
     const docStages = stages.filter(s => s.folder);
     const docs = new Map();
 
@@ -193,14 +195,14 @@ function readDocs(root, view = repoView.worktree(root)) {
         }
     }
 
-    return { stages, docStages, docs, problems, refRe: citationRe(docStages.map(s => s.folder)), itemRe: ITEM_RE };
+    return { table, stages, docStages, docs, problems, refRe: citationRe(docStages.map(s => s.folder)), itemRe: ITEM_RE };
 }
 
 function check(root, view = repoView.worktree(root)) {
     const say = (file, msg) => problems.push(`${file}: ${msg}`);
 
     // 1. The chain and its documents
-    const { docStages, docs, problems, refRe } = readDocs(root, view);
+    const { table, docStages, docs, problems, refRe } = readDocs(root, view);
     const chain = docStages.map(s => s.folder);   // folder names in stage order
     const rank = Object.fromEntries(chain.map((s, i) => [s, i]));
     const stageOf = Object.fromEntries(docStages.map(s => [s.folder, s]));
@@ -316,7 +318,7 @@ function check(root, view = repoView.worktree(root)) {
         if (!intent.stories) say(INTENT, `no "## MVP stories" section (${spec})`);
     }
 
-    return { problems, summary: `docs-check: ${chain.length} stage(s) in ${AGENTS}, ${docs.size} document(s) under ${DOCS}/, no problems` };
+    return { problems, summary: `docs-check: ${chain.length} stage(s) in ${table}, ${docs.size} document(s) under ${DOCS}/, no problems` };
 }
 
 module.exports = { check, readChain, readDocs, isSource, SOURCE_HELP, inChain, CHAIN_PATHS, DERIVED_RE };

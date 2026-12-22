@@ -3,8 +3,8 @@
 // Runs after the harness writes or edits a file. Gets the edited paths from lib.event() (repo-relative,
 // whatever the harness sent) and applies the first matching rule below that objects: a refusal
 // when a vendored skill was edited in place, node --check for *.js, JSON validity for *.json, the
-// documentation chain for any file docs-check counts in it (Markdown under docs/, AGENTS.md, MEMORY.md
-// and INTENT.md), the glossary shape for a GLOSSARY.md,
+// documentation chain for any file docs-check counts in it (Markdown under docs/, the docs-chain
+// skill, MEMORY.md and INTENT.md), the glossary shape for a GLOSSARY.md,
 // the harness invariants (scripts/check-harness.js) when a path they read changed, and, in the
 // upstream only, the whole suite when any harness script, table or Git hook changed. Each rule
 // catches something broken; none of them asks a project to keep bookkeeping current.
@@ -42,9 +42,9 @@ const rules = [
         check: file => { try { JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { return `invalid JSON in ${file}: ${e.message}`; } },
     },
     {   // The chain, by docs-check's own membership rule, which the pre-commit hook asks too: Markdown
-        // under docs/, the AGENTS.md table, MEMORY.md's Requirements line and INTENT.md.
+        // under docs/, the docs-chain skill's table, MEMORY.md's Requirements line and INTENT.md.
         when: docsCheck.inChain,
-        check: () => { const r = docsCheck.check(root); return r.problems.length > 0 && `documentation chain check failed (see AGENTS.md, Documentation; fix with the docs-check skill):\n${r.problems.join("\n")}`; },
+        check: () => { const r = docsCheck.check(root); return r.problems.length > 0 && `documentation chain check failed (see docs/agents/chain.md; fix with the docs-check skill):\n${r.problems.join("\n")}`; },
     },
     {   // A glossary, the root's or a context's own, in either format check-glossary reads: a term
         // nobody defined, or one defined twice, is a glossary that answers wrongly.

@@ -1,7 +1,7 @@
 // .agents/hooks/tests/tables/chain-skill.js
 // scripts/chain-skill.js's decisions: which stage of the chain a file about to be created belongs
 // to, whether this session has already loaded that stage's skill, and what the hook does when it
-// cannot tell. The stage table comes from AGENTS.md, so these rows carry one of their own rather
+// cannot tell. The stage table comes from the docs-chain skill, so these rows carry one of their own rather
 // than pinning the repo's current chain.
 const chainSkill = require("../../../../scripts/chain-skill");
 
@@ -83,7 +83,7 @@ exports.chainSkillDecisions = function chainSkillDecisions(t) {
     // The message is for an agent that has to act on it: it names the file, the stage and the skill,
     // and says how to load it rather than only that it should have been.
     const d = chainSkill.decide(["docs/prd/0001-billing.md"], STAGES, "");
-    for (const want of ["docs/prd/0001-billing.md", "PRD", "prd", "AGENTS.md"])
+    for (const want of ["docs/prd/0001-billing.md", "PRD", "prd", "docs-chain"])
         t.ok(d.message.includes(want), `chain skill: the message names ${want}`, d.message);
 
     // A skill only the user can start is one the agent cannot load, so "load it first" is an order

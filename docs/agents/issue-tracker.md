@@ -7,7 +7,7 @@ The conventions below are the ones every clone follows. The Jira section at the 
 ## Conventions
 
 - One feature per directory: `.scratch/<feature-slug>/`
-- The spec is `docs/spec/NNNN-<slug>.md`, like every SPEC in the chain in `AGENTS.md`; the feature folder links to it rather than holding a copy
+- The spec is `docs/spec/NNNN-<slug>.md`, like every SPEC in the chain in the `docs-chain` skill; the feature folder links to it rather than holding a copy
 - Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file
 - Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading

@@ -7,7 +7,7 @@ How the harness is put together: what each file is for, how skills, hooks and ag
 | Path | What it is |
 | --- | --- |
 | `src/`, `tests/`, `scripts/`, `tools/`, `docs/` | Product code, tests, repo automation, dev utilities and documents. Each folder's README says what belongs in it. |
-| `AGENTS.md` | The file every agent reads: layout, skills, the documentation chain and the working rules. |
+| `AGENTS.md` | The file every agent reads: layout, skills, where the documentation chain is and the working rules. |
 | `CLAUDE.md` | One line, `@AGENTS.md`, because Claude Code reads `CLAUDE.md` instead of `AGENTS.md`. |
 | `MEMORY.md` | The project facts, one per line: name, purpose, prose language, requirements, stack, and the issue tracker if there is one. The `project-init` skill writes it. |
 | `INTENT.md` | Optional. The product's intent in the [INTENT.md format](https://www.intentdocs.com/intent-md): product, MVP stories with their done-when criteria, and optionally personas, the user journey and later releases. When present, its `## Product` gives the name and purpose `MEMORY.md` would otherwise hold, and `docs-check` requires its `# INTENT.md` title, `## Product` and `## MVP stories`. The harness neither ships nor requires one; `project-init` offers to write it. |
@@ -63,8 +63,8 @@ Node scripts in `.agents/hooks/`, one row each; `scripts/check-harness.js` holds
 | --- | --- | --- |
 | `session-start.js` | session start | Prints the branch, whether Git hooks are installed, skills missing from disk, whether a glossary (`GLOSSARY.md`, or terms still in `CONTEXT.md`), `docs/adr/` and the issue-tracker config exist, and the notes of any iteration in progress (`.scratch/<slug>/notes.md`). On a GitHub clone with `gh` signed in, it also lists the open pull requests by number, so the agent can offer `pr-sweep`. Last, how to end the session, from the routing row of that name. |
 | `guard-command.js` | before a shell command | Blocks force pushes, `git reset --hard`, `git clean -f`, `git branch -D` and recursive deletes of `/`, `~`, `.git` or `*`, and tells the agent to ask you instead. |
-| `chain-skill.js` | before a file is created | Asks for the skill that writes that stage of the chain, reading the mapping from `AGENTS.md`'s table: a PRD with `prd`, a SPEC with `spec`, a new module under `src/` with `implement` and `codebase-design`. Only a creation fires it, and only when the session's transcript shows the skill was never loaded. A stage with a shape rule its skill does not know (a BDD document's `# SC-n` line, `docs/agents/chain.md`) has it said on every creation, skill loaded or not; in Claude Code that note reaches the agent through the hook's JSON output. |
-| `check-edit.js` | after a file edit | Syntax-checks `*.js`, validates `*.json`, checks the shape of a `GLOSSARY.md`, runs `docs-check.js` after changes to `docs/` or `AGENTS.md`, runs `check-harness.js` after harness changes, and refuses edits to vendored skills. |
+| `chain-skill.js` | before a file is created | Asks for the skill that writes that stage of the chain, reading the mapping from the `docs-chain` skill's table: a PRD with `prd`, a SPEC with `spec`, a new module under `src/` with `implement` and `codebase-design`. Only a creation fires it, and only when the session's transcript shows the skill was never loaded. A stage with a shape rule its skill does not know (a BDD document's `# SC-n` line, `docs/agents/chain.md`) has it said on every creation, skill loaded or not; in Claude Code that note reaches the agent through the hook's JSON output. |
+| `check-edit.js` | after a file edit | Syntax-checks `*.js`, validates `*.json`, checks the shape of a `GLOSSARY.md`, runs `docs-check.js` after changes to `docs/` or the `docs-chain` skill, runs `check-harness.js` after harness changes, and refuses edits to vendored skills. |
 
 `lib.js` turns whatever a tool sends (Claude Code, Cursor, Copilot, Gemini CLI) into one hook event: the repo root, the edited paths, the command text, and the raw input. A payload in no shape it knows is noted on stderr and never blocks an edit; for the command guard, every string in it counts as the command, so an unfamiliar tool is scanned rather than waved through.
 
@@ -155,7 +155,7 @@ To switch to GitHub, GitLab or local Markdown, run `/setup-matt-pocock-skills`.
 | `grill-with-docs` | the ask being sharpened | nothing of its own: it calls `grilling` and `domain-modeling` |
 | `domain-modeling` | `GLOSSARY.md`, `CONTEXT.md`, `docs/adr/` | `GLOSSARY.md`, `CONTEXT.md`, `docs/adr/NNNN-<slug>.md` |
 | `brd`, `prd`, `feature-forge`, `bdd-scenarios`, `spec`, `create-implementation-plan` | the document one stage upstream, `GLOSSARY.md` | `docs/<stage>/NNNN-<slug>.md`, or `.scratch/<feature>/` for the plan |
-| `docs-check` | the `AGENTS.md` chain table, `docs/`, `MEMORY.md`, `INTENT.md` | repairs in place |
+| `docs-check` | the `docs-chain` table, `docs/`, `MEMORY.md`, `INTENT.md` | repairs in place |
 | `loose-ends` | `TODO.md` | `TODO.md` |
 | `project-init` | your answers, `INTENT.md` if present | `MEMORY.md`, `INTENT.md` if you accept one, the Project section of `README.md`, `issue-tracker.md`, and `CONTEXT-MAP.md` for `microservices` |
 | `teach` | the working directory, which is a folder of its own such as `.scratch/learn/<topic>/` and never the repo root | `MISSION.md`, `RESOURCES.md`, `NOTES.md`, a `GLOSSARY.md` of the topic's own and lesson folders |

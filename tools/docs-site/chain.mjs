@@ -112,7 +112,7 @@ export function overview(chain) {
         "",
         "## The pipeline",
         "",
-        "Each stage answers one question and refines the stage before it. These stages come from the chain table in `AGENTS.md`; the last three are not documents, so they are listed for order but not rendered here.",
+        "Each stage answers one question and refines the stage before it. These stages come from the chain table in the `docs-chain` skill; the last three are not documents, so they are listed for order but not rendered here.",
         "",
         "| # | Stage | Answers | Lives in | Documents |",
         "| --- | --- | --- | --- | --- |",

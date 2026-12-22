@@ -33,6 +33,7 @@
 //          theirs(file)   the upstream's content at the head: LF text, a Buffer, or null
 //          held(file)     the target's copy as bytes, or null when it has none
 const lib = require("./lib");
+const chainTable = require("./chain-table");
 const entry = require("./plan-entry");
 
 // ---------------------------------------------------------------- the manifest
@@ -87,8 +88,8 @@ function decideText({ policy, raw, theirs, hasBase, adopt }, { base, recoverBase
     // Claude Code's settings are merged by key on every run, base or none: see mergeSettings.
     if (policy === "settings") return decideSettings(ours, theirs, crlf);
 
-    // A reconcile file is one the harness cannot work around: AGENTS.md is the map every agent reads
-    // and holds the table docs-check parses, and docs/README.md says what the chain puts where.
+    // A reconcile file is one the harness cannot work around: AGENTS.md is the map every agent
+    // reads, and docs/README.md says what the chain puts where.
     // Keeping a stale one leaves a repo that looks installed and behaves like the version it came
     // from, so these are merged even when the receipt is missing. Nothing in the upstream's history
     // matching means this copy was written by hand, for a project that had agent instructions before
@@ -188,6 +189,42 @@ function demoteHeadings(text) {
     const top = Math.min(...level.filter(Boolean));
     if (!Number.isFinite(top) || top >= 3) return text;
     return lines.map((line, i) => level[i] ? "#".repeat(Math.min(6, level[i] + 3 - top)) + line.slice(level[i]) : line).join("\n");
+}
+
+// The chain table moved from AGENTS.md to the docs-chain skill. A project's edits to it would conflict
+// in AGENTS.md over text the upstream no longer has, and be lost to the table every script now reads.
+// So the project's table is merged into the skill, and AGENTS.md goes into its own merge with the table
+// taken out of both the project's copy and the base, where no conflict over the prose beside it can
+// bring the old table back.
+//   ours, base   the project's AGENTS.md and the upstream version it came from, LF
+//   theirs       the docs-chain skill at the head, LF
+//   merge        the three-way merge `reads` carries
+// Returns null when there is no table to move, and otherwise { ours, base, table, notice }: the two
+// texts AGENTS.md is merged from, the decision for the skill's file in the shape decide() gives (null
+// when the project never edited its table, and the upstream's copy is simply written), and a notice.
+function moveChainTable({ ours, base, theirs }, merge) {
+    const texts = [ours, base, theirs];
+    if (texts.some(text => typeof text !== "string")) return null;
+    let blocks = texts.map(text => chainTable.block(text));
+    if (blocks.some(b => !b)) return null;
+    // Markers an earlier run left end the table where they stand, and every row after them would read
+    // as one the project deleted. AGENTS.md is reported as still open; the table waits for a person.
+    if (MARKED.test(ours)) return {
+        ours, base, table: null,
+        notice: `${chainTable.FILE}: the chain table lives here now, and yours in AGENTS.md was not merged in because that file still has conflict markers. Settle them, copy any row you had changed into this file, and delete the table in AGENTS.md`,
+    };
+    // A line of arrows one side moved or respelled is not in its block, and would read as deleted.
+    if (blocks.some(b => !b.arrows)) blocks = texts.map(text => chainTable.block(text, false));
+    const [mine, was, next] = blocks;
+    const out = { ours: chainTable.swap(ours, mine, ""), base: chainTable.swap(base, was, ""), table: null };
+    if (mine.text === was.text) return out;
+    const merged = merge(was.text, mine.text, next.text);
+    if (merged.failed) return null;
+    const write = chainTable.swap(theirs, next, merged.text);
+    const notice = `${chainTable.FILE}: your edits to the chain table in AGENTS.md were merged in here, where the table lives now`;
+    return merged.conflicts
+        ? { ...out, table: { outcome: "CONFLICT", bucket: "conflicted", write }, notice: `${notice}; settle the conflict markers in it` }
+        : { ...out, table: { outcome: "table moved here", bucket: "merged", write }, notice };
 }
 
 // CLAUDE.md is how Claude Code reaches AGENTS.md, so its import line is not something to merge: it is
@@ -416,4 +453,4 @@ function decideRoster(policy, roster, reads = {}) {
     return rule(roster, reads);
 }
 
-module.exports = { policyFor, decide, decideRoster, BUCKETS, UNFINISHED };
+module.exports = { policyFor, decide, decideRoster, moveChainTable, BUCKETS, UNFINISHED };

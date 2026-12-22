@@ -14,6 +14,7 @@
 // that could not run is visible instead of leaving "N passed, 0 failed" to say it all went well.
 const fs = require("fs");
 const path = require("path");
+const chainTable = require("../../../scripts/chain-table");
 const lib = require("../lib");
 const harness = require("../../../scripts/check-harness");
 const docsCheck = require("../../../scripts/docs-check");
@@ -48,7 +49,7 @@ exports.everyTrackedPathIsClassified = function everyTrackedPathIsClassified(t) 
 // upstream's work, not a starting point anybody grows into: a fresh install seeded every project
 // with an ADR about this installer's own read seam and a SPEC for modules that project will never
 // have. `.scratch/reviews/` already has this rule written down; the chain needs it too.
-// Read from AGENTS.md's table rather than from a list here, so a stage folder added later is
+// Read from the docs-chain skill's table rather than from a list here, so a stage folder added later is
 // covered without anyone remembering this check exists.
 exports.noChainDocumentOfTheUpstreamTravels = function noChainDocumentOfTheUpstreamTravels(t) {
     const manifest = "scripts/harness-files.tsv";
@@ -62,7 +63,7 @@ exports.noChainDocumentOfTheUpstreamTravels = function noChainDocumentOfTheUpstr
     // The stages with a folder of their own under docs/. The other three live in tests/, .scratch/
     // and src/, where the upstream ships scaffolding a project does grow into.
     const folders = docsCheck.readChain(repoView.worktree(lib.checkout)).stages.filter(s => s.folder).map(s => s.lives);
-    t.ok(folders.length > 0, "chain manifest check: AGENTS.md names at least one stage folder", folders.join());
+    t.ok(folders.length > 0, "chain manifest check: the chain table names at least one stage folder", folders.join());
     const travelling = r.output.split(/\r?\n/).filter(Boolean)
         .filter(f => folders.some(d => f.startsWith(d)) && policyOf(f) !== "template");
     t.ok(!travelling.length,
@@ -105,7 +106,7 @@ exports.sessionStartHonoursTheSkipMarker = function sessionStartHonoursTheSkipMa
 // heading, and requires the hook to object to THAT document.
 exports.checkEditFollowsProjectDir = function checkEditFollowsProjectDir(t, env) {
     const r = withRoot({
-        "AGENTS.md": fs.readFileSync(path.join(lib.checkout, "AGENTS.md"), "utf8"),
+        [chainTable.FILE]: fs.readFileSync(path.join(lib.checkout, chainTable.FILE), "utf8"),
         "docs/brd/0001-elsewhere.md": "# Wrong: not the ID its file name gives it\n\n**Derived from:** https://example.com/x\n",
     }, other => lib.node([".agents/hooks/check-edit.js"], {
         input: JSON.stringify({ tool_input: { file_path: path.join(other, "docs", "brd", "0001-elsewhere.md") } }),
@@ -119,7 +120,7 @@ exports.checkEditFollowsProjectDir = function checkEditFollowsProjectDir(t, env)
 // than at the commit, which is the only place it used to surface.
 exports.checkEditChecksMemoryRequirements = function checkEditChecksMemoryRequirements(t, env) {
     const r = withRoot({
-        "AGENTS.md": fs.readFileSync(path.join(lib.checkout, "AGENTS.md"), "utf8"),
+        [chainTable.FILE]: fs.readFileSync(path.join(lib.checkout, chainTable.FILE), "utf8"),
         "MEMORY.md": "# Project memory\n\n- **Requirements:** the notes we took\n",
     }, other => lib.node([".agents/hooks/check-edit.js"], {
         input: JSON.stringify({ tool_input: { file_path: path.join(other, "MEMORY.md") } }),

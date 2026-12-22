@@ -1,6 +1,6 @@
 # The documentation chain
 
-The stages, their folders and their skills are the table in `AGENTS.md` ("Documentation"), which `node scripts/docs-check.js` reads. These are the rules that table does not carry.
+The stages, their folders and their skills are the table in the `docs-chain` skill (`.agents/skills/docs-chain/SKILL.md`), which `node scripts/docs-check.js` reads. These are the rules that table does not carry.
 
 - Start a stage only from the agreed artifact of the stage before it. A missing upstream document is written first, never skipped.
 - Write each artifact to the folder in the table, named `NNNN-<slug>.md`, even when the skill's own instructions name another place (`feature-forge` says `specs/`, `create-implementation-plan` says `/plan/`).
@@ -21,4 +21,4 @@ Each stage is written with its skill, and `chain-skill.js` asks for it: creating
 
 A stage whose skill only the user can start is the user's to open: a PDD, BRD, TRD, RFC, ADR or SPEC, since `pdd`, `brd`, `trd`, `rfc`, `grill-with-docs` and `spec` run when they type them. Ask them to run the stage's skill, `/grill-with-docs` for an ADR, with what the document is to settle, finish what does not depend on the document, and leave a `#deferred` line in `TODO.md` for what does. A SPEC that would cite the ADR derives from the source the decision came from until the ADR exists.
 
-The edit hook runs `docs-check` after every change under `docs/` or to `AGENTS.md`, the `pre-commit` Git hook runs it over the staged content and blocks a commit that breaks the chain (`git commit --no-verify` to override), and the `docs-check` skill repairs what it reports. The chain covers `docs/` at the repo root only: a repo split into contexts is out of scope.
+The edit hook runs `docs-check` after every change under `docs/` or to the `docs-chain` skill, the `pre-commit` Git hook runs it over the staged content and blocks a commit that breaks the chain (`git commit --no-verify` to override), and the `docs-check` skill repairs what it reports. The chain covers `docs/` at the repo root only: a repo split into contexts is out of scope.

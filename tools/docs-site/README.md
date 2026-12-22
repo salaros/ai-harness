@@ -30,7 +30,7 @@ npm --prefix tools/docs-site run dev
 
 `src/content.config.mjs` gives Starlight a custom loader instead of its default `docsLoader()`, which only reads `src/content/docs/`. The loader reads `docs/<stage>/*.md` directly, turns each document into a page in memory, and hands it to Starlight. `dist/` and `.astro/` are the only gitignored paths, because they are the only things written.
 
-The pipeline is not restated here. `chain.mjs` calls `readChain()` in `scripts/docs-check.js`, the one parser of the stage table in `AGENTS.md`, so stage order, folders and each stage's question all come from that table. Add a stage row there and the sidebar and overview follow.
+The pipeline is not restated here. `chain.mjs` calls `readChain()` in `scripts/docs-check.js`, the one parser of the stage table in the `docs-chain` skill, so stage order, folders and each stage's question all come from that table. Add a stage row there and the sidebar and overview follow.
 
 Starlight needs a frontmatter `title` on every page and the chain's documents have none, which is the reason for the custom loader: the title comes from the `# ID: Title` heading the chain already requires. The loader also applies the chain's other conventions:
 

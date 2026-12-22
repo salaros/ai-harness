@@ -4,6 +4,8 @@
 // memory. What each policy decides for one path is in install-policy.js beside this file.
 const os = require("os");
 const lib = require("../../lib");
+const scriptsLib = require("../../../../scripts/lib");
+const chainTable = require("../../../../scripts/chain-table");
 const glossary = require("../../../../scripts/check-glossary");
 const projectFacts = require("../../../../scripts/project-facts");
 const repoView = require("../../../../scripts/repo-view");
@@ -464,4 +466,109 @@ exports.theUpstreamIsClonedWithArgumentsThatName = function theUpstreamIsClonedW
     // clone without this reads as a checkout missing most of its files rather than as a failure.
     t.ok(args.slice(0, at("clone")).join(" ") === "-c core.longpaths=true",
         "clone arguments: core.longpaths is set before the subcommand, where git takes it", args.join(" "));
+};
+
+// The chain table moved from AGENTS.md to the docs-chain skill. Every way a target can meet that
+// move: no AGENTS.md, one of its own, and an update from a release that still had the table there.
+exports.installPlanMovesTheChainTable = function installPlanMovesTheChainTable(t) {
+    const harness = installer();
+    if (!harness) { t.skip("the chain table's move: the installer is the upstream's own, not installed here"); return; }
+    const FILE = chainTable.FILE;
+    const row = (stage, skill) => `| ${stage} | \`docs/${stage.toLowerCase()}/\` | \`${skill}\` |\n`;
+    const HEAD = "| Stage | Lives in | Skill |\n| --- | --- | --- |\n";
+    const block = (arrows, ...rows) => `${arrows}\n\n${HEAD}${rows.join("")}`;
+    const old = block("BRD → PRD → ADR", row("BRD", "brd"), row("PRD", "prd"), row("ADR", "grill"));
+    const now = block("BRD → PRD → ADR → SPEC", row("BRD", "brd"), row("PRD", "prd"), row("ADR", "grill"), row("SPEC", "spec"));
+    const agents = table => `# Agents\n\n## Documentation\n\nOne chain:\n\n${table}\nRead the rules.\n\n## Working here\n\n- Push.\n`;
+    const pointer = "# Agents\n\n## Documentation\n\nLoad docs-chain.\n\n## Working here\n\n- Push.\n";
+    const skill = table => `---\nname: docs-chain\n---\n\n${table}\nSteps.\n`;
+    const up = memoryUpstream([
+        ["c1", { "AGENTS.md": agents(old) }],
+        ["c2", { "AGENTS.md": pointer, [FILE]: skill(now) }],
+        ["c3", { "AGENTS.md": pointer, [FILE]: skill(now).replace("Steps.", "More steps.") }],
+    ]);
+    const rows = [
+        { path: "AGENTS.md", policy: "reconcile" },
+        { path: FILE, policy: "merge" },
+        { path: ".agents/catalog/skills/", policy: "skills" },
+    ];
+    const run = (files, commit, options = {}, head = "c2") => {
+        const p = harness.plan({
+            upstream: up, target: repoView.fromMap(files), rows, head, ref: "master", previous: commit && { commit },
+            options: { dryRun: false, adopt: false, quiet: true, check: true, wants: () => false, ...options }, stamp: {},
+        });
+        const at = file => p.entries.find(e => e.file === file) || {};
+        return { agents: at("AGENTS.md"), table: at(FILE), notices: p.notices.join("\n") };
+    };
+    const is = (ok, why, got) => t.ok(ok, `chain table's move: ${why}`, JSON.stringify(got, null, 1));
+
+    const fresh = run({}, null);
+    is(fresh.agents.write === pointer && fresh.table.write === skill(now), "a repo with no AGENTS.md gets the pointer and the skill", fresh);
+
+    const own = run({ "AGENTS.md": "# Ours\n\nTabs, always.\n" }, null);
+    is(own.agents.outcome === "yours appended" && own.agents.write.startsWith(pointer.trimEnd()) && own.agents.write.includes("Tabs, always.")
+        && chainTable.block(own.agents.write) === null && own.table.write === skill(now),
+        "a repo with an AGENTS.md of its own keeps it under the pointer, and gains no table there", own);
+
+    const untouched = run({ "AGENTS.md": agents(old) }, "c1");
+    is(untouched.agents.write === pointer && untouched.table.write === skill(now) && !untouched.notices.includes(FILE),
+        "an update takes an unedited table out of AGENTS.md, with nothing to say", untouched);
+
+    // A stage's skill renamed and a rule of the project's own elsewhere in the file: both survive, each where it belongs.
+    const renamed = old.replace("`prd`", "`our-prd`");
+    const edited = agents(renamed).replace("- Push.", "- Push.\n- Never on Friday.");
+    const merged = now.replace("`prd`", "`our-prd`");
+    const pushed = pointer.replace("- Push.", "- Push.\n- Never on Friday.");
+    const moved = run({ "AGENTS.md": edited }, "c1");
+    is(moved.table.write === skill(merged) && moved.table.bucket === "merged" && moved.agents.write === pushed && moved.notices.includes(FILE),
+        "an edited row moves to the skill beside the upstream's new stage, and is named", moved);
+    const crlf = run({ "AGENTS.md": scriptsLib.asFound(edited, true) }, "c1");
+    is(crlf.agents.write === scriptsLib.asFound(pushed, true) && crlf.table.write === skill(merged), "a CRLF AGENTS.md keeps its endings, and the table's edit still moves", crlf);
+    const receiptless = run({ "AGENTS.md": edited }, null);
+    is(receiptless.table.write === skill(merged) && receiptless.agents.write === pushed, "with no receipt the base is recovered from the upstream's history", receiptless);
+
+    // A dropped stage is a line of arrows and a row, and the upstream changed the arrows too.
+    const dropped = run({ "AGENTS.md": agents(block("BRD → ADR", row("BRD", "brd"), row("ADR", "grill"))) }, "c1");
+    is(dropped.agents.write === pointer && !dropped.table.write.includes("docs/prd/") && dropped.table.write.includes("docs/spec/"),
+        "a stage the project dropped stays dropped, and the upstream's new one arrives", dropped);
+
+    // Two edits in one place the merge cannot settle: marked in the skill's file, and AGENTS.md is clean.
+    const both = memoryUpstream([
+        ["c1", { "AGENTS.md": agents(old) }],
+        ["c2", { "AGENTS.md": pointer, [FILE]: skill(old.replace(row("PRD", "prd") + row("ADR", "grill"), row("PRD", "prd") + row("EARS", "ears") + row("ADR", "adr"))) }],
+    ]);
+    const clash = harness.plan({
+        upstream: both, target: repoView.fromMap({ "AGENTS.md": agents(old.replace(row("ADR", "grill"), row("RFC", "rfc") + row("ADR", "grill"))) }),
+        rows, head: "c2", ref: "master", previous: { commit: "c1" },
+        options: { dryRun: false, adopt: false, quiet: true, check: true, wants: () => false }, stamp: {},
+    });
+    const at = file => clash.entries.find(e => e.file === file) || {};
+    is(at(FILE).bucket === "conflicted" && /^<{7} yours$/m.test(at(FILE).write) && at("AGENTS.md").write === pointer && clash.notices.join().includes("conflict markers"),
+        "a clash is marked in the skill's file and reported, and AGENTS.md is left clean", [at(FILE), at("AGENTS.md"), clash.notices]);
+
+    // Prose beside the table edited as well: that conflicts, and the old table is in neither side of it.
+    const prose = run({ "AGENTS.md": edited.replace("Read the rules.", "Read our rules.") }, "c1");
+    is(prose.agents.bucket === "conflicted" && prose.agents.write.includes("Read our rules.") && !/^\| Stage/m.test(prose.agents.write) && prose.table.write === skill(merged),
+        "a conflict over the prose beside the table never brings the old table back", prose);
+
+    // The project rewrote the section its own way and kept the table: all that is left to do is take it out.
+    const kept = run({ "AGENTS.md": pointer.replace("Load docs-chain.", `Load docs-chain.\n\n${old}`) }, "c1");
+    is(kept.agents.write !== undefined && !/^\| Stage/m.test(kept.agents.write), "a table left as the only difference still goes", kept);
+
+    // Markers from an earlier run cut the table short, so it is not read: the skill arrives whole, and a notice says what to do.
+    const marked = run({ "AGENTS.md": agents(old.replace(row("PRD", "prd"), `<<<<<<< yours\n${row("PRD", "our-prd")}=======\n${row("PRD", "prd")}>>>>>>> upstream (new)\n`)) }, "c1");
+    is(marked.agents.outcome === "STILL OPEN" && marked.table.write === skill(now) && marked.notices.includes("was not merged in"),
+        "a table with open conflict markers is never merged as if it ended there", marked);
+
+    // Arrows spelt another way are not the block's, and must not read as a deleted line of the skill's.
+    const respelt = run({ "AGENTS.md": agents(renamed.replace("BRD → PRD → ADR", "BRD -> PRD -> ADR")) }, "c1");
+    is(respelt.table.write === skill(merged) && !/^\| Stage/m.test(respelt.agents.write || ""), "a respelt line of arrows costs the skill nothing", respelt);
+
+    const adopted = run({ "AGENTS.md": edited }, "c1", { adopt: true });
+    is(adopted.agents.write === pointer && adopted.table.write === skill(now), "--adopt takes the upstream's table over the edits", adopted);
+
+    // Once moved, the table is a file like any other the project may edit: the next update merges it.
+    const later = run({ "AGENTS.md": pushed, [FILE]: skill(merged) }, "c2", {}, "c3");
+    is(later.table.outcome === "merged" && later.table.write === skill(merged).replace("Steps.", "More steps.") && later.agents.outcome === "unchanged",
+        "the next update keeps the project's row and takes the upstream's text", later);
 };

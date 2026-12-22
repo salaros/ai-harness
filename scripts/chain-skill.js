@@ -1,6 +1,6 @@
 // scripts/chain-skill.js
 // Which skill writes the file about to be created, and whether this session has it.
-// AGENTS.md's chain table gives every stage one skill, and a document written without it is a
+// The docs-chain skill's table gives every stage one skill, and a document written without it is a
 // document the next stage cannot derive from: a PRD with no `prd` behind it has the shape of a PRD
 // and none of its questions answered, and the stage after inherits the gap. The table has said so
 // since the chain existed, and an agent mid-task reads past it, so `.agents/hooks/chain-skill.js`
@@ -109,8 +109,8 @@ function decide(files, stages, transcript, userOnly = () => false, shapeOf = def
                     ? `load ${userOnlySkills.length ? quoted(loadable) : many ? "them" : "it"} before writing the file.${aside}`
                     : `unless the user already ran it for this file, ask them to.\n${askUser}`)
             : !loadable.length
-                ? `${intro}${askUser} AGENTS.md's chain table is where that mapping lives.\n${why}`
-                : `${intro}${load} AGENTS.md's chain table is where that mapping lives.${aside}\n${why}`;
+                ? `${intro}${askUser} The docs-chain skill's table is where that mapping lives.\n${why}`
+                : `${intro}${load} The docs-chain skill's table is where that mapping lives.${aside}\n${why}`;
         return { verdict, stage, skills, files: [file], message: shape ? `${message}\n${shape}` : message };
     }
     return note;

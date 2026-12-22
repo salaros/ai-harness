@@ -52,6 +52,8 @@ If the repository already has agent files of its own, the first install keeps th
 
 Run the same command again to update. Files you haven't edited take the new version, files you have edited keep your changes and gain the new ones, and a real conflict is written with conflict markers and reported.
 
+The documentation chain's table, once part of `AGENTS.md`, now lives in the `docs-chain` skill. An update moves it, with any edits you made to it.
+
 | Option | Effect |
 | --- | --- |
 | `--dry-run` | Show what would change, write nothing |
@@ -90,7 +92,8 @@ Claude Code works as soon as you clone. Other tools need a small config file for
 
 ## Documentation
 
-- [AGENTS.md](AGENTS.md): the rules every agent follows, including the documentation chain.
+- [AGENTS.md](AGENTS.md): the rules every agent follows.
+- [docs-chain](.agents/catalog/skills/docs-chain/SKILL.md): the documentation chain, stage by stage, with the skill that writes each.
 - [docs/README.md](docs/README.md): what each document in the chain must contain.
 - [.agents/README.md](.agents/README.md): reference for the layout, skills, hooks, agents, per-tool setup and what each skill expects.
 - `src/`, `tests/`, `scripts/`, `tools/` and `docs/` each have a README saying what belongs in them.

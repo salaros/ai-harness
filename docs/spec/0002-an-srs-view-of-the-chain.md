@@ -13,7 +13,7 @@ A client who asks for a Software Requirements Specification is asking for one do
 ## Constraints
 
 - `readDocs()` in `scripts/docs-check.js` stays the one model of the chain (ADR-0001 settled one read seam; `theDocsPortalReadsTheChainModel` in the harness invariants holds the portal to it). The view takes the model `collect()` returns and reads nothing from disk itself.
-- The stage table in `AGENTS.md` names the stages. The view names the three it renders, `PRD`, `TRD` and `EARS`, by stage, and finds their folders through the model, so a renamed folder follows the table.
+- The stage table in the `docs-chain` skill names the stages. The view names the three it renders, `PRD`, `TRD` and `EARS`, by stage, and finds their folders through the model, so a renamed folder follows the table.
 - A citation on the page links where it links on the document's own page, so `markdownFor()` renders the documents; the view does not reimplement linking.
 - Item anchors (`FR-1`, `TR-1`, `REQ-1`) are unique on a document's page and not on a page holding several documents, so the SRS carries none: an item ID on it is plain text, and the citation beside it still links to the item on its own page.
 - `tools/docs-site` is deleted whole by a repo that does not want it, so the view is a file inside that folder and the suite skips its check when the folder is gone, as the existing smoke does.
