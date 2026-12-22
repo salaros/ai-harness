@@ -6,7 +6,8 @@
 // in agreement, every Git hook executable and still a two-line wrapper, each hook launcher in
 // .claude/settings.json the text this file writes, the hook table in .agents/README.md naming every
 // hook that launcher table wires, every vendored skill attributed and on disk, the
-// chain table in the docs-chain skill readable and AGENTS.md without a second one, one reader for the stacks table, the acceptance workflow
+// chain table in the docs-chain skill readable and AGENTS.md without a second one,
+// one reader for the stacks table, the acceptance workflow
 // proving every runner that table names, and the docs portal reading the chain model rather than
 // walking docs/ itself, the harness scripts CommonJS whatever the project's package.json declares,
 // CLAUDE.md importing AGENTS.md, and no steering file sending its reader to CONTEXT.md for terms

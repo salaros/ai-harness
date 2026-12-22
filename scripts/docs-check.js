@@ -104,9 +104,9 @@ const citationRe = folders =>
 // chain exists; `any`, a cross-cutting stage that cites and is cited in either direction.
 const CITES = ["backwards", "backwards or source", "any"];
 
-// The chain itself, read from the docs-chain skill's table (scripts/chain-table.js): | Stage | Answers | Lives in | Cites | Status | Skill |. Every
-// row in table order, so the caller sees the pipeline the way a reader of the skill does; `folder`
-// is set only on the rows that are document stages (tests/, .scratch/ and src/ have none). This is
+// The chain itself, read from the docs-chain skill's table (scripts/chain-table.js):
+// | Stage | Answers | Lives in | Cites | Status | Skill |. Every row in table order,
+// so the caller sees the pipeline the way a reader of the skill does; `folder` is set only on the rows that are document stages (tests/, .scratch/ and src/ have none). This is
 // the only parser of that table: check() below goes through it, as does the optional
 // tools/docs-site portal. A view and no root, because the table is one file and nothing here
 // resolves a path against anything: readDocs() below takes both, since it reports the path a reader

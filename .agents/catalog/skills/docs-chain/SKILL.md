@@ -28,9 +28,9 @@ This table is the only list of stages, folders and skills: `scripts/docs-check.j
 
 ## Steps
 
-1. **Find the stage** whose `Answers` cell is the question at hand. When several fit, take the earliest one still unanswered: a stage starts only from the agreed document of the stage before it.
-2. **Read `docs/agents/chain.md`** before writing: document IDs, the `**Derived from:**` line every document carries, what counts as a source, which stages a prototype skips.
-3. **Load the stage's skill** from the `Skill` cell and write the document with it, in the `Lives in` folder. A skill with `disable-model-invocation: true` in its frontmatter is the user's to start: ask them to type `/<skill>` with what the document is to settle, and finish what does not depend on it meanwhile.
-4. **Run `node scripts/docs-check.js`** and repair what it reports with the `docs-check` skill. Done when it prints "no problems"; the `pre-commit` hook blocks a commit that breaks the chain.
+1. **Find the stage** whose `Answers` cell is the question at hand. When several fit, take the earliest one still unanswered.
+2. **Read `docs/agents/chain.md`** before writing: it says what a stage may start from, which stages can be skipped, and how a document is named and cited.
+3. **Load the stage's skill** from the `Skill` cell and write the document with it, in the `Lives in` folder. A skill with `disable-model-invocation: true` in its frontmatter is the user's to start: ask them to type `/<skill>`, as `docs/agents/chain.md` says.
+4. **Check** with `node scripts/docs-check.js`, repairing what it reports with the `docs-check` skill. Done when it prints "no problems".
 
 The chain skills vendored from salaros/skills are written to stand alone, so each hands off by naming the next document rather than a skill: come back to the table for the skill that writes it.

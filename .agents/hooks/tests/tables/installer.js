@@ -546,6 +546,24 @@ exports.installPlanMovesTheChainTable = function installPlanMovesTheChainTable(t
     is(at(FILE).bucket === "conflicted" && /^<{7} yours$/m.test(at(FILE).write) && at("AGENTS.md").write === pointer && clash.notices.join().includes("conflict markers"),
         "a clash is marked in the skill's file and reported, and AGENTS.md is left clean", [at(FILE), at("AGENTS.md"), clash.notices]);
 
+    // Prose beside the table edited as well: that conflicts, and the old table is in neither side of it.
+    const prose = run({ "AGENTS.md": edited.replace("Read the rules.", "Read our rules.") }, "c1");
+    is(prose.agents.bucket === "conflicted" && prose.agents.write.includes("Read our rules.") && !/^\| Stage/m.test(prose.agents.write) && prose.table.write === skill(merged),
+        "a conflict over the prose beside the table never brings the old table back", prose);
+
+    // The project rewrote the section its own way and kept the table: all that is left to do is take it out.
+    const kept = run({ "AGENTS.md": pointer.replace("Load docs-chain.", `Load docs-chain.\n\n${old}`) }, "c1");
+    is(kept.agents.write !== undefined && !/^\| Stage/m.test(kept.agents.write), "a table left as the only difference still goes", kept);
+
+    // Markers from an earlier run cut the table short, so it is not read: the skill arrives whole, and a notice says what to do.
+    const marked = run({ "AGENTS.md": agents(old.replace(row("PRD", "prd"), `<<<<<<< yours\n${row("PRD", "our-prd")}=======\n${row("PRD", "prd")}>>>>>>> upstream (new)\n`)) }, "c1");
+    is(marked.agents.outcome === "STILL OPEN" && marked.table.write === skill(now) && marked.notices.includes("was not merged in"),
+        "a table with open conflict markers is never merged as if it ended there", marked);
+
+    // Arrows spelt another way are not the block's, and must not read as a deleted line of the skill's.
+    const respelt = run({ "AGENTS.md": agents(renamed.replace("BRD → PRD → ADR", "BRD -> PRD -> ADR")) }, "c1");
+    is(respelt.table.write === skill(merged) && !/^\| Stage/m.test(respelt.agents.write || ""), "a respelt line of arrows costs the skill nothing", respelt);
+
     const adopted = run({ "AGENTS.md": edited }, "c1", { adopt: true });
     is(adopted.agents.write === pointer && adopted.table.write === skill(now), "--adopt takes the upstream's table over the edits", adopted);
 

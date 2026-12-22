@@ -14,7 +14,7 @@ The `project-init` skill writes both, and a clone without `MEMORY.md` is unconfi
 
 ## Documentation
 
-Business requirements become code through one chain of documents, PDD to code, each stage refining the one before it and written with one skill. The `docs-chain` skill holds the table of stages, with each one's folder and skill. Load it before writing or editing any document of the chain, or to find which document comes next; if your harness surfaces no skills, read `.agents/catalog/skills/docs-chain/SKILL.md`.
+Business requirements become code through one chain of documents, PDD to code, each stage refining the one before it and written with one skill. The `docs-chain` skill holds the table of stages, with each one's folder and skill. Load it before writing or editing any document of the chain, or to find which document comes next; if your harness surfaces no skills, read `.agents/skills/docs-chain/SKILL.md`.
 
 `docs/agents/chain.md` holds the rules: document IDs, the `**Derived from:**` line every document carries, what counts as a source, which stages a prototype skips. `node scripts/docs-check.js` enforces all of it and the `docs-check` skill repairs what it reports; the `pre-commit` hook blocks a commit that breaks the chain.
 

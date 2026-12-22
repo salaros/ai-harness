@@ -3,8 +3,8 @@
 // Runs after the harness writes or edits a file. Gets the edited paths from lib.event() (repo-relative,
 // whatever the harness sent) and applies the first matching rule below that objects: a refusal
 // when a vendored skill was edited in place, node --check for *.js, JSON validity for *.json, the
-// documentation chain for any file docs-check counts in it (Markdown under docs/, the docs-chain skill, MEMORY.md
-// and INTENT.md), the glossary shape for a GLOSSARY.md,
+// documentation chain for any file docs-check counts in it (Markdown under docs/, the docs-chain
+// skill, MEMORY.md and INTENT.md), the glossary shape for a GLOSSARY.md,
 // the harness invariants (scripts/check-harness.js) when a path they read changed, and, in the
 // upstream only, the whole suite when any harness script, table or Git hook changed. Each rule
 // catches something broken; none of them asks a project to keep bookkeeping current.

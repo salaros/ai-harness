@@ -1,6 +1,6 @@
 # The documentation chain
 
-The stages, their folders and their skills are the table in the `docs-chain` skill (`.agents/catalog/skills/docs-chain/SKILL.md`), which `node scripts/docs-check.js` reads. These are the rules that table does not carry.
+The stages, their folders and their skills are the table in the `docs-chain` skill (`.agents/skills/docs-chain/SKILL.md`), which `node scripts/docs-check.js` reads. These are the rules that table does not carry.
 
 - Start a stage only from the agreed artifact of the stage before it. A missing upstream document is written first, never skipped.
 - Write each artifact to the folder in the table, named `NNNN-<slug>.md`, even when the skill's own instructions name another place (`feature-forge` says `specs/`, `create-implementation-plan` says `/plan/`).

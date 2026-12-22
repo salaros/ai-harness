@@ -387,19 +387,18 @@ function settleDropped(text) {
     return { text: out, conflicts: conflicts > 0, failed: false };
 }
 
-// The chain table a project edited while AGENTS.md held it, on its way to the skill that holds it now
-// (install-policy.js, carryChain), or null. Once the skill's file is in the target the table has moved,
-// and --adopt takes the upstream's copy of everything, edits or not.
+// What moveChainTable (install-policy.js) needs to take the chain table out of a target's AGENTS.md, and
+// its answer, or null. Once the skill's file is in the target the table has moved, and --adopt takes
+// the upstream's copy of everything, edits or not.
 const AGENTS_MD = "AGENTS.md";
-function carriedChain({ upstream, target, atHead, base, options }) {
+function movedTable({ upstream, target, atHead, base, options }) {
     const raw = target.read(AGENTS_MD);
     if (options.adopt || raw === null || target.exists(chainTable.FILE)) return null;
     const ours = lib.toLf(raw);
-    const theirs = contentOf(atHead, chainTable.FILE);
-    if (theirs === null || !chainTable.block(ours)) return null;
+    if (!atHead.isFile(chainTable.FILE) || !chainTable.block(ours)) return null;
     const was = (base !== null ? contentOf(upstream.at(base), AGENTS_MD) : null) ?? recoverBase(upstream, AGENTS_MD, ours);
-    const moved = installPolicy.carryChain({ ours, base: was, theirs }, threeWay);
-    return moved && { ...moved, agents: lib.asFound(moved.agents, lib.isCrlf(raw)) };
+    const moved = installPolicy.moveChainTable({ ours, base: was, theirs: contentOf(atHead, chainTable.FILE) }, threeWay);
+    return moved && { ...moved, ours: lib.asFound(moved.ours, lib.isCrlf(raw)) };
 }
 
 // ---------------------------------------------------------------- the plan
@@ -454,9 +453,8 @@ function plan({ upstream, target, rows, head, ref, previous, options, stamp = {}
     // the mode column says.
     const files = atHead.modes();
     const skills = [];
-    const carried = carriedChain({ upstream, target, atHead, base, options });
-    if (carried) notices.push(`${chainTable.FILE}: your edits to the chain table in AGENTS.md were merged in here, where the table lives now`
-        + (carried.conflicts ? "; settle the conflict markers in it" : ""));
+    const chain = movedTable({ upstream, target, atHead, base, options });
+    if (chain && chain.notice) notices.push(chain.notice);
     add(entry.heading(`${files.length} path(s) in ${ref} at ${head.slice(0, 8)}`));
     for (const row of files) {
         const { file, link: isLink, exec, mode: m } = row;
@@ -497,20 +495,23 @@ function plan({ upstream, target, rows, head, ref, previous, options, stamp = {}
             else line("merged", "merged", { link: to, replace: true });
             continue;
         }
-        if (carried && file === chainTable.FILE) {
-            line(carried.conflicts ? "CONFLICT" : "table moved here", carried.conflicts ? "conflicted" : "merged", { write: carried.table });
+        if (chain && chain.table && file === chainTable.FILE) {
+            line(chain.table.outcome, chain.table.bucket, { write: chain.table.write });
             continue;
         }
-        const { outcome, bucket, notice, silent, ...act } = installPolicy.decide(policy,
+        const cleared = file === AGENTS_MD ? chain : null;
+        let { outcome, bucket, notice, silent, ...act } = installPolicy.decide(policy,
             { exists, theirs, hasBase: base !== null, adopt: options.adopt, asked }, {
-                held: () => carried && file === AGENTS_MD ? carried.agents : Buffer.isBuffer(theirs) ? target.bytes(file) : target.read(file),
-                base: () => contentOf(upstream.at(base), file),
+                held: () => cleared ? cleared.ours : Buffer.isBuffer(theirs) ? target.bytes(file) : target.read(file),
+                base: () => cleared ? cleared.base : contentOf(upstream.at(base), file),
                 // A seed file the recorded commit already shipped was laid down then. isFile, not a
                 // read: whether a commit holds a path is a question its listing already answers.
                 shippedBefore: () => base !== null && upstream.at(base).isFile(file),
-                recoverBase: ours => recoverBase(upstream, file, ours),
+                recoverBase: ours => cleared ? cleared.base : recoverBase(upstream, file, ours),
                 merge: threeWay,
             });
+        // The decision saw AGENTS.md without its table, so "unchanged" still leaves the table to take out.
+        if (cleared && outcome === "unchanged") { outcome = bucket = "merged"; act = { write: cleared.ours }; }
         if (notice) notices.push(`${file}: ${notice}`);
         line(outcome, bucket, act, silent);
     }

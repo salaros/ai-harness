@@ -626,8 +626,8 @@ exports.theChainTableHasOneHome = function theChainTableHasOneHome(t) {
     const text = "# A\n\nintro\n\nBRD → PRD\n\n" + table("BRD") + "\nafter\n";
     const block = chainTable.block(text);
     t.ok(block.text === "BRD → PRD\n\n" + table("BRD"), "chain table: the block takes the line of arrows with it", JSON.stringify(block));
-    t.ok(chainTable.swap(text, block.text) === text && chainTable.swap(text, "x\n") === "# A\n\nintro\n\nx\n\nafter\n",
-        "chain table: swapping the block touches nothing around it", chainTable.swap(text, "x\n"));
+    t.ok(chainTable.swap(text, block, block.text) === text && chainTable.swap(text, block, "x\n") === "# A\n\nintro\n\nx\n\nafter\n",
+        "chain table: swapping the block touches nothing around it", chainTable.swap(text, block, "x\n"));
     t.ok(chainTable.block("prose\n\n" + table("BRD")).text === table("BRD") && chainTable.block("# A\n") === null,
         "chain table: a table with no arrows is the table alone, and a text with none has no block");
 };

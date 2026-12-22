@@ -22,8 +22,9 @@
 const WRITER = "scripts/bdd-features.js";
 const MARK = `by ${WRITER}`;
 
-// The stage this rule holds, by the name the chain table (scripts/chain-table.js) gives it. Every caller finds
-// the stage by this name and takes its folder from the table, so the folder is written nowhere here.
+// The stage this rule holds, by the name the chain table (scripts/chain-table.js) gives it.
+// Every caller finds the stage by this name and takes its folder from the table, so
+// the folder is written nowhere here.
 const STAGE = "BDD";
 
 // The rule in one paragraph, for the author about to write a document of the stage. The skill that
