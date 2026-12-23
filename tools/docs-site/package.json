@@ -13,6 +13,10 @@
     "astro": "^7.4.12"
   },
   "overrides": {
-    "http-cache-semantics": "^4.2.0"
+    "http-cache-semantics": "^4.2.0",
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }
