@@ -8,3 +8,4 @@
 - [ ] `profiles.js apply` throws away what `npx skills add` wrote when the clone has no generated skill links yet, as in a fresh worktree: it links the catalog over the folder instead of collecting it #deferred (scripts/profiles.js:209)
 - [ ] An ADR recording that the description cap rose from RFC-0001/C-1's 14,300 to 21,000 for the official .NET skills, to open with /grill-with-docs #deferred (docs/spec/0004-skills-follow-the-project-profile.md)
 - [ ] An ADR recording that the chain table lives in the `docs-chain` skill, merged on update, to open with /grill-with-docs #deferred (docs/research/interviews/2026-12-23-chain-table-home.md)
+- [ ] Drop the `svgo` override of css-select and css-what once an svgo release asks for css-select 7 and css-what 8 itself; 4.1.0, the latest, does not #deferred (tools/docs-site/package.json)
