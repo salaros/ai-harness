@@ -5,7 +5,7 @@ description: Put user and stakeholder interviews on the record and weigh them ag
 
 # Discovery interviews
 
-An interview that is not written down soon is remembered as the interviewer wished it had gone, and one interview is an anecdote: five that say the same thing unprompted are evidence. This skill does both halves. **Record** turns one conversation into one short file, with the other person's exact words kept, gaps marked honestly and surprises kept even when they fit no question. **Synthesize** reads several of those records and writes what they add up to: the themes that recur, how many people each rests on, the quotes that show it, what the themes mean and what to do about them.
+An interview that is not written down soon is remembered as the interviewer wished it had gone, and one interview is an anecdote: five that say the same thing unprompted are evidence. This skill does both halves: **Record** writes one conversation down, and **Synthesize** weighs several records against each other.
 
 Both files are **sources**, not stages of a document chain: a PDD, a BRD, an ADR or any other document names their paths on its `**Derived from:**` line.
 
@@ -25,17 +25,17 @@ Ask the user through the harness's question tool, a few items per round. If ther
 - **user**: someone who has the problem: a customer, a prospect, an end user. Their records feed a PDD's evidence.
 - **stakeholder**: someone who decides or pays: a sponsor, the product owner, the maintainer. A session that settles requirements or a decision, and that a later document will cite, is one.
 
-Keep the two apart everywhere: a sponsor's belief about users is evidence about the sponsor.
+Keep the two apart everywhere, and count them separately: a sponsor's belief about users is evidence about the sponsor.
 
 Real names are allowed. Leave out anything the participant asked to keep off the record, and anything no later reader needs: contact details, health, finances.
 
 ## Record one interview
 
 1. **Intake.** Gather the raw material (a transcript, notes, or the interviewer's dictated memory) and record its provenance, since later readers weigh a transcript above a recollection. Get the date, who the participant is and their role, and how the conversation came about. If there was a question list, get that too. Done when the header of the record template can be filled in.
-2. **Sweep** the material in question order. For each question, write down what was answered, what was asked and not answered, or what was never asked, and never infer an answer that was not given. Then sweep again for everything that fit no question: off-script stories, the participant's own words for things, workarounds, emotional moments, commitments. Done when every question has one of the three outcomes and nothing interesting is left only in the raw material.
+2. **Sweep** the material in question order. For each question, write down what was answered, what was asked and not answered, or what was never asked. Then sweep again for everything that fit no question: off-script stories, the participant's own words for things, workarounds, emotional moments, commitments. Done when every question has one of the three outcomes and nothing interesting is left only in the raw material.
 3. **Clarify** with the interviewer: ambiguous passages offered as "X or Y?", answers the notes compress past use, questions that are blank because they were not asked or were not written down, and once, "did anything surprise you that is not in these notes?". Mark what comes back as from memory. Done when no blank is unexplained.
 4. **Write** the file with the record template and show it to the user. Done when they confirm it says what happened.
-5. **Hand off.** Name the document that will cite it: a PDD for user interviews, a BRD, TRD or ADR for a stakeholder session. Draw no conclusions in the record: one conversation is evidence, and weighing it against others is the job of a synthesis, or of the document that cites it when there is only one.
+5. **Hand off.** Name the document that will cite it: a PDD for user interviews, a BRD, TRD or ADR for a stakeholder session. Done when your reply gives the record's path and names that document.
 
 ### Record template
 
@@ -51,7 +51,7 @@ A later round of interviews gets a new synthesis that names the one it supersede
 4. **Interpret.** Turn themes into insights (`IN-n`), each a sentence that says why, not what ("they re-key jobs because the two systems share no identifier", not "they mentioned re-keying"), citing the themes it rests on. Then recommendations (`REC-n`), each citing its insights, with a confidence of high, medium or low set by how many participants and how much contradiction lie under it. Done when every recommendation traces back to quotes.
 5. **Clarify** with the user: themes that could be read two ways, a count that hangs on how one answer is read, a quote that sits in the wrong theme. Done when no theme depends on a reading the user has not seen.
 6. **Write** the file with the synthesis template and show it to the user. Done when they confirm it says what the records say.
-7. **Hand off** to the document it feeds, usually a PDD: its `**Derived from:**` line names this file, each evidence line names the theme it rests on (`EV-1: <what was observed> (docs/research/syntheses/<file>.md, TH-2)`), and its risks take the limitations. Say which question the interviews left open and who could answer it.
+7. **Hand off** to the document it feeds, usually a PDD: its `**Derived from:**` line names this file, each evidence line names the theme it rests on (`EV-1: <what was observed> (docs/research/syntheses/<file>.md, TH-2)`), and its risks take the limitations. Say which question the interviews left open and who could answer it. Done when your reply names that document, the open question and who could answer it.
 
 ### Synthesis template
 
@@ -64,9 +64,6 @@ The synthesis template is [SYNTHESIS-TEMPLATE.md](SYNTHESIS-TEMPLATE.md), beside
 - Every quote in a synthesis can be found in the record its label points to.
 - An answer about "most people" rather than the participant is recorded but marked as such, because it is evidence about the speaker, not the market.
 - Every count is honest: "3 of 7" rather than "most", and the four who did not say it are part of the finding.
-- Contradictions are kept. A theme with its dissent is stronger evidence than one with the dissent removed.
-- User and stakeholder evidence are never pooled into one count.
-- One conversation per record; a synthesis adds nothing the records left out.
 - No invented interviews: a role-played or simulated conversation is not evidence, and no theme comes from general knowledge of the market, only from what the records hold.
 
 ## Credits

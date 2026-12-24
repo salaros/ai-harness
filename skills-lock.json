@@ -47,7 +47,7 @@
       "source": "salaros/skills",
       "sourceType": "github",
       "skillPath": "skills/brd/SKILL.md",
-      "computedHash": "adf1d6be8980118a0d0b1576691c7f30b2397e2eace69d723a18c2f28f799484"
+      "computedHash": "4f20311aad63473ddb17eee3bec710877adde08051367ffb9b6f9586f1b5eeb9"
     },
     "ci-cd-best-practices": {
       "source": "mindrally/skills",
@@ -167,7 +167,7 @@
       "source": "salaros/skills",
       "sourceType": "github",
       "skillPath": "skills/discovery-interviews/SKILL.md",
-      "computedHash": "984f26bb30c40f007e156e0beea53b0c46e8372286116f1cdd15d9523bfb70d1"
+      "computedHash": "86d7c8d738eed02564a9a85efdd35e90f43c1f95ae7d2b97073b5b247d785c7e"
     },
     "domain-modeling": {
       "source": "mattpocock/skills",
@@ -311,7 +311,7 @@
       "source": "salaros/skills",
       "sourceType": "github",
       "skillPath": "skills/loose-ends/SKILL.md",
-      "computedHash": "3377522c852a65958cb6eb0b1767e3dbd220aa9dcea600d4d6ae3421ca984192"
+      "computedHash": "43c1d1626ceac74c19fcf38a32ab2601794f4f4276dc4ea857d38aa2b0c617be"
     },
     "marketing-plan": {
       "source": "coreyhaines31/marketingskills",
@@ -383,7 +383,7 @@
       "source": "salaros/skills",
       "sourceType": "github",
       "skillPath": "skills/pdd/SKILL.md",
-      "computedHash": "9e5001aad201bf3bf3cb7ee0dac87502d720c131916f9f257e58e11aff27100b"
+      "computedHash": "4a6aa4eac6054bf6d3b3bfb7d3d6d0e5fa6e00c8f34f16a6c52fe94ade3bc19e"
     },
     "plan-ui-change": {
       "source": "dotnet/skills",
@@ -461,7 +461,7 @@
       "source": "salaros/skills",
       "sourceType": "github",
       "skillPath": "skills/resolving-merge-conflicts/SKILL.md",
-      "computedHash": "8409b45f9a5eae2a1c1e4deebedc78b5ff2b5ee770afa42f299e099a6a5b7e98"
+      "computedHash": "2510cf5cdb4e6eb82b83082eb7e124aa1cb6352fc36121ec08bf278da7fd8ad5"
     },
     "retro": {
       "source": "mattpocock/skills",
@@ -473,7 +473,7 @@
       "source": "salaros/skills",
       "sourceType": "github",
       "skillPath": "skills/rfc/SKILL.md",
-      "computedHash": "b7912e3cc426cfb42eac4a81d86f72d3e2f97d978cc8a747ffafbddcffeb12ec"
+      "computedHash": "bd8ef9387d5897dd6e490a5e82035de4eedecc70ae8656aa4a85d5e226ac7039"
     },
     "roadmap-prioritization": {
       "source": "refoundai/lenny-skills",
@@ -515,7 +515,7 @@
       "source": "salaros/skills",
       "sourceType": "github",
       "skillPath": "skills/spec/SKILL.md",
-      "computedHash": "238030243bd600c16e3af92d0ab48e708a6f4850c6e8e7b64549662f6edf959b"
+      "computedHash": "c6303859361a07330143b2c794546aef96347e16c14bc18c252d7ec0293786a4"
     },
     "support-prerendering": {
       "source": "dotnet/skills",
@@ -563,7 +563,7 @@
       "source": "salaros/skills",
       "sourceType": "github",
       "skillPath": "skills/trd/SKILL.md",
-      "computedHash": "d8a01f53f5235943bda54f1e8fe7612adcb96781582c56614f56b4bba150c338"
+      "computedHash": "92d9038ebcad6de40800741e049bdb74a26c295a48d039588f276bf7ca11089c"
     },
     "triage": {
       "source": "mattpocock/skills",

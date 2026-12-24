@@ -1,6 +1,7 @@
 ---
 name: rfc
 description: Write a Request for Comments (RFC), a technical proposal that compares genuine alternatives and argues them out before anyone commits to a design. Use when a technical problem has two or more viable solutions and no obvious winner, when someone asks "how should we solve X" or "what are our options", or wants a proposal debated before an ADR or SPEC is written.
+argument-hint: "[the technical question]"
 disable-model-invocation: true
 ---
 
@@ -22,15 +23,15 @@ Before starting, read what the project already has: its document conventions (in
 
 Interview in **rounds** until you and the user share one understanding. Map what has to be settled as a tree: every answer opens the questions that hang off it. Each round, ask every question you can ask now without guessing at an answer you have not heard yet: number them, give your recommended answer under each, and word each so "yes" accepts it. Then wait for the answers, which decide the next round; a question that depends on another still open this round waits for a later one.
 
-Facts are yours to find, decisions are the user's. Look up what the repo, its documents or its tools can tell you, with a sub-agent started from a fresh context where the harness has them, before the round that needs it, and never ask the user for something you could look up. Push for the evidence behind each answer, challenge vague ones ("everyone", "a lot", "soon"), and write "unknown" where there is none rather than a guess. The interview is done when no question is left open, every fact is looked up, nothing is silently assumed, and the user confirms you have understood them.
+Facts are yours to find, decisions are the user's. Look up what the repo, its documents or its tools can tell you, with a sub-agent started from a fresh context where the harness has them, before the round that needs it. Push for the evidence behind each answer, challenge vague ones ("everyone", "a lot", "soon"), and write "unknown" where there is none rather than a guess. The interview is done when no question is left open, every fact is looked up, nothing is silently assumed, and the user confirms you have understood them.
 
-Ask each round through the harness's question tool where it holds the round, with your recommendation as the first choice; otherwise as a numbered list in plain text, and wait for the answers.
+Ask each round through the harness's question tool where it holds the round, with your recommendation as the first choice; otherwise as a numbered list in plain text.
 
 ## Status
 
 `Draft` while writing, `Open` while the debate runs and the user weighs it, then one of `Accepted`, `Rejected` (no option is taken) or `Withdrawn` (the question went away). A later RFC replacing an accepted one sets the older one's status to `Superseded by RFC-NNNN`. Once closed, the file is frozen apart from that line: a changed mind is a new RFC, not an edit.
 
-Every RFC carries one of these values. A SPEC may build only on an `Accepted` RFC, so superseding one means every SPEC citing it moves to the replacement or is superseded itself. An ADR may cite any RFC, since "we rejected RFC-0002" is itself a decision.
+A SPEC may build only on an `Accepted` RFC, so superseding one means every SPEC citing it moves to the replacement or is superseded itself. An ADR may cite any RFC, since "we rejected RFC-0002" is itself a decision.
 
 ## Steps
 
@@ -38,8 +39,8 @@ Every RFC carries one of these values. A SPEC may build only on an `Accepted` RF
 2. **Set criteria before options**, `C-n`, each with a weight (must, should, could). Options are then judged against criteria nobody bent to fit a favourite. Done when the user agrees the list.
 3. **Draft options**, `OPT-n`, two or more and each genuinely viable, one of them doing nothing or the smallest change. Give every option its real strengths: a reader who prefers it should feel it was represented honestly. Save the file as `Draft`. Done when each option is scored against every criterion.
 4. **Debate** (below), status `Open`. Done when the debate's rounds are in the Discussion section.
-5. **Resolve.** Put the debate to the user: which option, or reject, or withdraw. Write their Resolution, what it gives up, and the follow-ups, and set the status. The user decides; no agent closes an RFC. Done when the status is set and the project's docs checker passes, if it has one.
-6. **Hand off.** An accepted RFC produces an ADR per hard-to-reverse choice it settled, citing `RFC-NNNN/OPT-n`, written wherever the project keeps its ADRs (a project with none gets the question whether to start `docs/adr/`; until then the Resolution alone records the choice), and a SPEC for the design, citing the RFC. Name them in the Resolution's follow-ups.
+5. **Resolve.** Put the debate to the user: which option, or reject, or withdraw. Write their Resolution, what it gives up, and the follow-ups, and set the status. Done when the status is set and the project's docs checker passes, if it has one.
+6. **Hand off.** An accepted RFC produces an ADR per hard-to-reverse choice it settled, citing `RFC-NNNN/OPT-n`, written wherever the project keeps its ADRs (a project with none gets the question whether to start `docs/adr/`; until then the Resolution alone records the choice), and a SPEC for the design, citing the RFC. Done when your reply names each of them, or the RFC was not accepted.
 
 ## Debate
 
@@ -59,10 +60,7 @@ The RFC template is [TEMPLATE.md](TEMPLATE.md), beside this file. Read it before
 
 ## Quality bar
 
-- Criteria come before options and none is written to fit one option.
 - Every option could win: if nobody would argue for one, drop it rather than keep it as a strawman.
 - Targets are numbers, not adjectives: "p99 under 300 ms", not "low latency".
-- The Discussion is the debaters' words, not your summary of them.
-- The Resolution says what the chosen option gives up.
 
 Some of the writing guidance here (fair comparison of approaches, falsifiable goals, concrete service targets) follows `dev-rfc` from [pproenca/dot-skills](https://github.com/pproenca/dot-skills) (MIT). The interviewing method (rounds over a tree of decisions, a recommended answer for each question, facts looked up rather than asked) is adapted from `grilling` in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).

@@ -1,12 +1,13 @@
 ---
 name: brd
 description: Write or revise a Business Requirements Document (BRD), the business case for a project or feature. Use when a project or feature starts from a business need, when someone asks why we are building something or what success looks like for the business, after a product discovery (PDD) says Go, or before a PRD exists.
+argument-hint: "[topic, PDD-NNNN to build on, or BRD-NNNN to revise]"
 disable-model-invocation: true
 ---
 
 # Business Requirements Document
 
-The BRD answers **why**: the business justification, the strategic goal it serves, and how the business will know it worked. It is where a documentation chain starts when the need is settled; the next requirements stage (usually a PRD) is derived from it, so anything vague here is paid for at every later stage. When the need was still in question, a PDD came first and decided it was worth pursuing: the BRD then cites that PDD, and only one whose status is `Go`. With no PDD, it is an entry stage and starts from a source. It contains no solution: no features, screens, or technology.
+The BRD answers **why**: the business justification, the strategic goal it serves, and how the business will know it worked. It is where a documentation chain starts when the need is settled; the next requirements stage (usually a PRD) is derived from it, so anything vague here is paid for at every later stage. When the need was still in question, a PDD came first and decided it was worth pursuing: the BRD then cites that PDD, and only one whose status is `Go`. With no PDD, it is an entry stage and starts from a source.
 
 Before starting, read what the project already has: its document conventions (in `AGENTS.md`, `CLAUDE.md` or a docs guide, if any), its glossary, any earlier documents under `docs/brd/`, so numbering and vocabulary stay consistent, and the PDD this refines, if there is one. Where the project defines a document chain, folder layout or checker, follow it over the defaults here.
 
@@ -20,18 +21,18 @@ Before starting, read what the project already has: its document conventions (in
 
 Interview in **rounds** until you and the user share one understanding. Map what has to be settled as a tree: every answer opens the questions that hang off it. Each round, ask every question you can ask now without guessing at an answer you have not heard yet: number them, give your recommended answer under each, and word each so "yes" accepts it. Then wait for the answers, which decide the next round; a question that depends on another still open this round waits for a later one.
 
-Facts are yours to find, decisions are the user's. Look up what the repo, its documents or its tools can tell you, with a sub-agent started from a fresh context where the harness has them, before the round that needs it, and never ask the user for something you could look up. Push for the evidence behind each answer, challenge vague ones ("everyone", "a lot", "soon"), and write "unknown" where there is none rather than a guess. The interview is done when no question is left open, every fact is looked up, nothing is silently assumed, and the user confirms you have understood them.
+Facts are yours to find, decisions are the user's. Look up what the repo, its documents or its tools can tell you, with a sub-agent started from a fresh context where the harness has them, before the round that needs it. Push for the evidence behind each answer, challenge vague ones ("everyone", "a lot", "soon"), and write "unknown" where there is none rather than a guess. The interview is done when no question is left open, every fact is looked up, nothing is silently assumed, and the user confirms you have understood them.
 
-Ask each round through the harness's question tool where it holds the round, with your recommendation as the first choice; otherwise as a numbered list in plain text, and wait for the answers.
+Ask each round through the harness's question tool where it holds the round, with your recommendation as the first choice; otherwise as a numbered list in plain text.
 
 ## Steps
 
 1. **Interview** the user on the business need, in rounds (see Interviewing): who is asking, what pain or opportunity, what changes for the business when it is solved, how that change will be measured, what is explicitly out of scope, who has to agree. Done when every section below can be filled with a specific sentence, not a placeholder.
 2. **Record the interview** as `docs/research/interviews/YYYY-MM-DD-<slug>.md`, dated by the conversation, with the interview record template, since that file is the source this BRD derives from. Keep answers in the participant's own words where the words carry meaning, and mark a question nobody asked or answered as such rather than inferring an answer. Leave out anything the participant asked to keep off the record. If the project already keeps interview records in another place or shape, follow it. Done when the user confirms the record says what was said.
 3. **Draft** the document at `docs/brd/NNNN-<slug>.md`, numbered after the highest existing file, using the BRD template. Done when every success factor is measurable and every business requirement is traceable to one of them.
-4. **Confirm** with the user, section by section, and fix what they change. Done when they say the document is agreed; then set `Status` to `Agreed`.
+4. **Confirm** with the user, section by section. Done when they say the document is agreed; then set `Status` to `Agreed`.
 5. **Point the project at it.** If the project keeps a pointer to where its requirements live (a `MEMORY.md`, its README or a docs index), replace the old source there with this BRD's ID, so the chain, not the source, is the entry point from here on. Done when the pointer names this BRD, or the project has none, and the project's docs checker passes, if it has one.
-6. **Hand off**: the next document refines this BRD's `BR-n` items, citing them as `BRD-NNNN/BR-n`: a PRD where the project writes them, or whatever requirement documents it keeps (look under `docs/` and in its conventions).
+6. **Hand off.** Tell the user which document comes next and that it refines this BRD's `BR-n` items, citing them as `BRD-NNNN/BR-n`: a PRD where the project writes them, or whatever requirement documents it keeps (look under `docs/` and in its conventions). Done when your reply names that document.
 
 ## Interview record template
 
@@ -43,7 +44,6 @@ The BRD template is [TEMPLATE.md](TEMPLATE.md), beside this file. Read it before
 
 ## Quality bar
 
-- `**Derived from:**` names a real source, never "none": a repo-relative path that exists, a URL, or a Jira key. A BRD that came out of a conversation cites the interview file, so the reasoning behind it survives the session.
 - Every requirement says what the business needs, never how the product does it. "Customers can settle an invoice without calling support" belongs here; "add a Pay Now button" belongs in the PRD.
 - Every success factor has a number, a baseline where one exists, and a date. A BRD behind a PDD turns each of its `OUT-n` outcomes into a success factor citing `PDD-NNNN/OUT-n`.
 - The Out-of-scope list is as long as the In list; silence there is where later stages go wrong.

@@ -1,6 +1,7 @@
 ---
 name: trd
 description: Write or revise a Technical Requirements Document (TRD), the home for non-functional requirements and technical constraints. Use when requirements are about performance, availability, security, compatibility, compliance, limits or operability rather than behaviour; when a PRD's quality goals need measurable targets; or when engineering-driven work (a migration, an upgrade, a hardening pass) needs requirements and has no business or product document to start from.
+argument-hint: "[system or change, PRD-NNNN to refine, or TRD-NNNN to revise]"
 disable-model-invocation: true
 ---
 
@@ -22,17 +23,17 @@ Before starting, read what the project already has: its document conventions (in
 
 Interview in **rounds** until you and the user share one understanding. Map what has to be settled as a tree: every answer opens the questions that hang off it. Each round, ask every question you can ask now without guessing at an answer you have not heard yet: number them, give your recommended answer under each, and word each so "yes" accepts it. Then wait for the answers, which decide the next round; a question that depends on another still open this round waits for a later one.
 
-Facts are yours to find, decisions are the user's. Look up what the repo, its documents or its tools can tell you, with a sub-agent started from a fresh context where the harness has them, before the round that needs it, and never ask the user for something you could look up. Push for the evidence behind each answer, challenge vague ones ("everyone", "a lot", "soon"), and write "unknown" where there is none rather than a guess. The interview is done when no question is left open, every fact is looked up, nothing is silently assumed, and the user confirms you have understood them.
+Facts are yours to find, decisions are the user's. Look up what the repo, its documents or its tools can tell you, with a sub-agent started from a fresh context where the harness has them, before the round that needs it. Push for the evidence behind each answer, challenge vague ones ("everyone", "a lot", "soon"), and write "unknown" where there is none rather than a guess. The interview is done when no question is left open, every fact is looked up, nothing is silently assumed, and the user confirms you have understood them.
 
-Ask each round through the harness's question tool where it holds the round, with your recommendation as the first choice; otherwise as a numbered list in plain text, and wait for the answers.
+Ask each round through the harness's question tool where it holds the round, with your recommendation as the first choice; otherwise as a numbered list in plain text.
 
 ## Steps
 
 1. **Find what it refines.** Where the project has a PRD, its quality goals (`NFR-n` lines, or whatever the project calls them) are in the user's words ("search feels instant"); each becomes one or more `TR-n` with a number. With no PRD behind the work, the source is whatever forced it: an incident, a vendor's end-of-life notice, an audit finding, an architecture review. Done when every input has a reference you can put on the `**Derived from:**` line.
-2. **Interview** the user in rounds (see Interviewing), walking the categories below: for each, does anything apply, what is the target, how is it measured, what happens when it is missed. Challenge vague targets ("fast", "secure", "scalable"). Done when every category is either filled or marked not applicable with a reason.
+2. **Interview** the user in rounds (see Interviewing), walking the categories below: for each, does anything apply, what is the target, how is it measured, what happens when it is missed. Done when every category is either filled or marked not applicable with a reason.
 3. **Draft** `docs/trd/NNNN-<slug>.md`, numbered after the highest existing file, with the template (see Template). Done when every `TR-n` has a target, a measurement and a priority.
-4. **Confirm** with the user, fix what they change, and set `Status` to `Agreed`. Done when the project's docs checker passes, if it has one.
-5. **Hand off**: the next requirements stage (such as EARS "shall" statements, if the project writes them) or the SPEC cites the `TR-n` items as `TRD-NNNN/TR-n`. A requirement with more than one viable way to meet it is a candidate for an RFC.
+4. **Confirm** with the user, and set `Status` to `Agreed` once they say the document is agreed. Done when the status is set and the project's docs checker passes, if it has one.
+5. **Hand off.** Tell the user what cites the `TR-n` items next, as `TRD-NNNN/TR-n`: the next requirements stage (such as EARS "shall" statements, if the project writes them) or the SPEC. A requirement with more than one viable way to meet it is a candidate for an RFC. Done when your reply names the next document and any RFC candidates.
 
 ## Categories
 
@@ -57,6 +58,5 @@ The TRD template is [TEMPLATE.md](TEMPLATE.md), beside this file. Read it before
 - Every `TR-n` is falsifiable: a number, a named standard, or a list someone can check. "Fast", "secure" and "scalable" are goals, not requirements.
 - Every target says how it is measured and where, so a test can pin it.
 - A requirement refining a PRD cites `PRD-NNNN/NFR-n` in its row; one with no PRD behind it names its source in `Refines` instead.
-- No design: a TR says what must hold, never which component makes it hold.
 
 The interviewing method (rounds over a tree of decisions, a recommended answer for each question, facts looked up rather than asked) is adapted from `grilling` in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
