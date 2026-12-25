@@ -205,6 +205,12 @@
       "skillPath": "plugins/dotnet-aspnetcore/skills/dotnet-webapi/SKILL.md",
       "computedHash": "2aedc615b14b3027800a556a4bf0c28f28f21b09ffc7a546c3865f08a26b79b0"
     },
+    "edge-browser": {
+      "source": "salaros/skills",
+      "sourceType": "github",
+      "skillPath": "skills/edge-browser/SKILL.md",
+      "computedHash": "0c2d9b6189cacefa84c0b2c31eb9a21964e3f4ab170bc9b4eaf5bb8501999a30"
+    },
     "emails": {
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
@@ -618,6 +624,12 @@
       "sourceType": "github",
       "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
       "computedHash": "831e996c177c6c5233eb3bb472a33edee2b3ce1ee5a6d7e8b696c1c3fb4eda3d"
+    },
+    "wsl-bash": {
+      "source": "salaros/skills",
+      "sourceType": "github",
+      "skillPath": "skills/wsl-bash/SKILL.md",
+      "computedHash": "8c49ff078dda1112a315b440c267e734089b637d6e2601eda7e169ac2e82a46a"
     }
   }
 }

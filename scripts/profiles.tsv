@@ -37,6 +37,7 @@ dotnet-breaking-changes	skill	Language = C# and Unit type = library or Runtime /
 dotnet-test-runner	skill	Language = C# or Runtime / package manager = .NET or Runtime / package manager = dotnet
 dotnet-testability	skill	Language = C# or Runtime / package manager = .NET or Runtime / package manager = dotnet
 dotnet-webapi	skill	Language = C# and Unit type = service or Language = C# and Unit type = microservices or Runtime / package manager = .NET and Unit type = service or Runtime / package manager = .NET and Unit type = microservices or Runtime / package manager = dotnet and Unit type = service or Runtime / package manager = dotnet and Unit type = microservices
+edge-browser	skill	always
 emails	skill	Roles = marketing
 feature-forge	skill	always
 fetch-and-send-data	skill	Frontend = Blazor
@@ -107,6 +108,7 @@ vue-best-practices	skill	Frontend != none
 wait-what	skill	always
 writing-clearly-and-concisely	skill	always
 writing-for-agents	skill	always
+wsl-bash	skill	always
 assistant	agent	Roles = assistant
 business-analyst	agent	Roles = business-analyst
 devops	agent	Roles = devops

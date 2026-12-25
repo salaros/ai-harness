@@ -255,7 +255,7 @@ Each phase is a commit or a few, leaves every test passing, and reverts on its o
 
 ## Risks
 
-- R-1: the reference profile's headroom is 576 characters (20,424 of 21,000), less than one more always-on skill of average size. The cap covers the reference profile only: a C# service or a Blazor frontend loads more. The self-check in D-8 fails before a release does, and `plan` prints the margin.
+- R-1: the reference profile's headroom is 1,277 characters (19,723 of 21,000), room for two or three more always-on skills. The cap covers the reference profile only: a C# service or a Blazor frontend loads more. The self-check in D-8 fails before a release does, and `plan` prints the margin.
 - R-2: a fresh clone that never ran a session hook or `apply` has no generated links, so a harness started without hooks sees only the project's own skills. Likely for a tool with no session-start wiring (Codex, Cursor). `session-start.js` covers Claude Code and OpenCode; `githooks-init.js` runs `apply` too, and the session brief tells the others to.
 - R-3: `npx skills experimental_install` may write through a link into the catalog, or replace the link with a folder. D-7 handles both: a write through the link updates the catalog in place, and a folder is collected. Settled in phase 4 on a scratch clone: it replaces the link with a folder.
 - R-4: Claude Code may ignore `disabledMcpjsonServers` in a project's shared settings. Checked on 2026-11-11 with `claude mcp list` on this checkout: it honours the list. Had it not, the adapter would have fallen back to removing the entry from `.mcp.json` and restoring it from the upstream's copy.

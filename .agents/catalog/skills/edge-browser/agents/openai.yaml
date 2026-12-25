@@ -1,0 +1,3 @@
+interface:
+  display_name: "Edge Browser"
+  short_description: "Use Edge with the Claude extension"

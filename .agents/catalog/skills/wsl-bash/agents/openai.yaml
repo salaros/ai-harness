@@ -1,0 +1,3 @@
+interface:
+  display_name: "WSL Bash"
+  short_description: "Run Linux tools through WSL2 on Windows"
