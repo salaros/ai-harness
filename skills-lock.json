@@ -419,7 +419,7 @@
       "source": "salaros/skills",
       "sourceType": "github",
       "skillPath": "skills/pr-sweep/SKILL.md",
-      "computedHash": "9b3156eab3807daa0351dfb981ee37760fce15ccc4981ca77067196965068fb0"
+      "computedHash": "52ac77b74dd5ae2d6140e25bf8a94c07924ac02591bd53aedb1423e9f81de656"
     },
     "prd": {
       "source": "github/awesome-copilot",
