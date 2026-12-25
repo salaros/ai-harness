@@ -152,7 +152,7 @@ Satisfies: RFC-0001/C-2, RFC-0001/C-3, RFC-0001/C-4.
 
 ### D-7 Collecting, restoring and migrating skills
 
-Three ways a real folder lands in `.agents/skills` where the adapter expects a link, and what `apply` does with each:
+`node scripts/skills.js update` writes the catalog itself: it runs the CLI in a scratch folder, copies what changed, and leaves `.agents/skills` to `apply`. Three other ways a real folder lands in `.agents/skills` where the adapter expects a link, and what `apply` does with each:
 
 - **`npx skills add`** writes an untracked folder and a lock entry. `apply` moves an untracked folder whose name the lock records into the catalog, replacing any copy there, then links it. Until the skill has a row it stays active, as an unlisted one does everywhere else (D-1 fails open), and the invariants fail until the row exists (D-8).
 - **`npx skills update`** and **`node scripts/skills.js install`**, which restores every locked skill with `npx skills experimental_install`, replace a generated link with a folder rather than writing through it (R-3, checked in phase 4). `apply` collects such a folder too when it differs from the catalog and the clone still holds a generated link, since there `apply` never writes a copy, and links only the active ones. The catalog copy it replaces stays in the index, so the new version shows as a change to review. The lock stays at the root and keeps its union merge; nothing about `npx skills` changes.

@@ -38,20 +38,21 @@ How the harness is put together: what each file is for, how skills, hooks and ag
 A skill is a folder with a `SKILL.md` whose frontmatter carries a `name` and a `description`, plus optional reference files. The [`skills` CLI](https://skills.sh) manages them. Every skill the harness ships is committed in `.agents/catalog/skills/`; `node scripts/profiles.js apply` links the ones `scripts/profiles.tsv` selects for this project's facts into `.agents/skills/`, which every harness reads, and lists the links in a block of `.git/info/exclude` rather than committing them (ADR-0009). The session-start hook reapplies the profile, so a missing link comes back. Commit `skills-lock.json`, `.agents/catalog/skills` and the `.claude/skills` link together.
 
 ```bash
-npx skills add mattpocock/skills -s wait-what -a claude-code codex -y   # add a skill
-npx skills remove wait-what -y                                         # remove one
-npx skills update                                                      # update all
-node scripts/profiles.js apply                                         # after any of the above
-node scripts/skills.js relink                                          # then this
-node scripts/skills.js list                                            # what is installed, and who routes it
+node scripts/skills.js update                                # update every vendored skill
+node scripts/skills.js update mattpocock/skills              # update one upstream's
+node scripts/skills.js update mattpocock/skills wait-what    # update one, or add it
+npx skills remove wait-what -y                               # remove one
+node scripts/profiles.js apply                               # after running npx skills yourself
+node scripts/skills.js relink                                # then this
+node scripts/skills.js list                                  # what is installed, and who routes it
 ```
 
-- **Apply after every change.** `npx skills` writes a folder into `.agents/skills/`, over the link if there was one. `apply` collects each folder the lock records into the catalog, over the old version, and links it back, so an update shows as a change under `.agents/catalog/skills/` to review and commit with the lock. A folder the lock does not record is the project's own and stays where it is.
+- **Apply after running the CLI yourself.** `skills.js update` does this step and the next. `npx skills` writes a folder into `.agents/skills/`, over the link if there was one. `apply` collects each folder the lock records into the catalog, over the old version, and links it back, so an update shows as a change under `.agents/catalog/skills/` to review and commit with the lock. A folder the lock does not record is the project's own and stays where it is.
 - **Relink after apply.** `.claude/skills` is one link to `.agents/skills`, so Claude Code sees every active skill already. Relink repairs per-skill links in other harness folders and turns the absolute junctions `npx skills` creates on Windows into relative symlinks Git can store.
 - **Don't edit a vendored skill.** The next update overwrites it. Fork it under another name, or change it upstream.
 - **New upstream, new licence row.** Add a row to `scripts/skill-licences.tsv`, then run `node scripts/skills.js notices`. `node scripts/check-harness.js` fails until you do.
 - **New skill, new profile row.** Add a row to `scripts/profiles.tsv` saying when it is active: `always`, or a condition such as `Language = C#` or `Roles = marketing`. The harness tests fail until every skill, agent and MCP server has one.
-- **Update now and then.** The lock file stores only a hash, so an upstream going private goes unnoticed. Run `npx skills update`, then `node scripts/check-harness.js`, and read the diff before committing. The `skills-update` workflow does this weekly.
+- **Update now and then.** The lock file stores only a hash, so an upstream going private goes unnoticed. Run `node scripts/skills.js update`, then `node scripts/check-harness.js`, and read the diff before committing. The `skills-update` workflow does this weekly, proposes the result as a pull request, and opens an issue when it fails.
 - **A skill needs valid frontmatter.** `node scripts/check-harness.js` fails when a folder under `.agents/catalog/skills` or `.agents/skills` has no `SKILL.md`, a `name` that differs from the folder or breaks the [Agent Skills](https://agentskills.io/specification) rules, or a `description` that is missing or over 1024 characters. A tool silently ignores such a skill.
 - **Two kinds of skill.** An agent picks a model-invoked skill by its description. A user-invoked skill (`disable-model-invocation: true`) runs only when you type `/name`.
 
