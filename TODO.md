@@ -10,3 +10,8 @@
 - [ ] An ADR recording that the chain table lives in the `docs-chain` skill, merged on update, to open with /grill-with-docs #deferred (docs/research/interviews/2026-12-23-chain-table-home.md)
 - [ ] Drop the `svgo` override of css-select and css-what once an svgo release asks for css-select 7 and css-what 8 itself; 4.1.0, the latest, does not #deferred (tools/docs-site/package.json)
 - [ ] `vertical-slice` is gone from codewithmukesh/dotnet-claude-kit, so updates keep the old copy: keep it, find a replacement or drop it? #question (skills-lock.json)
+- [ ] The rebuilt weekly skills update works on GitHub: it has only run in a local clone, so check its first run after the merge #assumption (.github/workflows/skills-update.yml)
+- [ ] The timeout that stops a hung skills CLI and its children has never fired, in a test or by hand, on Windows or Linux #deferred (scripts/skills-fetch.js)
+- [ ] Give the hook suite a `--jobs <n>` option, since a full run takes minutes and gets split by hand; its header also says the pre-push hook runs the full suite, which it does not #deferred (.agents/hooks/test.js:28)
+- [ ] Have `profiles.js plan` print the reference profile's description margin, as SPEC-0004/R-1 says it does, and drop the hand-copied number from R-1, which goes stale #deferred (docs/spec/0004-skills-follow-the-project-profile.md:258)
+- [ ] Say in the README's Releasing section when a release is due (only release.yml's comments do), how to pick the version, and that the tag ruleset lets only admins push a tag #deferred (README.md:101)
