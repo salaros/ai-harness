@@ -5,9 +5,10 @@
 // skills-lock.json, the frontmatter of .agents/skills/*/SKILL.md, the Route tables in
 // .agents/agents/*.md with .agents/routing.md, and scripts/skill-licences.tsv.
 // A module first: readRoster(view) reads all of it in one pass, through a repo-view rather than off
-// the disk, and writes nothing; relink(root) and writeNotices(root) are the only two acts that
-// change a file, and they take a root because a view cannot be written to. None of them prints or
-// exits, so check-harness and the hooks call them in-process. The command line below is a wrapper.
+// the disk, and writes nothing; relink(root) and writeNotices(root) are the only two acts here
+// that change a file (`update` adds skills-fetch.js's take), and they take a root because a view
+// cannot be written to. None of them prints or exits, so check-harness and the hooks call them
+// in-process. The command line below is a wrapper.
 // Everything here reports; nothing obliges. A project built on this template decides for itself
 // which skills it installs and which agent, if any, routes each one.
 //   node scripts/skills.js list             every installed skill: name, invocation, agents, source
@@ -489,6 +490,11 @@ const commands = {
 
 if (require.main === module) {
     const [cmd, ...args] = lib.args();
-    if (!commands[cmd]) { console.error(`usage: node scripts/skills.js <${Object.keys(commands).join("|")}>`); process.exit(2); }
+    const help = [cmd, ...args].some(a => a === "-h" || a === "--help");
+    if (help || !commands[cmd]) {
+        const usage = `usage: node scripts/skills.js <${Object.keys(commands).join("|")}>\n       node scripts/skills.js update [<source> [<skill>...]]`;
+        if (help) console.log(usage); else console.error(usage);
+        process.exit(help ? 0 : 2);
+    }
     Promise.resolve(commands[cmd](lib.root(), ...args)).then(code => process.exit(code), e => { console.error(e); process.exit(1); });
 }

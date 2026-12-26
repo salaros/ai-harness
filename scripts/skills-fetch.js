@@ -4,8 +4,9 @@
 // checkout, one folder per upstream, and what it wrote there is copied into the catalog. Run in the
 // checkout, `npx skills update` writes for every agent harness it knows, a top-level agent/
 // included, and `profiles.js apply` then has to guess which folders are the CLI's.
-// plan() and take() are synchronous and never reach the network, so the decision table calls them;
-// fetchAll() is the only thing here that runs the CLI.
+// plan(), failure() and take() are synchronous and never reach the network, so the decision table
+// calls them; fetchAll() is the only thing here that runs the CLI. take() works on the disk rather
+// than through repo-view and repo-edit, since half of what it reads is a scratch folder and no repo.
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -69,12 +70,14 @@ function same(a, b) {
 // upstream: { source, names, dir }, dir being the scratch folder the CLI wrote into. The lock keeps
 // its order, and an entry changes only with its skill's files or path: computedHash differs between
 // two runs that fetched the same bytes (docs/agents/skills.md), and would make every run a change.
+// The lock is written before the files: a run cut short leaves skills that differ from their
+// upstream, which the next run copies again, rather than a folder the lock does not know.
 //   { updated, added, missing: [{ name, source }] }: missing is what the upstream no longer has
 function take(root, fetched) {
     const file = path.join(root, LOCK);
     const text = fs.readFileSync(file, "utf8");
     const lock = JSON.parse(text);
-    const out = { updated: [], added: [], missing: [] };
+    const out = { updated: [], added: [], missing: [] }, copies = [];
     for (const { source, names, dir } of fetched) {
         const at = path.join(dir, LOCK);
         const got = fs.existsSync(at) ? JSON.parse(fs.readFileSync(at, "utf8")).skills || {} : {};
@@ -84,19 +87,20 @@ function take(root, fetched) {
             const held = lock.skills[name];
             const kept = same(from, to);
             if (held && kept && held.skillPath === got[name].skillPath) continue;
-            if (!kept) {
-                fs.rmSync(to, { recursive: true, force: true });
-                for (const f of files(from)) {
-                    fs.mkdirSync(path.dirname(path.join(to, f)), { recursive: true });
-                    fs.copyFileSync(path.join(from, f), path.join(to, f));
-                }
-            }
+            if (!kept) copies.push([from, to]);
             lock.skills[name] = got[name];
             (held ? out.updated : out.added).push(name);
         }
     }
     if (out.added.length) lock.skills = Object.fromEntries(Object.entries(lock.skills).sort(([a], [b]) => a < b ? -1 : 1));
     if (out.updated.length || out.added.length) fs.writeFileSync(file, lib.asFound(JSON.stringify(lock, null, 2) + "\n", lib.isCrlf(text)));
+    for (const [from, to] of copies) {
+        fs.rmSync(to, { recursive: true, force: true });
+        for (const f of files(from)) {
+            fs.mkdirSync(path.dirname(path.join(to, f)), { recursive: true });
+            fs.copyFileSync(path.join(from, f), path.join(to, f));
+        }
+    }
     return out;
 }
 
@@ -106,32 +110,43 @@ const readable = output => output.split(/\r?\n|\r|\x1b\[\d*G/)
     .map(l => l.replace(/\x1b\[[?\d;]*[A-Za-z]/g, "").replace(/^[^\w"'(/]+/, "").trim())
     .filter(l => l && !/^Cloning repository/.test(l)).slice(-8).join("\n");
 
+// Why a CLI run fetched nothing that can be trusted, or null when it answered. The exit code alone
+// says neither: the CLI exits 1 when the upstream has none of the skills asked for, which is an
+// answer take() reports as missing, and 0 when it found a skill and could not install it.
+function failure({ status, output }) {
+    if (/Failed to install \d/.test(output)) return readable(output);
+    if (status === 0 || /No (matching|valid) skills found/.test(output)) return null;
+    return readable(output) || `exit ${status}`;
+}
+
 // One CLI run in a scratch folder. autocrlf is off so its clone holds the bytes the upstream
-// published, and no credential prompt opens: GitHub asks for a sign-in when a repository is gone. The CLI can hang, so it is stopped with its children once the time is up: npx starts
-// the CLI as a grandchild, which outlives a plain kill.
+// published, and no credential prompt opens: GitHub asks for a sign-in when a repository is gone.
+// The CLI can hang, so it is stopped with its children once the time is up: npx starts the CLI as a
+// grandchild, which outlives a plain kill. The run ends there, whoever still holds its output open.
 function runCli(args, dir) {
     return new Promise(resolve => {
         const env = { ...process.env, CI: "1", DISABLE_TELEMETRY: "1", GIT_TERMINAL_PROMPT: "0", GCM_INTERACTIVE: "never",
             GIT_CONFIG_COUNT: "1", GIT_CONFIG_KEY_0: "core.autocrlf", GIT_CONFIG_VALUE_0: "false" };
         const win = process.platform === "win32";
         const child = spawn(`npx --yes ${CLI} ${args}`, { cwd: dir, env, shell: true, detached: !win, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
-        let output = "", late = false;
+        let output = "";
         for (const s of [child.stdout, child.stderr]) s.on("data", d => { output += d; });
         const timer = setTimeout(() => {
-            late = true;
             if (win) spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"]);
             else try { process.kill(-child.pid, "SIGKILL"); } catch { /* it just ended */ }
+            for (const s of [child.stdout, child.stderr]) s.destroy();
+            done(-1, `${output}\nno answer in ${TIMEOUT / 60000} minutes`);
         }, TIMEOUT);
-        const done = (status, why) => { clearTimeout(timer); resolve({ status, output: why ? `${why}\n${output}` : output }); };
+        const done = (status, said) => { clearTimeout(timer); resolve({ status, output: said }); };
         child.on("error", e => done(-1, e.message));
-        child.on("close", code => done(late ? -1 : code, late ? `no answer in ${TIMEOUT / 60000} minutes` : ""));
+        child.on("close", code => done(code, output));
     });
 }
 
 // Every upstream's skills, each upstream in a folder of its own under `scratch`, a few at a time.
 // `report` hears of each one as it ends, since a full update runs for minutes.
-//   [{ source, names, dir, failed }]: failed is the CLI's output when it could not fetch at all
-async function fetchAll(wanted, scratch, report = () => {}, run = runCli) {
+//   [{ source, names, dir, failed }]: failed is what failure() says of the run
+async function fetchAll(wanted, scratch, report) {
     const out = new Array(wanted.length);
     let next = 0;
     const worker = async () => {
@@ -140,20 +155,18 @@ async function fetchAll(wanted, scratch, report = () => {}, run = runCli) {
             const dir = path.join(scratch, String(i));
             fs.mkdirSync(dir, { recursive: true });
             // One agent, by copy: codex reads .agents/skills, so that folder is all the CLI writes.
-            const r = await run(`add ${source} --skill ${names.join(" ")} --agent codex --copy -y`, dir);
-            // An upstream that dropped every skill asked of it answered; take() reports them missing.
-            const answered = r.status === 0 || /No matching skills found/.test(r.output);
-            out[i] = { source, names, dir, failed: answered ? null : readable(r.output) || `exit ${r.status}` };
+            const r = await runCli(`add ${source} --skill ${names.join(" ")} --agent codex --copy -y`, dir);
+            out[i] = { source, names, dir, failed: failure(r) };
             report(out[i]);
         }
     };
     // The first run downloads the CLI, which npx does not do safely from several processes at once.
-    const first = await run("--version", scratch);
-    if (first.status !== 0) return wanted.map(w => ({ ...w, dir: scratch, failed: readable(first.output) || `npx ${CLI}: exit ${first.status}` }));
+    const first = await runCli("--version", scratch);
+    if (first.status !== 0) return wanted.map(w => ({ ...w, dir: scratch, failed: failure(first) }));
     await Promise.all(Array.from({ length: Math.min(PARALLEL, wanted.length) }, worker));
     return out;
 }
 
 const scratchDir = () => fs.mkdtempSync(path.join(os.tmpdir(), "skills-update-"));
 
-module.exports = { CLI, plan, take, readable, fetchAll, scratchDir };
+module.exports = { CLI, plan, take, failure, fetchAll, scratchDir };

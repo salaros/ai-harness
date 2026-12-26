@@ -14,7 +14,7 @@ How the harness is put together: what each file is for, how skills, hooks and ag
 | `GLOSSARY.md`, `CONTEXT.md`, `CONTEXT-MAP.md` | The domain glossary, one entry per term, and beside it what the domain is and where it ends. `domain-modeling` writes both. A `microservices` repo adds `CONTEXT-MAP.md` and one pair per service; see `docs/agents/domain.md`. |
 | `TODO.md` | Loose ends: unanswered questions, unverified assumptions and deferred work, in the [todo-md](https://github.com/todo-md/todo-md) format. The `loose-ends` skill writes it. A settled entry is deleted, not ticked. |
 | `CODING_STANDARDS.md` | Rules the `code-review` skill applies. Anything a tool enforces stays out of it. |
-| `skills-lock.json` | Source, path and hash of every vendored skill, written by `npx skills`. |
+| `skills-lock.json` | Source, path and hash of every vendored skill, written by `scripts/skills.js update` and `npx skills`. |
 | `THIRD-PARTY-NOTICES.md`, `scripts/skill-licences.tsv` | Licence notices for vendored skills. The TSV holds one row per upstream; `node scripts/skills.js notices` regenerates the notice from it. |
 | `scripts/profiles.tsv` | When each skill, agent and MCP server is active, as a condition over the facts in `MEMORY.md`. `node scripts/profiles.js plan` prints what this clone's facts select and how many description characters that loads. |
 | `.agents/README.md` | This file. |

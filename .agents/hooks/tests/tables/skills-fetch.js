@@ -65,9 +65,25 @@ exports.updateTakesOnlyWhatChanged = function updateTakesOnlyWhatChanged(t) {
     });
 };
 
+// What counts as an answer: the CLI's exit code alone does not say.
+exports.updateTellsAnAnswerFromAFailure = function updateTellsAnAnswerFromAFailure(t) {
+    const rows = [
+        // status, output, whether it failed, why
+        [0, "Installed 2 skills", false, "a clean run is an answer"],
+        [1, "No matching skills found for: gone", false, "an upstream without the skills asked for answered"],
+        [1, "No valid skills found. Skills require a SKILL.md", false, "and so did one with no skill left"],
+        [0, "Installed 1 skill\nFailed to install 1\nELOOP", true, "a skill found and not installed is a failure, though the CLI exits 0"],
+        [1, "", true, "a silent failure still has a reason"],
+    ];
+    for (const [status, output, failed, why] of rows) {
+        const got = fetch.failure({ status, output });
+        t.ok(failed ? !!got : got === null, `skills update: ${why}`, JSON.stringify(got));
+    }
+};
+
 // The CLI redraws its spinner in place, hundreds of frames for one slow clone, and a log keeps them all.
 exports.updateSaysWhyAFetchFailed = function updateSaysWhyAFetchFailed(t) {
     const frames = "\x1b[?25l\u2502\n\u25d2  Cloning repository\u2026\x1b[1G\x1b[J\u25d0  Cloning repository\u2026.\x1b[1G\x1b[J".repeat(50);
-    const got = fetch.readable(`${frames}\u25a0  \x1b[31mFailed to clone repository\x1b[39m\n\u2502\n\u2502  \x1b[2mno such repository\x1b[22m\n`);
+    const got = fetch.failure({ status: 1, output: `${frames}\u25a0  \x1b[31mFailed to clone repository\x1b[39m\n\u2502\n\u2502  \x1b[2mno such repository\x1b[22m\n` });
     t.ok(got === "Failed to clone repository\nno such repository", "skills update: a failed fetch shows the CLI's words, not its spinner", JSON.stringify(got));
 };
