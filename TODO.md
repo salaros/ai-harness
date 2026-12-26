@@ -1,7 +1,7 @@
 # TODO
 
 - [ ] The docs portal renders and links the root GLOSSARY.md only; a glossary beside each context's CONTEXT.md in a multi-context repo is checked by the hooks but has no page and no links #deferred (tools/docs-site/glossary.mjs)
-- [ ] `node scripts/skills.js install` rewrites skills-lock.json: npx skills@latest bumps it to version 2 with new hashes, so the post-merge hook leaves the lock modified #question (scripts/skills.js)
+- [ ] `node scripts/skills.js install` rewrites skills-lock.json with new hashes, so the post-merge hook leaves the lock modified #question (scripts/skills.js)
 - [ ] npx skills experimental_install fails to restore retro: its lock entry points at skills/in-progress/retro/SKILL.md, which mattpocock/skills seems to have moved #deferred (skills-lock.json)
 - [ ] Should C-4 say that a project's edits to vendored skills are overwritten by an update, since no option keeps them? #question (docs/rfc/0001-skills-follow-the-project-profile.md)
 - [ ] Should the skill-budget target count user-level plugins too, making C-8 a must? #question (docs/rfc/0001-skills-follow-the-project-profile.md)
@@ -9,3 +9,10 @@
 - [ ] An ADR recording that the description cap rose from RFC-0001/C-1's 14,300 to 21,000 for the official .NET skills, to open with /grill-with-docs #deferred (docs/spec/0004-skills-follow-the-project-profile.md)
 - [ ] An ADR recording that the chain table lives in the `docs-chain` skill, merged on update, to open with /grill-with-docs #deferred (docs/research/interviews/2026-12-23-chain-table-home.md)
 - [ ] Drop the `svgo` override of css-select and css-what once an svgo release asks for css-select 7 and css-what 8 itself; 4.1.0, the latest, does not #deferred (tools/docs-site/package.json)
+- [ ] `vertical-slice` is gone from codewithmukesh/dotnet-claude-kit, so updates keep the old copy: keep it, find a replacement or drop it? #question (skills-lock.json)
+- [ ] The rebuilt weekly skills update works on GitHub: it has only run in a local clone, so check its first run after the merge #assumption (.github/workflows/skills-update.yml)
+- [ ] The timeout that stops a hung skills CLI and its children has been proved by hand on Windows only: Linux, where the weekly job runs, kills them another way #assumption (scripts/skills-fetch.js)
+- [ ] A vendored skill file that .gitignore matches, such as anything under a `bin` or `dist` folder, is never committed, so every update would report its skill again; none does today #deferred (.gitignore)
+- [ ] Give the hook suite a `--jobs <n>` option, since a full run takes minutes and gets split by hand; its header also says the pre-push hook runs the full suite, which it does not #deferred (.agents/hooks/test.js:28)
+- [ ] Have `profiles.js plan` print the reference profile's description margin, as SPEC-0004/R-1 says it does, and drop the hand-copied number from R-1, which goes stale #deferred (docs/spec/0004-skills-follow-the-project-profile.md:258)
+- [ ] Say in the README's Releasing section when a release is due (only release.yml's comments do), how to pick the version, and that the tag ruleset lets only admins push a tag #deferred (README.md:101)

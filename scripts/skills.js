@@ -5,9 +5,10 @@
 // skills-lock.json, the frontmatter of .agents/skills/*/SKILL.md, the Route tables in
 // .agents/agents/*.md with .agents/routing.md, and scripts/skill-licences.tsv.
 // A module first: readRoster(view) reads all of it in one pass, through a repo-view rather than off
-// the disk, and writes nothing; relink(root) and writeNotices(root) are the only two acts that
-// change a file, and they take a root because a view cannot be written to. None of them prints or
-// exits, so check-harness and the hooks call them in-process. The command line below is a wrapper.
+// the disk, and writes nothing; relink(root) and writeNotices(root) are the only two acts here
+// that change a file (`update` adds skills-fetch.js's take), and they take a root because a view
+// cannot be written to. None of them prints or exits, so check-harness and the hooks call them
+// in-process. The command line below is a wrapper.
 // Everything here reports; nothing obliges. A project built on this template decides for itself
 // which skills it installs and which agent, if any, routes each one.
 //   node scripts/skills.js list             every installed skill: name, invocation, agents, source
@@ -15,6 +16,9 @@
 //   node scripts/skills.js vendored <name>  exit 0 when <name> is recorded in skills-lock.json
 //   node scripts/skills.js relink           link every installed skill into each <dir>/skills, as a relative symlink
 //   node scripts/skills.js install          restore every skill in skills-lock.json with npx skills, then relink
+//   node scripts/skills.js update [<source> [<skill>...]]
+//                                           take the newest version of every vendored skill, of one upstream's, or of
+//                                           the ones named, which vendors a skill the lock does not have yet
 //   node scripts/skills.js notices          write THIRD-PARTY-NOTICES.md; --check compares instead of writing
 const fs = require("fs");
 const path = require("path");
@@ -22,6 +26,7 @@ const lib = require("./lib");
 const repoView = require("./repo-view");
 const chainTable = require("./chain-table");
 const repoEdit = require("./repo-edit");
+const skillsFetch = require("./skills-fetch");
 
 const SKILLS = ".agents/skills", AGENTS = ".agents/agents", LOCK = "skills-lock.json";
 const CATALOG_SKILLS = ".agents/catalog/skills", CATALOG_AGENTS = ".agents/catalog/agents";
@@ -401,7 +406,16 @@ function printRelink(r) {
     for (const d of r.dangling) console.log(`${d} points at a skill that is not installed: remove the link, or restore the skill`);
 }
 
-// Each command returns its exit code.
+// Links the active set, in a repo that has profiles. False when apply reported a problem.
+function applyProfile(root) {
+    const profiles = path.join(root, "scripts", "profiles.js");
+    if (!fs.existsSync(profiles) || !fs.existsSync(path.join(root, "scripts", "profiles.tsv"))) return true;
+    const applied = lib.node([profiles, "apply"], { cwd: root });
+    if (applied.output) console.log(applied.output);
+    return applied.status === 0;
+}
+
+// Each command returns its exit code, or a promise of it.
 const commands = {
     list(root) {
         for (const r of readRoster(repoView.worktree(root)).skills) {
@@ -439,25 +453,48 @@ const commands = {
         // Skills are committed, so a normal clone never needs this; run it when .agents/skills is
         // missing or damaged, or after a merge that changed the lock (the post-merge Git hook does).
         if (!fs.existsSync(path.join(root, LOCK))) { console.error(`${LOCK} not found in ${root}`); return 1; }
-        const r = lib.shell("npx --yes skills@latest experimental_install", { cwd: root, stdio: "inherit" });
+        const r = lib.shell(`npx --yes ${skillsFetch.CLI} experimental_install`, { cwd: root, stdio: "inherit" });
         if (r.status !== 0) return r.status === null ? 1 : r.status;
         // npx skills restores every locked skill into .agents/skills, the inactive ones included; the
         // profile collects them into the catalog and links back only the active set (SPEC-0004/D-7).
         // Before relink, which links the harness folders to what the profile leaves there.
-        const profiles = path.join(root, "scripts", "profiles.js");
-        if (fs.existsSync(profiles) && fs.existsSync(path.join(root, "scripts", "profiles.tsv"))) {
-            const applied = lib.node([profiles, "apply"], { cwd: root });
-            if (applied.output) console.log(applied.output);
-            if (applied.status !== 0) return 1;
-        }
+        if (!applyProfile(root)) return 1;
         printRelink(relink(root));
         console.log(`Skills restored from ${LOCK}.`);
         return 0;
+    },
+    // Nothing in the checkout changes until every upstream has answered. A skill its upstream no
+    // longer has is reported and kept: whether to drop or replace it is a person's call.
+    async update(root, source, ...names) {
+        if (!fs.existsSync(path.join(root, LOCK))) { console.error(`${LOCK} not found in ${root}`); return 1; }
+        const { lock, skills } = readRoster(repoView.worktree(root));
+        const { wanted, errors } = skillsFetch.plan(lock, { source, names, local: skills.filter(s => !s.vendored).map(s => s.name) });
+        if (errors.length) { console.error(errors.join("\n")); return 2; }
+        const scratch = skillsFetch.scratchDir();
+        try {
+            const fetched = await skillsFetch.fetchAll(wanted, scratch, f => console.log(`${f.failed ? "not fetched" : "fetched"}: ${f.source}`));
+            const failed = fetched.filter(f => f.failed);
+            for (const f of failed) console.error(`${f.source} could not be fetched, so nothing was changed:\n${f.failed}`);
+            if (failed.length) return 1;
+            const { updated, added, missing } = skillsFetch.take(root, fetched);
+            console.log(`updated: ${updated.join(", ") || "none"}`);
+            if (added.length) console.log(`added: ${added.join(", ")}. Each needs a row in scripts/profiles.tsv`);
+            for (const m of missing) console.error(`${m.name}: ${m.source} offers no valid copy of it${lock[m.name] ? ", so the copy here was kept" : ""}`);
+            const applied = applyProfile(root);
+            printRelink(relink(root));
+            const noticed = commands.notices(root);
+            return applied && noticed === 0 && !missing.some(m => !lock[m.name]) ? 0 : 1;
+        } finally { fs.rmSync(scratch, { recursive: true, force: true, maxRetries: 3 }); }
     },
 };
 
 if (require.main === module) {
     const [cmd, ...args] = lib.args();
-    if (!commands[cmd]) { console.error(`usage: node scripts/skills.js <${Object.keys(commands).join("|")}>`); process.exit(2); }
-    process.exit(commands[cmd](lib.root(), ...args));
+    const help = [cmd, ...args].some(a => a === "-h" || a === "--help");
+    if (help || !commands[cmd]) {
+        const usage = `usage: node scripts/skills.js <${Object.keys(commands).join("|")}>\n       node scripts/skills.js update [<source> [<skill>...]]`;
+        if (help) console.log(usage); else console.error(usage);
+        process.exit(help ? 0 : 2);
+    }
+    Promise.resolve(commands[cmd](lib.root(), ...args)).then(code => process.exit(code), e => { console.error(e); process.exit(1); });
 }

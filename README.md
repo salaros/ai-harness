@@ -84,8 +84,8 @@ Everyday commands:
 node scripts/docs-check.js                         # check the documentation chain
 node scripts/check-harness.js                      # check the harness itself
 node scripts/check-harness.js --list               # which invariant reads which files, and where it is
-npx skills add <owner/repo> -s <skill> -a claude-code codex -y
-node scripts/skills.js relink                      # run after adding or updating skills
+node scripts/skills.js update                      # update every vendored skill
+node scripts/skills.js update <owner/repo> <skill> # update one, or add it
 ```
 
 Claude Code works as soon as you clone. Other tools need a small config file for hooks and agents; [.agents/README.md](.agents/README.md#files-per-ai-tool) lists the files for each tool.

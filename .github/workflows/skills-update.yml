@@ -1,20 +1,17 @@
 name: skills-update
 
-# Pulls upstream skill changes in once a week, commits them to development, and opens a pull request
-# proposing development to master. Skills are prompts an agent runs with full permissions, so the
-# promotion to the stable branch wants a reader; development is where they land first.
+# Takes the newest version of every vendored skill once a week and proposes the result as a pull
+# request. Skills are prompts an agent runs with full permissions, so a person reads the diff before
+# it reaches the default branch.
 #
-# The order of the steps is the point. `npx skills update` rewrites skills-lock.json and recreates
-# the per-harness links absolute, so relink runs next and puts them back to relative -- committing an
-# absolute link, or a skill directory in place of a link, breaks every other clone. The notice is
-# regenerated after that, because an update can bring in a skill from an upstream nobody has vendored
-# before. When it does, `notices` exits 1 and this job stops: the licence of a new upstream is a
-# judgement no script should make, so a human adds the row to scripts/skill-licences.tsv. What the CLI
-# wrote is checked next against the paths this job owns, because a release once changed where it
-# writes. The suite and the chain check run last, over the updated tree, and a failure there means
-# nothing is committed.
+# `node scripts/skills.js update` does the whole update: fetch, catalog, lock, profile links, notice.
+# It exits 1 when an upstream cannot be fetched, or when a skill has no licence row, since the licence
+# of a new upstream is a judgement no script should make. The suite and the chain check run over the
+# updated tree, and a failure there means nothing is pushed. A skill its upstream no longer offers is kept, and
+# the proposal names it.
 #
-# The push uses GITHUB_TOKEN, so it does not retrigger harness.yml. That is why the suite runs here.
+# The push uses GITHUB_TOKEN, so it triggers no other workflow. That is why the suite runs here.
+# A failed run opens an issue: a scheduled job that fails quietly once did so for four months.
 
 on:
   schedule:
@@ -23,112 +20,142 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pull-requests: write
 
+concurrency: skills-update
+
 env:
-  WORKING: development
-  STABLE: master
+  GH_TOKEN: ${{ github.token }}
+  BASE: ${{ github.ref_name }}      # the default branch: the job runs on no other
+  BRANCH: chore/skills-update
+  BOT: 41898282+github-actions[bot]@users.noreply.github.com
+  FAILED: The weekly skills update is failing
+  READY: A skills update is waiting for a pull request
+  RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
 jobs:
   update:
+    # A run dispatched from another branch would push that branch's work into the proposal.
+    if: github.event_name == 'schedule' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    # The long steps have limits of their own, which add up to less: a step out of time fails, while a
+    # job out of time is cancelled, and a cancelled job skips "Report a failure".
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: development
           fetch-depth: 0
 
       - uses: actions/setup-node@v5
         with:
           node-version: "22"
 
-      # Pinned, not @latest: a release that changes where the CLI writes lands in this repo unread.
-      # Bump this deliberately, and read the diff of that run rather than the next Monday's.
+      # shell: bash is what turns pipefail on, so tee does not hide the update's exit code.
       - name: Update vendored skills
-        run: npx --yes skills@1.5.24 update
-
-      - name: Relink (npx skills recreates links absolute)
-        run: node scripts/skills.js relink
-
-      - name: Regenerate third-party notices
-        run: node scripts/skills.js notices
-
-      # The CLI decides where it writes, and a release has changed that: 288 files under a top-level
-      # agent/ no harness reads. Anything outside what this job exists to update stops the run, so a
-      # human decides rather than meeting it in a merged pull request.
-      - name: Nothing landed outside the harness
+        timeout-minutes: 40
+        shell: bash
         run: |
-          stray="$(git status --porcelain | cut -c4- \
-            | grep -vE '^(\.agents/|\.claude/|skills-lock\.json|THIRD-PARTY-NOTICES\.md)' || true)"
-          if [ -n "$stray" ]; then
-            echo "::error::skills wrote outside the harness, so nothing is committed"
-            echo "$stray"
-            exit 1
-          fi
+          node scripts/skills.js update 2>&1 | tee "$RUNNER_TEMP/update.log"
+          grep "offers no valid copy" "$RUNNER_TEMP/update.log" | sed 's/^/- /' > "$RUNNER_TEMP/dropped.md" || true
+          cat "$RUNNER_TEMP/dropped.md" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Hook suite
-        run: node .agents/hooks/test.js
-
-      - name: Documentation chain
-        run: node scripts/docs-check.js
-
-      # git diff sees tracked files only, while the commit below stages untracked ones too, so a run
-      # that added a directory reported nothing and committed it anyway. git status sees both.
+      # git diff sees tracked files only, while the commit below stages untracked ones too. git status
+      # sees both, and quotes a path with a space. Anything outside what this job exists to update stops
+      # the run.
       - name: What changed
         id: diff
         run: |
+          stray="$(git status --porcelain | cut -c4- \
+            | grep -vE '^"?(\.agents/catalog/skills/|skills-lock\.json|THIRD-PARTY-NOTICES\.md)' || true)"
+          if [ -n "$stray" ]; then
+            echo "::error::the update wrote outside the catalog, so nothing is pushed"
+            echo "$stray"
+            exit 1
+          fi
           if [ -z "$(git status --porcelain)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No upstream changes." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
             git status --porcelain | tee -a "$GITHUB_STEP_SUMMARY"
-            git diff --stat >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Commit to ${{ env.WORKING }}
+      - name: Hook suite
+        if: steps.diff.outputs.changed == 'true'
+        timeout-minutes: 15
+        run: node .agents/hooks/test.js
+
+      - name: Documentation chain
+        if: steps.diff.outputs.changed == 'true'
+        run: node scripts/docs-check.js
+
+      # The branch is rebuilt from the base every week, so an update nobody merged is replaced by the
+      # next one. A commit somebody else added to it stops that.
+      - name: Push the update
         if: steps.diff.outputs.changed == 'true'
         run: |
+          if git rev-parse --verify --quiet "origin/$BRANCH" >/dev/null; then
+            if git log --format=%ae "HEAD..origin/$BRANCH" | grep -vxF "$BOT"; then
+              echo "::error::$BRANCH holds commits this job did not make. Merge or delete it first."
+              exit 1
+            fi
+          fi
           git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git config user.email "$BOT"
+          git switch -C "$BRANCH" --no-track
+          git add .agents/catalog/skills skills-lock.json THIRD-PARTY-NOTICES.md
           git commit -F - <<'MSG'
           chore(skills): update vendored skills to their latest upstream
 
-          Opened by .github/workflows/skills-update.yml. The hook suite and the
-          documentation chain both passed against this tree, and the third-party
-          notice was regenerated from the lock file.
+          Made by .github/workflows/skills-update.yml. The hook suite and the
+          documentation chain both passed against this tree.
 
           Skills are prompts that run with full agent permissions: read the diff of
-          every SKILL.md before promoting this, not just the lock file.
+          every SKILL.md before merging this, not just the lock file.
           MSG
-          git push origin "$WORKING"
+          git push --force-with-lease origin "$BRANCH"
 
-      # Proposes the working branch for promotion. Reuses the open pull request when there is one,
-      # since a weekly job would otherwise fail every week after the first.
-      - name: Propose ${{ env.WORKING }} for ${{ env.STABLE }}
+      # GitHub refuses the pull request unless the repository lets Actions create one, which is off by
+      # default. The branch is pushed by then, so an issue asks a person to open it instead.
+      - name: Propose it
         if: steps.diff.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          if ! git ls-remote --exit-code --heads origin "$STABLE" >/dev/null 2>&1; then
-            echo "::warning::No $STABLE branch on the remote, so there is nothing to open a pull request against. The update is committed to $WORKING."
-            exit 0
-          fi
-          open=$(gh pr list --base "$STABLE" --head "$WORKING" --state open --json number --jq '.[0].number')
+          say() { printf 'This run rebuilt %s with the latest upstream versions: %s\n\n' "$BRANCH" "$RUN" | cat - "$RUNNER_TEMP/dropped.md"; }
+          open="$(gh pr list --base "$BASE" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
           if [ -n "$open" ]; then
-            echo "Pull request #$open already proposes $WORKING for $STABLE; the new commit is on it." >> "$GITHUB_STEP_SUMMARY"
+            say | gh pr comment "$open" --body-file -
             exit 0
           fi
-          gh pr create --base "$STABLE" --head "$WORKING" \
-            --title "chore(skills): promote updated skills to $STABLE" \
-            --body "$(cat <<'BODY'
-          Weekly run of `npx skills update`, then `relink`, then `skills.js notices`, committed to `development`.
+          cat > "$RUNNER_TEMP/body.md" <<'BODY'
+          The weekly run of `node scripts/skills.js update`. The hook suite and `docs-check` passed against this tree.
 
-          The hook suite and `docs-check` passed against this tree.
+          **Read the `SKILL.md` diffs before merging.** Skills are prompts that run with full agent permissions, and an update can carry any change to what an agent will do. `THIRD-PARTY-NOTICES.md` in the diff shows whether an upstream's skills or terms changed.
 
-          **Read the `SKILL.md` diffs before merging.** Skills are prompts that run with full agent permissions, and a lock-file bump can carry any change to what an agent will do. `THIRD-PARTY-NOTICES.md` in this diff shows whether an upstream changed its terms, and a new upstream would have stopped this job rather than reaching here.
-
-          🤖 Generated with [Claude Code](https://claude.com/claude-code)
+          Next week's run replaces this branch while it is unmerged, and fails instead if somebody else has committed to it, "Update branch" included. No other workflow runs on it until a person pushes to it or reopens the pull request.
           BODY
-          )"
+          if [ -s "$RUNNER_TEMP/dropped.md" ]; then
+            printf '\nKept here, though the upstream no longer offers a valid copy:\n\n' | cat - "$RUNNER_TEMP/dropped.md" >> "$RUNNER_TEMP/body.md"
+          fi
+          if gh pr create --base "$BASE" --head "$BRANCH" --title "chore(skills): update vendored skills" --body-file "$RUNNER_TEMP/body.md"; then
+            exit 0
+          fi
+          echo "::warning::No pull request was opened. Settings > Actions > General > Workflow permissions has to let GitHub Actions create them."
+          link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BASE...$BRANCH?expand=1"
+          issue="$(gh issue list --state open --limit 200 --json number,title --jq 'map(select(.title == env.READY))[0].number // empty')"
+          if [ -n "$issue" ]; then
+            say | gh issue comment "$issue" --body-file -
+          else
+            printf 'Actions may not create a pull request here, so [open it by hand](%s), then close this issue.\n\n' "$link" | cat - "$RUNNER_TEMP/body.md" > "$RUNNER_TEMP/issue.md"
+            gh issue create --title "$READY" --body-file "$RUNNER_TEMP/issue.md"
+          fi
+
+      - name: Report a failure
+        if: failure()
+        run: |
+          issue="$(gh issue list --state open --limit 200 --json number,title --jq 'map(select(.title == env.FAILED))[0].number // empty')"
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "Failed again: $RUN"
+          else
+            gh issue create --title "$FAILED" --body "The log says why: $RUN. Close this once a run passes; the next failure opens a new one."
+          fi
