@@ -479,7 +479,7 @@ const commands = {
             const { updated, added, missing } = skillsFetch.take(root, fetched);
             console.log(`updated: ${updated.join(", ") || "none"}`);
             if (added.length) console.log(`added: ${added.join(", ")}. Each needs a row in scripts/profiles.tsv`);
-            for (const m of missing) console.error(`${m.name}: ${m.source} has no such skill${lock[m.name] ? ", so the copy here was kept" : ""}`);
+            for (const m of missing) console.error(`${m.name}: ${m.source} offers no valid copy of it${lock[m.name] ? ", so the copy here was kept" : ""}`);
             const applied = applyProfile(root);
             printRelink(relink(root));
             const noticed = commands.notices(root);

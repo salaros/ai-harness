@@ -7,7 +7,7 @@ name: skills-update
 # `node scripts/skills.js update` does the whole update: fetch, catalog, lock, profile links, notice.
 # It exits 1 when an upstream cannot be fetched, or when a skill has no licence row, since the licence
 # of a new upstream is a judgement no script should make. The suite and the chain check run over the
-# updated tree, and a failure there means nothing is pushed. A skill its upstream dropped is kept, and
+# updated tree, and a failure there means nothing is pushed. A skill its upstream no longer offers is kept, and
 # the proposal names it.
 #
 # The push uses GITHUB_TOKEN, so it triggers no other workflow. That is why the suite runs here.
@@ -57,7 +57,7 @@ jobs:
         shell: bash
         run: |
           node scripts/skills.js update 2>&1 | tee "$RUNNER_TEMP/update.log"
-          grep "has no such skill" "$RUNNER_TEMP/update.log" | sed 's/^/- /' > "$RUNNER_TEMP/dropped.md" || true
+          grep "offers no valid copy" "$RUNNER_TEMP/update.log" | sed 's/^/- /' > "$RUNNER_TEMP/dropped.md" || true
           cat "$RUNNER_TEMP/dropped.md" >> "$GITHUB_STEP_SUMMARY"
 
       # git diff sees tracked files only, while the commit below stages untracked ones too. git status
@@ -121,7 +121,7 @@ jobs:
       - name: Propose it
         if: steps.diff.outputs.changed == 'true'
         run: |
-          say() { printf '%s now holds a newer update: %s\n\n' "$BRANCH" "$RUN" | cat - "$RUNNER_TEMP/dropped.md"; }
+          say() { printf 'This run rebuilt %s with the latest upstream versions: %s\n\n' "$BRANCH" "$RUN" | cat - "$RUNNER_TEMP/dropped.md"; }
           open="$(gh pr list --base "$BASE" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
           if [ -n "$open" ]; then
             say | gh pr comment "$open" --body-file -
@@ -135,7 +135,7 @@ jobs:
           Next week's run replaces this branch while it is unmerged, and fails instead if somebody else has committed to it, "Update branch" included. No other workflow runs on it until a person pushes to it or reopens the pull request.
           BODY
           if [ -s "$RUNNER_TEMP/dropped.md" ]; then
-            printf '\nKept here, though gone upstream:\n\n' | cat - "$RUNNER_TEMP/dropped.md" >> "$RUNNER_TEMP/body.md"
+            printf '\nKept here, though the upstream no longer offers a valid copy:\n\n' | cat - "$RUNNER_TEMP/dropped.md" >> "$RUNNER_TEMP/body.md"
           fi
           if gh pr create --base "$BASE" --head "$BRANCH" --title "chore(skills): update vendored skills" --body-file "$RUNNER_TEMP/body.md"; then
             exit 0
