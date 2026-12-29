@@ -111,7 +111,7 @@ If the concept you need is not in the glossary yet, that is a signal: either you
 
 ## Replacing an ADR
 
-An accepted ADR is immutable and stays in `docs/adr/`, because chain documents cite it by number and a deleted number would be handed out again. When a decision changes, write a new ADR that cites the old one as superseded. `domain-modeling`'s `ADR-FORMAT.md` says to delete the old one, and any that fails its bar; do neither here.
+An accepted ADR is immutable and stays in `docs/adr/`, because chain documents cite it by number, and the next ADR would reuse the number of a deleted last one. When a decision changes, write a new ADR that cites the old one as superseded. `domain-modeling`'s `ADR-FORMAT.md` says to delete the old one, and any that fails its bar; do neither here.
 
 ## Flag ADR conflicts
 
