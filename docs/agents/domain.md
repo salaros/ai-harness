@@ -29,7 +29,7 @@ Switch to multi-context (a root `CONTEXT-MAP.md` pointing at `src/<context>/CONT
 
 ## The glossary
 
-`GLOSSARY.md` holds the terms and nothing else: no implementation detail, no decision, no plan. `CONTEXT.md` is the boundary and the signpost: what the context is, where it ends, and a line in plain words sending the reader to `GLOSSARY.md`. It defines no term. It is created with the first term. `domain-modeling`'s own format file opens the glossary with a description of the context; here that description goes in `CONTEXT.md`, whatever a skill's own instructions say. Terms a repo still has under `## Language` are read as its glossary for as long as they stay there, and the session brief says how many are waiting to move. ADR-0007 has the decisions.
+`GLOSSARY.md` holds the terms and nothing else: no implementation detail, no decision, no plan. `CONTEXT.md` is the boundary and the signpost: what the context is, where it ends, and a line in plain words sending the reader to `GLOSSARY.md`. It defines no term. Both files are created with the first term. `domain-modeling`'s own format file opens the glossary with a description of the context; here that description goes in `CONTEXT.md`, whatever a skill's own instructions say. Terms a repo still has under `## Language` are read as its glossary for as long as they stay there, and the session brief says how many are waiting to move. ADR-0007 has the decisions.
 
 The file opens with a `# <title>` heading and is written in one of two formats, never both. Neither is preferred: whoever writes the first entry chooses.
 
@@ -108,6 +108,10 @@ Then call `builder.AddServiceDefaults()` in the service's `Program.cs` and `app.
 When your output names a domain concept (in an issue title, a refactor proposal, a hypothesis, a test name), use the term as defined in `GLOSSARY.md`. Do not drift to synonyms the glossary explicitly avoids.
 
 If the concept you need is not in the glossary yet, that is a signal: either you are inventing language the project does not use (reconsider), or there is a real gap (note it for `domain-modeling`).
+
+## Replacing an ADR
+
+An accepted ADR is immutable and stays in `docs/adr/`, because chain documents cite it by number and a deleted number would be handed out again. When a decision changes, write a new ADR that cites the old one as superseded. `domain-modeling`'s `ADR-FORMAT.md` says to delete the old one, and any that fails its bar; do neither here.
 
 ## Flag ADR conflicts
 
