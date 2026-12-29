@@ -109,6 +109,12 @@
       "skillPath": "skills/content-strategy/SKILL.md",
       "computedHash": "e993e1f7c7e99c3efb88598bf14cc761884d28af73e54176244a8f09d45e97f3"
     },
+    "conversion-tracking": {
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github",
+      "skillPath": "skills/conversion-tracking/SKILL.md",
+      "computedHash": "a3d86c856fc7974535d36c3c5e85a639284755c66ed7c6a49cb24dcbe84c69c0"
+    },
     "convert-blazor-server-to-webapp": {
       "source": "dotnet/skills",
       "sourceType": "github",

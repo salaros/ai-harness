@@ -63,7 +63,7 @@ Every shipped skill, agent and server has exactly one row. The first rows, from 
 | a .NET service: `dotnet-webapi`, `optimizing-ef-core-queries`, `create-datadriven-aspnetcore` | any .NET stack and `Unit type` is `service` or `microservices` |
 | Blazor, 11 skills | `Frontend = Blazor` |
 | `vertical-slice` | `Language = C#` |
-| marketing, 9 skills | `Roles = marketing` |
+| marketing, 10 skills | `Roles = marketing` |
 | `analytics`, `launch`, `product-marketing`, `pre-mortem` and `release-notes`, which both roles route | `Roles = marketing or Roles = product-manager` |
 | product management, 8 skills | `Roles = product-manager` |
 | the three DevOps skills | `Roles = devops` |
