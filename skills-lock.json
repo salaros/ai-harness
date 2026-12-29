@@ -11,19 +11,19 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
       "skillPath": "skills/ads/SKILL.md",
-      "computedHash": "249de81a594df98104863ebe98154e8f9b8793a743d149095eeb2c3f3c5dcbbc"
+      "computedHash": "6111360d59eb7b5637b259294247566ba83ccbb680d13cd494a38bc7ef86b2ff"
     },
     "agent-browser": {
       "source": "vercel-labs/agent-browser",
       "sourceType": "github",
       "skillPath": "skills/agent-browser/SKILL.md",
-      "computedHash": "80161e6836b3b40f4e83730a290deb40ac14d877d38c97ad5f6d71be37ce74c3"
+      "computedHash": "8791c9ed69a16ab3eabd78f076107cfdfa10e685ac33d4d8e3539c7f60771abf"
     },
     "analytics": {
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
       "skillPath": "skills/analytics/SKILL.md",
-      "computedHash": "19507058a409fc4d76ad648c51c396ca67ca9120fbd1f3232f606908f6e3a5f6"
+      "computedHash": "1497b8680b087d1b7790e727d60061c8d53ae743d28022915dd58b193b816067"
     },
     "analyze-feature-requests": {
       "source": "phuryn/pm-skills",
@@ -53,37 +53,37 @@
       "source": "mindrally/skills",
       "sourceType": "github",
       "skillPath": "ci-cd-best-practices/SKILL.md",
-      "computedHash": "28b1f37ee1815aef97f1c728ed1f16f054a0c3ee7adef17f11ab464ad9f4f4ae"
+      "computedHash": "54d0b5e27e08397fea1e1edb5cd711e25fd5b9045ce816d6eb0d2533592c0fba"
     },
     "clean-architecture": {
       "source": "wondelai/skills",
       "sourceType": "github",
       "skillPath": "clean-architecture/SKILL.md",
-      "computedHash": "41bc54cd69d52698ca747529a148d971e23587cc872db58f715b59de95ef51e6"
+      "computedHash": "f62bdde93cb4b177f9c109f4bab749ac1a3a1efeec8e1825f0f2255e7502e434"
     },
     "code-review": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/code-review/SKILL.md",
-      "computedHash": "b4f17857c85ca60af1df7d0b623dd03c2a48419f6123e714f3d9748ca744a1bf"
+      "computedHash": "c3e83462eaa7b07c67bf96a26fa29a2cbe33a918e37e94044aa08d7990de1a9b"
     },
     "code-review-and-quality": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/code-review-and-quality/SKILL.md",
-      "computedHash": "6231479cc74c7ed70a5618b81b3f94034d9806c0319a1a23d15f9b94a368c581"
+      "computedHash": "5e48e72a0990cb79f88b403254492f5d0851b9ab7a0b13ef2a4572407b43c2a6"
     },
     "code-simplification": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/code-simplification/SKILL.md",
-      "computedHash": "7973e746e8e2ea5004d520da970c15a106824b8d6be1bcff48908aec021f3677"
+      "computedHash": "e4c1f0c12274be9981e1301bfbb9b3112b63e2209413071728b132c9b4ee2f5b"
     },
     "codebase-design": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/codebase-design/SKILL.md",
-      "computedHash": "caea3cb8a8281ff829fd1a2b985044e77601b62f301adf43f689ccfc74c15f6f"
+      "computedHash": "aa11a96c08451f4ff86052d5da94004a8c97bb4ea41b2ac8a4300c189f66c89c"
     },
     "collect-user-input": {
       "source": "dotnet/skills",
@@ -95,7 +95,7 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
       "skillPath": "skills/competitor-profiling/SKILL.md",
-      "computedHash": "f51f41e1a794c82a4d4fcef8c5d81ee1119219362570d535ac3d1ec7b932709e"
+      "computedHash": "09052589a99ce8b73eaa6ca90c30591f8e341b65e9e3a472ff08ea893d756738"
     },
     "configure-auth": {
       "source": "dotnet/skills",
@@ -107,7 +107,13 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
       "skillPath": "skills/content-strategy/SKILL.md",
-      "computedHash": "cd3872b2e28fc59f6372e50ef5d583b02967de5eeaaff0557aa3e49848867696"
+      "computedHash": "e993e1f7c7e99c3efb88598bf14cc761884d28af73e54176244a8f09d45e97f3"
+    },
+    "conversion-tracking": {
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github",
+      "skillPath": "skills/conversion-tracking/SKILL.md",
+      "computedHash": "a3d86c856fc7974535d36c3c5e85a639284755c66ed7c6a49cb24dcbe84c69c0"
     },
     "convert-blazor-server-to-webapp": {
       "source": "dotnet/skills",
@@ -125,7 +131,7 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
       "skillPath": "skills/copywriting/SKILL.md",
-      "computedHash": "c8c05158fddc8315dac0f163dd3bc2cd8a310b0ee63e23a13884f50ce6e5328d"
+      "computedHash": "d020c0359971da84c3077ac216e6b4d45fd46872c7629fb1e7506438054d73e1"
     },
     "create-blazor-project": {
       "source": "dotnet/skills",
@@ -137,7 +143,7 @@
       "source": "dotnet/skills",
       "sourceType": "github",
       "skillPath": "plugins/dotnet-data/skills/create-datadriven-aspnetcore/SKILL.md",
-      "computedHash": "70d14926bc369e3ce2b914e23519a7996152fcd86d3be08626ac4643f5ec3925"
+      "computedHash": "aaf613d52e41a1c2279523711ac9424b24353b251f0dfa177cd4ed465dd10971"
     },
     "create-implementation-plan": {
       "source": "github/awesome-copilot",
@@ -154,8 +160,8 @@
     "devops-engineer": {
       "source": "jeffallan/claude-skills",
       "sourceType": "github",
-      "skillPath": "skills/devops-engineer/SKILL.md",
-      "computedHash": "843a76090e22b577181bbdcd041046c0efdab3fa8e3d2c0264ce3330c97dee02"
+      "skillPath": "plugin/skills/devops-engineer/SKILL.md",
+      "computedHash": "c4b4a0febbe7882cfe82b4daa3a557c157100aab8af3c3eea28b70f7c2c50b46"
     },
     "devops-rollout-plan": {
       "source": "github/awesome-copilot",
@@ -173,13 +179,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/domain-modeling/SKILL.md",
-      "computedHash": "336547f3ff285e822fc70b69b170dc58bceef9c8ed5fad18de0046287d6be837"
+      "computedHash": "ca1009324ead283f7fcfe12404c1ca19f4e078f9b8c2d8e4baf5a6004a3b2217"
     },
     "dotnet-aot-compat": {
       "source": "dotnet/skills",
       "sourceType": "github",
       "skillPath": "plugins/dotnet-upgrade/skills/dotnet-aot-compat/SKILL.md",
-      "computedHash": "61d074150b7d1c469388ba4d3264463ddd8639d0e99f61df18bf780957aecb94"
+      "computedHash": "794ed45223de5727b343b803e5d1b974e25a0f6936beec5e6efa7d96c4336e44"
     },
     "dotnet-breaking-changes": {
       "source": "dotnet/skills",
@@ -203,7 +209,7 @@
       "source": "dotnet/skills",
       "sourceType": "github",
       "skillPath": "plugins/dotnet-aspnetcore/skills/dotnet-webapi/SKILL.md",
-      "computedHash": "2aedc615b14b3027800a556a4bf0c28f28f21b09ffc7a546c3865f08a26b79b0"
+      "computedHash": "30023c7d1ba6b297eddd191b34a90a5e53e727daccb6a4c3bfe14a004801115e"
     },
     "edge-browser": {
       "source": "salaros/skills",
@@ -215,13 +221,13 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
       "skillPath": "skills/emails/SKILL.md",
-      "computedHash": "1a588011e16f99fd7b7e561b76215311fb60dde8ade0aa0a33cc58a45f20f0e7"
+      "computedHash": "0fe639d57738566f9fd8b9089760004ef5d919ef12bd41f5a3d40f5bd0b56129"
     },
     "feature-forge": {
       "source": "jeffallan/claude-skills",
       "sourceType": "github",
-      "skillPath": "skills/feature-forge/SKILL.md",
-      "computedHash": "c3ac2995e2ec8397457feeea97df88c2a89203083a574ff3799774c43e997c19"
+      "skillPath": "plugin/skills/feature-forge/SKILL.md",
+      "computedHash": "143657cf9cdf7664863edbd9f22817ce28a9789b4c2d3af8dc59466c2ad30649"
     },
     "fetch-and-send-data": {
       "source": "dotnet/skills",
@@ -257,7 +263,7 @@
       "source": "vercel-labs/skills",
       "sourceType": "github",
       "skillPath": "skills/find-skills/SKILL.md",
-      "computedHash": "b146008599c31057cef1c145774cea5d5afb30e8f43fa802e47a4b461419aaaf"
+      "computedHash": "785fe71ce30164eed4a3e0d5a5067ef32b0f24e523ad47baa3c7aff36a9aa3b0"
     },
     "frontend-design": {
       "source": "anthropics/skills",
@@ -269,7 +275,7 @@
       "source": "github/awesome-copilot",
       "sourceType": "github",
       "skillPath": "skills/git-commit/SKILL.md",
-      "computedHash": "2607fc60629b82b257136dd2a7a373f0a4466c0b49df7746d845d59313c99b21"
+      "computedHash": "8f5a47c99951ec09853abf3231c76f48caac5d6b84ea912dd4997e6996885c0b"
     },
     "grill-with-docs": {
       "source": "mattpocock/skills",
@@ -281,31 +287,31 @@
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/productivity/grilling/SKILL.md",
-      "computedHash": "4fa026e5979770347b3357ff5139e1e41d21c3a9f7335e9cd2811cb5b8d32f2f"
+      "computedHash": "b65708da8429a4861e3468eb3ac333342fc7de305e57a5525a7c459c89539036"
     },
     "handoff": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/productivity/handoff/SKILL.md",
-      "computedHash": "9ea2a5de5ca2d717f913356de982fdc4fe27d28a300c16598cd43a4865491008"
+      "computedHash": "81d73eb4ca50100609ff091154ff1e5916dc7c5b8a4b63d4c26b19d57a121f28"
     },
     "implement": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/implement/SKILL.md",
-      "computedHash": "130cac2d72bfde8cd526bf3b754211e2fe00e84bc4d9f9c56f749b9541a3afad"
+      "computedHash": "08525892e17942ac9bcdc357fff5e213e6def4982505ef769b42b59d98ca4def"
     },
     "improve-codebase-architecture": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
-      "computedHash": "016f12709bff30a27419e8add978a9be70f5ca1fb6738b3be6793038e0aba631"
+      "computedHash": "842724ad80b26177f5f13178d515d26e81c1a336728ff604c54e70215a69d853"
     },
     "launch": {
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
       "skillPath": "skills/launch/SKILL.md",
-      "computedHash": "c54cbf456d6a233524a17cb8b8443d179a9a1ac774354232334410d15e7daf8a"
+      "computedHash": "80e1bbf108234d6d194c2fa0281902badf13055ba191cab59e189063eb648e4f"
     },
     "loop-me": {
       "source": "mattpocock/skills",
@@ -323,7 +329,7 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
       "skillPath": "skills/marketing-plan/SKILL.md",
-      "computedHash": "0a2f65bd00cd37b88950d8f8ace13f887a8d988ff7af5fc36fee82a6e03f6104"
+      "computedHash": "c04846fa79af4de72f9b33e2f5ff6a27ec0c40478c3c878e767a014ff838007f"
     },
     "metrics-dashboard": {
       "source": "phuryn/pm-skills",
@@ -335,19 +341,19 @@
       "source": "dotnet/skills",
       "sourceType": "github",
       "skillPath": "plugins/dotnet-upgrade/skills/migrate-dotnet10-to-dotnet11/SKILL.md",
-      "computedHash": "2214e8e8f99b96ff9f80c8a492399facab4409502740cd9c0eaf37be3dd6daa6"
+      "computedHash": "68e19d87b6a7de1452ba5b27dcb077b782245b81a101565db8e8591a719b9034"
     },
     "migrate-dotnet8-to-dotnet9": {
       "source": "dotnet/skills",
       "sourceType": "github",
       "skillPath": "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/SKILL.md",
-      "computedHash": "b765e5c22e95f4665e3e556d9c5a957792f3218134e2dcf4ce66d46366ef44ff"
+      "computedHash": "d9faa3ef78d787ccfffd43c8dbec8957f70743b014677e4c165a7d9f45c0a46b"
     },
     "migrate-dotnet9-to-dotnet10": {
       "source": "dotnet/skills",
       "sourceType": "github",
       "skillPath": "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/SKILL.md",
-      "computedHash": "369111568ec40b48dd3830ea96d3b73f652ae38fd726ede3191cb8d2ce8ab2e9"
+      "computedHash": "22e9dc82c860f99833ca3e80035e266fc1b128a82e7a92a2fe62051f5e9acbc2"
     },
     "migrate-nullable-references": {
       "source": "dotnet/skills",
@@ -359,7 +365,7 @@
       "source": "dotnet/skills",
       "sourceType": "github",
       "skillPath": "plugins/dotnet/skills/msbuild/SKILL.md",
-      "computedHash": "857d35abeeef13d9ea68deaae77d4228ea48586b4e028c7d73e9f35a5ef8611c"
+      "computedHash": "380e3486e546fda074f0666e5ab93e74614b164e1a82b41c12bda3dd01f20c1e"
     },
     "north-star-metric": {
       "source": "phuryn/pm-skills",
@@ -377,7 +383,7 @@
       "source": "dotnet/skills",
       "sourceType": "github",
       "skillPath": "plugins/dotnet-data/skills/optimizing-ef-core-queries/SKILL.md",
-      "computedHash": "14bd45305955f1592917ad2ef1e3791c65bf50dd5c654b03cb6342cd6ddfbaba"
+      "computedHash": "e2b90f3354c9cef3ed5e4468279169ad2e4990b32891ff45a6a52f24ea61fa8f"
     },
     "outcome-roadmap": {
       "source": "phuryn/pm-skills",
@@ -401,25 +407,25 @@
       "source": "dietrichgebert/ponytail",
       "sourceType": "github",
       "skillPath": "skills/ponytail/SKILL.md",
-      "computedHash": "9e8d05cbbaf6dc38f0cffc924c09b3cbe76d94ba4ba0d09bde803da2f8c6b5a0"
+      "computedHash": "061f887d9e3e735f85db3be3655a8936a00f24d5fb65ac4ab74a968a770fe342"
     },
     "ponytail-audit": {
       "source": "dietrichgebert/ponytail",
       "sourceType": "github",
       "skillPath": "skills/ponytail-audit/SKILL.md",
-      "computedHash": "0406899b920175367e43ca6bf3c2e5b9ba676a9bcf1fe35b57dc75fd15cfa1e2"
+      "computedHash": "1d718f893dabc01caad0dacef86444b5b4b3e1e59409527d66e8b5dd0cd85ae0"
     },
     "ponytail-debt": {
       "source": "dietrichgebert/ponytail",
       "sourceType": "github",
       "skillPath": "skills/ponytail-debt/SKILL.md",
-      "computedHash": "8e7448ee88cb22234f73d1b9b8ad5f815ee32bc33ada062281b9723a961e6d92"
+      "computedHash": "f5d1d2ab891ff0a650a90b67235e487828e7d2a189de08a1ae073032de379407"
     },
     "pr-sweep": {
       "source": "salaros/skills",
       "sourceType": "github",
       "skillPath": "skills/pr-sweep/SKILL.md",
-      "computedHash": "52ac77b74dd5ae2d6140e25bf8a94c07924ac02591bd53aedb1423e9f81de656"
+      "computedHash": "8fac76266c30d78c14501893dfd6c124c7c2d803bb8a20fcf4f0a49a5873cd81"
     },
     "prd": {
       "source": "github/awesome-copilot",
@@ -431,13 +437,13 @@
       "source": "phuryn/pm-skills",
       "sourceType": "github",
       "skillPath": "pm-execution/skills/pre-mortem/SKILL.md",
-      "computedHash": "c65c8678f31896a2dccb1df2d8245abaf02efbfd58af2128a06f4ac711a57f4d"
+      "computedHash": "04aa318230f7e69745fb5304523b4b165b4cd90d1b75697f59c811d90e1abd9f"
     },
     "product-marketing": {
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
       "skillPath": "skills/product-marketing/SKILL.md",
-      "computedHash": "709145cb3cd36bab03d5dfe4ecd41af3120ed5a9d293c7ba9d7d9648c39f34b9"
+      "computedHash": "b722a5e74c41891f002d871a14c4e1b2f33255bc5e68fed773a9db442383a6b9"
     },
     "product-strategy": {
       "source": "phuryn/pm-skills",
@@ -455,7 +461,7 @@
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/prototype/SKILL.md",
-      "computedHash": "62979fe039ef64407b258f8824db41b9185f788638747df803032df4153c2aae"
+      "computedHash": "6fb6d4b54908e7845ffd9915638d17f72e930625844e7b9ef63e23ac4a3b67fb"
     },
     "release-notes": {
       "source": "phuryn/pm-skills",
@@ -472,8 +478,8 @@
     "retro": {
       "source": "mattpocock/skills",
       "sourceType": "github",
-      "skillPath": "skills/in-progress/retro/SKILL.md",
-      "computedHash": "e63bb774fba4e601edfffc56bbd5c938d76c8faa2dff49456dff3b1e679cd3b6"
+      "skillPath": "skills/engineering/retro/SKILL.md",
+      "computedHash": "1884ec8596d306e83c2dbc4fe6e8b5694b123666b8c01f69206eb9332bfc90c7"
     },
     "rfc": {
       "source": "salaros/skills",
@@ -491,13 +497,13 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
       "skillPath": "skills/sales-enablement/SKILL.md",
-      "computedHash": "86b068a04bc38d4daf4996cc56b8de6a6330a085706f6a145a793b999a698b4e"
+      "computedHash": "9ef60be8663db8d05f729deeac1df51f359fd89053732c3c3e97eddf8d3ec0e2"
     },
     "seo-audit": {
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
       "skillPath": "skills/seo-audit/SKILL.md",
-      "computedHash": "71435fbaf3622f1a6b16e20fda15f19aa8e285c9914fdeb92ac0a7612d6317bb"
+      "computedHash": "e41b8686a67b7d9ea421b25daf2b426882cfae3825908d18cc2829cbfdb35474"
     },
     "setup-local-sdk": {
       "source": "dotnet/skills",
@@ -509,13 +515,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "computedHash": "a45163cba56f72f5f224c46557c047d51547147a29e383e5a769ec39eecd1188"
+      "computedHash": "688e7dd9272d93272a735bb87081632de419253dea1770f827544c7bb4b8f672"
     },
     "social": {
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
       "skillPath": "skills/social/SKILL.md",
-      "computedHash": "f1685480fe38b775c355bcd73995d1d471e300c4b7284ca60077f910769f298b"
+      "computedHash": "a1d097ba1cab219ebf706b66c1358d21e28abf497d22d3129e82f3029992e021"
     },
     "spec": {
       "source": "salaros/skills",
@@ -533,19 +539,19 @@
       "source": "wshobson/agents",
       "sourceType": "github",
       "skillPath": "plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
-      "computedHash": "992ab1e874c4f4159aa18d4ff45d1c3f86f322f0bd2a6744cc32f7d6147f9f06"
+      "computedHash": "4e5bfe5af9b5da504752432dc45ed605af350cf1489a58419afad4123a514f89"
     },
     "tdd": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/tdd/SKILL.md",
-      "computedHash": "c1ed8cd854c64d4d226097255d3fa662dae4a758a1462fadd63cc10e413d88d7"
+      "computedHash": "de6ab1bedebbce718cb2754bba37d570dfe990b2d24dc8216b5c7a810fb7c60c"
     },
     "teach": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/productivity/teach/SKILL.md",
-      "computedHash": "d5f74fa9a34961cf4df339019f7cd1ebf84163cf8b789829be26342e5ceba5a1"
+      "computedHash": "774b521d2dc45922cbf3fcdfac068048917ae31e9ec776b33547103bf2493b3e"
     },
     "thread-abort-migration": {
       "source": "dotnet/skills",
@@ -563,7 +569,7 @@
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/to-tickets/SKILL.md",
-      "computedHash": "4aba8639f46b55ede011866f83e9e87ae10482b72c14848389e5801eba0b37bf"
+      "computedHash": "9d7607b52196555b015a00f755a81a33aa85e225c755d766e90db7a1aaa605f8"
     },
     "trd": {
       "source": "salaros/skills",
@@ -575,7 +581,7 @@
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/triage/SKILL.md",
-      "computedHash": "363ca4f1b97ca5227d41d3973178ab301d7c498ba41b466dfe30b6163f6d72b5"
+      "computedHash": "a683e69163e23630f39c05a50fb9d83a3795a6a6fbd317357669e082cd43a158"
     },
     "use-js-interop": {
       "source": "dotnet/skills",
@@ -587,13 +593,13 @@
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/react-best-practices/SKILL.md",
-      "computedHash": "ca7b0c0c6e5f2750043f7f0cd72d16ac4e2abc48f9b5500d047a4b77a2506212"
+      "computedHash": "2e444dd05851f250eb0b17fe3ca176d9636d13f09b33511f07dc7d34f422e0a0"
     },
     "vercel-react-view-transitions": {
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/react-view-transitions/SKILL.md",
-      "computedHash": "2033ef20681c90d4f93deee719e55e019c254e496d9bf80381c27cc539292001"
+      "computedHash": "10698a161a3e3a310efc6fa4ad40f5759b5c77ce94b0765577f65da63b8a0dd6"
     },
     "vertical-slice": {
       "source": "codewithmukesh/dotnet-claude-kit",
@@ -605,13 +611,13 @@
       "source": "vuejs-ai/skills",
       "sourceType": "github",
       "skillPath": "skills/vue-best-practices/SKILL.md",
-      "computedHash": "21132f6c11c765bd11d0d6ad081122dd858630073e2123b651e58f17b399b131"
+      "computedHash": "2f4da0a95f19b225e784981413f727ff03bfdec7818a1e5bb0a477aab633095e"
     },
     "wait-what": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/productivity/wait-what/SKILL.md",
-      "computedHash": "179a857fabd08c894e8e5b30baa7488147760ee1d58696ebd24bd4f6ead21699"
+      "computedHash": "1921c02ea4046fd8f9c219140780233fe6e22e2fe4442961378da2ac31f3f403"
     },
     "writing-clearly-and-concisely": {
       "source": "softaworks/agent-toolkit",
@@ -629,7 +635,7 @@
       "source": "salaros/skills",
       "sourceType": "github",
       "skillPath": "skills/wsl-bash/SKILL.md",
-      "computedHash": "8c49ff078dda1112a315b440c267e734089b637d6e2601eda7e169ac2e82a46a"
+      "computedHash": "2bf8d83495039ed32f9c82cd7894b4472f341deff76ee3bad759fc9ec60eb808"
     }
   }
 }

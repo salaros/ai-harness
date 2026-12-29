@@ -19,6 +19,7 @@ collect-user-input	skill	Frontend = Blazor
 competitor-profiling	skill	Roles = marketing
 configure-auth	skill	Frontend = Blazor
 content-strategy	skill	Roles = marketing
+conversion-tracking	skill	Roles = marketing
 convert-blazor-server-to-webapp	skill	Frontend = Blazor
 coordinate-components	skill	Frontend = Blazor
 copywriting	skill	Roles = marketing

@@ -38,7 +38,7 @@ Keep heavy I/O on the WSL side (`~` in WSL) when you can: `/mnt/c` is slow for m
 
 | Task | Unix tool | Instead of |
 |------|-----------|------------|
-| Fetch a URL | `curl -fsSL`, `wget` | `Invoke-WebRequest`, `Invoke-RestMethod`, PowerShell's `curl` alias |
+| Fetch a URL | `curl`, `wget` | `Invoke-WebRequest`, `Invoke-RestMethod`, PowerShell's `curl` alias |
 | Find text | `grep -rn` | `Select-String`, `findstr` |
 | Replace text | `sed -i 's/old/new/g'` | PowerShell `-replace` |
 | Columns and fields | `awk`, `cut` | PowerShell object piping |
@@ -57,13 +57,13 @@ Keep heavy I/O on the WSL side (`~` in WSL) when you can: `/mnt/c` is slow for m
 
 Check WSL with `wsl.exe --status`: an error, or no default distro, means WSL is unavailable. Check a tool inside it with `wsl.exe -e bash -lc "command -v <tool>"`: no output means the distro lacks it too.
 
-When the distro lacks the tool, tell the user it is in neither shell and offer to install it, naming the command for their distro (`wsl.exe -u root -e bash -c "apt-get update; apt-get install -y jq"` on Debian or Ubuntu; `-u root` needs no sudo password, a new distro's package lists are empty until the update, and the `;` lets the install run from the lists already there when the update fails). Installing changes their system, so run it only on their yes.
+When WSL is unavailable, or the distro lacks the tool, do the job with the Windows equivalent and say that you did: the one in the Tools table's right-hand column, or another you know when the tool has no row there (`Get-Content -Tail` for `tail`). A silent fallback hides that the commands now behave differently from what the user expects.
 
-When WSL is unavailable, or the user declines the install, do the job with the Windows equivalent and say that you did: the one in the Tools table's right-hand column, or another you know when the tool has no row there (`Get-Content -Tail` for `tail`). A silent fallback hides that the commands now behave differently from what the user expects.
+When it is the distro that lacks the tool, tell the user as well that it is in neither shell and that the distro's package manager can add it. Leave the install to them: it changes their system, so it is theirs to run.
 
 For `rsync -a` between local folders the equivalent is `robocopy <source> <destination> /E`. `/MIR` also deletes whatever the destination holds and the source lacks, so it stands in for `rsync -a --delete` only. From Git Bash, prefix the call with `MSYS_NO_PATHCONV=1`, or MSYS rewrites the switches into paths.
 
-A tool with no Windows equivalent (`make`, for one) gets a question instead: say that it has none, and ask the user whether to run its steps by hand or to install it after all. When WSL itself is unavailable there is nothing to install into, so the second choice is to set WSL up first.
+A tool with no Windows equivalent (`make`, for one) gets a question instead: say that it has none, and ask the user whether you should run its steps by hand or wait while they install it. When WSL itself is unavailable there is nothing to install into, so the second choice is for them to set WSL up first.
 
 ## Windows-only jobs
 

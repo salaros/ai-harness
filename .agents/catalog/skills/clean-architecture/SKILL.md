@@ -1,10 +1,10 @@
 ---
 name: clean-architecture
-description: 'Structure software around the Dependency Rule: source code dependencies point inward from frameworks to use cases to entities. Use when the user mentions "architecture layers", "dependency rule", "ports and adapters (hexagonal)", "onion architecture", "screaming architecture", "where should business logic go", "decouple from the database", "swap the framework without a rewrite", or "keep business rules independent". Also trigger when deciding which layer code belongs in, isolating core logic from infrastructure, defining module boundaries, or debating whether the framework should call your code or the reverse. Covers component principles, boundaries, and SOLID. For code-level quality, see clean-code. For domain modeling, see domain-driven-design.'
+description: 'Load before you move business rules out of a view, framework or database, share one rule between several entry points, or review a rewrite that does. Use for "where should this logic go", fat controllers or switching databases. Modeling the business itself: domain-driven-design.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.4.0"
+  version: "1.6.0"
 ---
 
 # Clean Architecture Framework
@@ -15,9 +15,31 @@ A disciplined approach to structuring software so that business rules remain ind
 
 **Source code dependencies must point inward — toward higher-level policies.** Nothing in an inner circle can know anything about an outer circle. This single rule produces systems that are testable and independent of frameworks, UI, database, and any external agency. Business rules are what matter; databases, web frameworks, and delivery mechanisms are details — when details depend on policies, you can defer decisions, swap implementations, and test business logic in isolation.
 
+## Working a Case
+
+Work in this order. Use the ideas below without naming them, their circles or their terms to the user. Answer the points in the user's own order and add no extra sections.
+
+1. **Settle the right result first.** Work the user's own example by hand from the written rule. Then rebuild the wrong figure step by step, so each fault is visible. Where code, tests, documents and the user disagree, say which one holds and why. A passing test proves nothing if its expected value came from the code.
+2. **Trace what the code really needs.** Follow each import to its end, because an indirect chain counts as much as a direct one. Look for hidden inputs too: the clock, settings, the environment, the current user. List only the cuts that free the code in question. Moving files to new folders cuts nothing, and a type-only import does not help where a real value is used.
+3. **Put the rule in one plain function.** It takes values and returns values. Dates, rates and anything that differs per case come in as arguments. Write the rounding out. Test the user's example, each limit exactly, and one step past each limit, with amounts worked out by hand.
+4. **Put the steps around it in one shared operation:** lock, check it is not already done, apply the rule, save, call outside systems. This part may use the project's own records and libraries directly, as an accepted exception to the inward rule; the function from step 3 never does. Add an interface, adapter or data class only when this request needs it. With a small team or a near deadline, choose the version with the fewest new files.
+5. **Show every caller, old and new, and keep it thin.** Each caller checks its own permissions, passes plain values, and turns a clear outcome (done, already done, unfinished) into its own reply. Existing clients keep the fields they read today.
+6. **Make outside calls safe to repeat.** Read the clock once, before waiting for a lock. Save an unfinished state, commit, make the call, then mark it done. If the schema can't change, look for an existing status field and check who reads it. Send a stable reference built from the record, and ask whether the provider accepts one. After a timeout the call may have worked, so never retry blindly or announce success. Name who follows up unfinished cases. In a batch, one bad row must not stop the rest: list the failures at the end.
+7. **Release in steps that can be traced.** Ship moved code and changed results separately, unless the current results do harm every day. Compare old and new results on real past cases first, with outside calls switched off. Say which existing tests should now fail and correct them in the same step.
+8. **Make the plan add up.** Show work against available time for each phase, include work nobody estimated, and leave slack. If the user's order or date fails, show the sum that breaks it. For a step that can't be undone, give the last safe day, the evidence needed by then, and the fallback if it is missing. Check that your own plan can meet each condition by its date.
+
+Before sending, check:
+
+- **Length:** plan the reply at about 85% of the limit, with tables, headings and drafts included. Decide before writing what to leave out. A limit on one part covers all of that part, subject line included.
+- **Loose ends:** every person, date, absence, odd remark and constraint is used or answered. If two constraints can't both hold, say so and state which reading you took.
+- **Build check:** it covers every part under the restriction, including outer code that could import a banned package itself, and it catches indirect imports. The clock, network calls and environment variables may need no import, so block them with compiler settings or a lint rule. Tell the user to break it once on purpose.
+- **Data that ages:** where a part works from a saved copy, say how old it may get and what happens after that, or ask.
+- **Past cases:** if the rule was wrong, other results are wrong too, perhaps in both directions. Say how to find them and who decides what to do.
+- **Claims:** no comment, summary or message says more than the code does or promises what nobody agreed. Say what was not run, which files you have not seen, and whom a workaround treats wrongly.
+
 ## Scoring
 
-**Goal: 10/10.** Score one point for each of the seven Quick Diagnostic rows the architecture satisfies (0-7), then map to a 0-10 band: 6-7 satisfied = **9-10** (Dependency Rule holds, business logic is framework- and DB-independent); 4-5 = **6-8** (core is testable but some details leak inward); 2-3 = **3-5** (framework or persistence dictates structure); 0-1 = **0-2** (no boundaries — business rules live in controllers and ORM models). Report the score, the failed diagnostic rows, and the specific inversion needed to fix each.
+**Goal: 10/10.** `score = round(rows passed / 7 × 10)` over the seven Quick Diagnostic rows. Bands: **9-10** (6-7 rows) = Dependency Rule holds, business logic is framework- and DB-independent; **7-8** (5 rows) = core is testable but some details leak inward; **4-6** (3-4 rows) = framework or persistence dictates structure; **<=3** (0-2 rows) = the rule is not applied (no boundaries — business rules live in controllers and ORM models). When the user asked for a score, a rating or an audit, report the score, the failed diagnostic rows, and the specific inversion needed to fix each, in plain words. For any other request, leave the score out, and don't add layers just to pass a row.
 
 ### 1. Dependency Rule and Concentric Circles
 
@@ -52,7 +74,7 @@ See [references/dependency-rule.md](references/dependency-rule.md) when an inner
 - Entities are not database rows — they are objects or pure functions encapsulating critical business rules
 - Use Cases accept Request Models and return Response Models — never framework objects
 - Each Use Case is a single application operation (`CreateOrder`, `ApproveExpense`)
-- The Interactor pattern: a Use Case class implements an input boundary interface and calls an output boundary interface
+- The Interactor pattern: a Use Case class implements an input boundary interface and calls an output boundary interface. Use the full form only when both sides really vary; often a plain function or class with a clear return value is enough
 - Changes to a Use Case should never affect an Entity; Entity changes may ripple to Use Cases
 
 **Code applications:**
@@ -76,7 +98,6 @@ See [references/entities-use-cases.md](references/entities-use-cases.md) when de
 - Controllers translate HTTP into Use Case input; Presenters translate Use Case output into view models
 - Gateways implement repository interfaces defined by Use Cases — the inner circle defines the contract, the outer fulfills it
 - Business rules never know whether data lives in SQL, NoSQL, or flat files, or that delivery is HTTP
-- Treat frameworks with suspicion — they want you to couple to them; keep them at arm's length
 
 **Code applications:**
 
@@ -170,7 +191,7 @@ See [references/boundaries.md](references/boundaries.md) when deciding where to 
 | **Framework-first architecture** | Framework dictates structure; swapping means a rewrite | Treat the framework as a plugin; structure code by business capability |
 | **Circular component dependencies** | Changes ripple unpredictably; no independent releases | Apply DIP or extract a shared abstraction component |
 | **One giant Use Case per feature** | Bloated thousand-line orchestrators | Split into focused single-operation Use Cases |
-| **Skipping boundaries "because it's simple"** | Coupling accumulates silently until the cost is enormous | Draw boundaries proactively at points of likely volatility |
+| **Too many or too few boundaries** | Too few and rules get tied to details; too many and a small change touches six files | Always separate the business rules; add other boundaries only where change is likely or a second caller exists |
 | **Microservices as automatic good architecture** | A distributed monolith is worse than a clean monolith | Apply the Dependency Rule within and across services; services are deployment boundaries, not architectural ones |
 
 ## Quick Diagnostic
