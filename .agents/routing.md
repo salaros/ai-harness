@@ -59,7 +59,7 @@ Read by `devops` and `engineer`.
 | something over-built, or that works but reads badly | `ponytail-audit` ranks what to delete or replace; `code-simplification` where there is nothing to delete |
 | an issue or external PR to classify | `triage` |
 | open pull requests to review, fix and merge, once the user has said yes to sweeping them | `pr-sweep`, which runs `code-review` and its own Correctness axis on each |
-| "what did we agree to fix later" | `loose-ends` for `TODO.md`, and the deferred-work sweep in `AGENTS.md` for the `TODO`, `FIXME`, `HACK` and `XXX` comments; `ponytail-debt` for the `ponytail:` ones |
+| "what did we agree to fix later" | `loose-ends` for `TODO.md`, and the deferred-work sweep in `AGENTS.md` for the `TODO`, `FIXME`, `HACK` and `XXX` comments; `ponytail-debt` for the `shortcut:` and older `ponytail:` ones |
 | "that did not land" | `wait-what` |
 | the end of a session | the deferred-work sweep in `AGENTS.md`, beside what `loose-ends` keeps in `TODO.md`; then ask the user to type `/retro`, which improves this harness, and `/handoff`, which briefs a successor: `retro` and `handoff` run only when typed |
 

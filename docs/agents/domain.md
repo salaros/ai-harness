@@ -6,7 +6,7 @@ How the engineering skills consume this repo's domain documentation when explori
 
 - **`GLOSSARY.md`** at the repo root: the terms, one entry each.
 - **`CONTEXT.md`** beside it: what the domain is and where it ends.
-- **`CONTEXT-MAP.md`** at the repo root if it exists: it points at one `CONTEXT.md` per context, each with a `GLOSSARY.md` beside it. Read the pair for each context relevant to the topic.
+- **`CONTEXT-MAP.md`** at the repo root if it exists: it points at one `CONTEXT.md` per context, each with a `GLOSSARY.md` beside it. Read the pair for each context relevant to the topic. The vendored skills call this file `GLOSSARY-MAP.md` and link it to the glossaries; here it is `CONTEXT-MAP.md`, linking the `CONTEXT.md` files, and neither it nor `CONTEXT.md` is renamed.
 - **`docs/adr/`**: read ADRs that touch the area you are about to work in. In multi-context repos, also check `src/<context>/docs/adr/` for context-scoped decisions.
 
 If any of these files do not exist, **proceed silently**. Do not flag their absence or suggest creating them upfront. The `domain-modeling` skill (reached via `grill-with-docs` and `improve-codebase-architecture`) creates them lazily when terms or decisions actually get resolved.
@@ -29,7 +29,7 @@ Switch to multi-context (a root `CONTEXT-MAP.md` pointing at `src/<context>/CONT
 
 ## The glossary
 
-`GLOSSARY.md` holds the terms and nothing else: no implementation detail, no decision, no plan. `CONTEXT.md` is the boundary and the signpost: what the context is, where it ends, and a line in plain words sending the reader to `GLOSSARY.md`. It defines no term. `domain-modeling`'s own format file, like every vendored skill that names the file, puts the terms under `## Language` in `CONTEXT.md`; here they go in `GLOSSARY.md`, created with the first term, whatever a skill's own instructions say. Terms a repo still has under `## Language` are read as its glossary for as long as they stay there, and the session brief says how many are waiting to move. ADR-0007 has the decisions.
+`GLOSSARY.md` holds the terms and nothing else: no implementation detail, no decision, no plan. `CONTEXT.md` is the boundary and the signpost: what the context is, where it ends, and a line in plain words sending the reader to `GLOSSARY.md`. It defines no term. It is created with the first term. `domain-modeling`'s own format file opens the glossary with a description of the context; here that description goes in `CONTEXT.md`, whatever a skill's own instructions say. Terms a repo still has under `## Language` are read as its glossary for as long as they stay there, and the session brief says how many are waiting to move. ADR-0007 has the decisions.
 
 The file opens with a `# <title>` heading and is written in one of two formats, never both. Neither is preferred: whoever writes the first entry chooses.
 
